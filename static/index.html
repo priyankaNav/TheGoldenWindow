@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Window · California seasons</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--ink:#1f2421;--mute:#667069;--line:#e6dfd2;--accent:#2f6b4f;--warm:#c4622d;--shadow:0 6px 20px rgba(40,30,10,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#121512;--card:#1c201d;--ink:#eef0ec;--mute:#a3ada6;--line:#2e342f;--accent:#86d0aa;--warm:#f0955f;--shadow:0 6px 20px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+header{position:relative;min-height:340px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#1d3b4a,#c4622d) center/cover}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.7))}
+.hero{position:relative;width:100%;max-width:1100px;margin:auto;padding:24px 16px;color:#fff}
+h1{font:600 clamp(30px,6vw,50px)/1.1 Georgia,serif;margin:0 0 6px}
+h2{font:600 22px Georgia,serif;margin:30px 0 12px}
+.tagline{font:italic 18px Georgia,serif;margin-bottom:8px}#today{font-size:13px;opacity:.85}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}input{flex:1;min-width:200px}
+input,button{font:inherit;padding:12px 16px;border:0;border-radius:999px;background:#fff;color:#1f2421}
+button{cursor:pointer;background:var(--warm);color:#fff;font-weight:600}#reset{background:rgba(255,255,255,.2)}button:disabled{opacity:.6}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-items:start}
+#seasons{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}#seasons section>h2{margin-top:0}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:0;overflow-wrap:anywhere;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}#seasons .card{margin-bottom:14px}
+.photo{height:170px;background:linear-gradient(135deg,#35606e,#d18a55) center/cover;position:relative}
+#seasons .photo{height:120px}
+.tag{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.body{padding:12px 14px 14px}.body strong{font:600 17px Georgia,serif}
+.plan{margin:8px 0;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px}.plan.now{border-left:4px solid var(--warm)}
+.mute{color:var(--mute);font-size:13px}a{color:var(--accent)}
+.credit{position:absolute;right:8px;top:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 8px;border-radius:999px;text-decoration:none}
+header .credit{top:auto;bottom:6px}
+#answer{white-space:pre-wrap;background:var(--card);border-left:5px solid var(--accent);border-radius:12px;padding:14px;box-shadow:var(--shadow)}#answer:empty{display:none}
+#trace{max-height:420px;overflow:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+pre{white-space:pre-wrap;font-size:12px;margin:6px 0;overflow-wrap:anywhere}
+</style></head><body>
+<header id="hero"><div class="hero">
+<h1>Golden Window</h1>
+<div class="tagline">Catch California's best season, and book before it passes.</div>
+<div id="today"></div>
+<form id="f"><input id="q" value="What should I book now?" aria-label="Question"><button id="go">Ask</button><button type="button" id="reset">New chat</button></form>
+</div></header>
+<main>
+<p id="answer"></p>
+<div id="trace"></div>
+<section><h2 id="bookTitle">To book</h2><div class="cols" id="booking"></div></section>
+<section id="laterBox"><h2>Later trips: act before next season ends</h2><div class="cols" id="later"></div></section>
+<h2>All seasons</h2>
+<div class="cols" id="seasons"></div>
+</main><script>
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+// Wikipedia article whose free lead photo illustrates each trip
+const PHOTOS={keyhole:'Pfeiffer Beach',monarchs:'Pismo State Beach',firefall:'Horsetail Fall (Yosemite)',
+ wildflowers:'Anza-Borrego Desert State Park',poppies:'Antelope Valley California Poppy Reserve',waterfalls:'Yosemite Falls',
+ yosemite_summer:'Yosemite Valley',whales:'Monterey, California',fall_colors:'Mono Lake'};
+const pics=(async()=>{
+  try{
+    const url='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=1280&pilicense=free&titles='+encodeURIComponent(Object.values(PHOTOS).join('|'));
+    const q=(await (await fetch(url)).json()).query,found={},alias={};
+    for(const x of [...(q.normalized||[]),...(q.redirects||[])])alias[x.from]=x.to;
+    for(const pg of Object.values(q.pages))if(pg.thumbnail)found[pg.title]={src:pg.thumbnail.source,file:pg.pageimage};
+    const out={};
+    for(const [id,t] of Object.entries(PHOTOS)){let n=t;while(alias[n])n=alias[n];if(found[n])out[id]=found[n]}
+    return out;
+  }catch(e){return {}}   // offline: colour gradients are shown instead
+})();
+async function paint(box,id){
+  const p=(await pics)[id];if(!p)return;
+  box.style.backgroundImage='url("'+p.src+'")';
+  if(box.querySelector('.credit'))box.querySelector('.credit').remove();
+  const a=el('a','Photo: Wikimedia','credit');a.target='_blank';a.rel='noopener';
+  a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.file);box.append(a);
+}
+function card(ev,withPlan){
+  const c=el('div','','card'),ph=el('div','','photo'),b=el('div','','body');
+  ph.append(el('span',ev.in_season?'In season now':ev.region,'tag'));paint(ph,ev.id);
+  b.append(el('strong',(ev.saved?'★ ':'')+ev.name),el('div',ev.region+' · '+ev.start+' to '+ev.end+(ev.dates_are_estimated_from_an_earlier_year?' (estimated)':''),'mute'));
+  if(withPlan){
+    for(const p of ev.plan)b.append(el('div',p.what+': '+p.status+(p.basis.includes('estimate')?' (estimate)':''),'plan'+(p.status==='book immediately'?' now':'')));
+    b.append(el('div','Parking: '+ev.parking,'mute'));
+  }
+  b.append(el('div',ev.note,'mute'));
+  const a=el('a','Official page');a.href=ev.url;a.target='_blank';a.rel='noopener';b.append(a);
+  c.append(ph,b);return c;
+}
+async function loadFeed(){
+  const d=await (await fetch('/api/feed')).json();
+  if(d.error){$('today').textContent=d.error;return}
+  $('today').textContent='Today: '+d.today+'. Dates are typical windows; confirm on the official page.';
+  const lead=d.events.find(e=>e.id==='keyhole'&&e.in_season)||d.events.find(e=>e.in_season)||d.events[0];
+  if(lead)paint($('hero'),lead.id);
+  $('bookTitle').textContent='To book: '+d.current_season+' (now) and '+d.next_season+' (next)';
+  $('booking').replaceChildren(...d.events.filter(e=>e.booking_group==='now_and_next').map(e=>card(e,true)));
+  const later=d.events.filter(e=>e.booking_group==='later_but_act_soon');
+  $('laterBox').hidden=!later.length;
+  $('later').replaceChildren(...later.map(e=>card(e,true)));
+  $('seasons').replaceChildren(...d.season_order.map(name=>{
+    const col=el('section'),list=d.events.filter(e=>e.seasons.includes(name));
+    col.append(el('h2',name),...list.map(e=>card(e,false)));
+    if(!list.length)col.append(el('p','Nothing listed yet.','mute'));
+    return col;
+  }));
+}
+function show(ev){
+  if(ev.type==='final'||ev.type==='error'){$('answer').textContent=ev.text;return}
+  if(ev.type==='llm'){$('trace').append(el('div','LLM call '+ev.call+' · carries '+ev.history_steps+' history steps','mute'));return}
+  const d=el('details');d.open=true;
+  const call=ev.type==='tool_call';
+  d.append(el('summary',(call?'🔧 Call: ':'📥 Result: ')+ev.name),el('pre',JSON.stringify(call?ev.args:ev.result,null,1)));
+  $('trace').append(d);
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();$('go').disabled=true;$('trace').replaceChildren();$('answer').textContent='Working…';
+  try{
+    const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})});
+    if(!r.ok)throw new Error((await r.json()).error);
+    const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){const{value,done}=await reader.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
+      lines.filter(Boolean).forEach(l=>show(JSON.parse(l)));}
+  }catch(err){$('answer').textContent='Could not complete: '+err.message}
+  $('go').disabled=false;loadFeed();
+};
+$('reset').onclick=async()=>{await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});$('trace').replaceChildren();$('answer').textContent=''};
+loadFeed();
+</script></body></html>

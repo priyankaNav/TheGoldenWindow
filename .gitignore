@@ -1,0 +1,6 @@
+.env
+saved.json
+page_checks.json
+__pycache__/
+index.old.html
+.DS_Store
