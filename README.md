@@ -62,12 +62,6 @@ What these runs got wrong or could not show:
 
 The booking list and season columns work without a key. Asking a question needs one.
 
-## Try
-Plan a California trip from Foster City (leave City as All areas), then ask:
-- Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder.
-- Add a sunset spot to Day 2.
-- What should I book now?
-
 ## Limits
 - Event dates are typical windows. Hotel and dinner lead times are estimates.
 - Some official pages may refuse or hide text from scripts; the agent then says "unconfirmed".
