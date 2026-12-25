@@ -559,7 +559,7 @@ function toolList() {
 let trace = `Agent trace, started ${new Date().toLocaleString()}\n` + toolList() + '\n';
 note = text => { trace += text + '\n'; console.log(text); };
 async function writeTrace() {
-  if ((await settings()).trace === false) return;
+  if ((await settings()).traceFile !== true) return;   // off unless ticked: every write shows a download
   const url = URL.createObjectURL(new Blob([trace], { type: 'text/plain;charset=utf-8' }));
   try { await chrome.downloads.download({ url, filename: 'GoldenWindow/agent_trace.txt', conflictAction: 'overwrite', saveAs: false }); }
   catch (e) { console.warn('Could not write the trace file:', e.message); }

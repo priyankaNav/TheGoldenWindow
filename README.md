@@ -104,8 +104,8 @@ The `extension` folder is a standalone copy: the agent and its tools run inside 
 4. Enter your Gemini key (and Tavily key, if you have one) under **⚙ Keys**. They are kept in this Chrome profile,
    not encrypted, so do not share the profile. Removing the extension deletes the keys and saved trips.
 
-The step trace is written to `Downloads/GoldenWindow/agent_trace.txt`. It starts fresh each time the tab is opened
-and is rewritten after every question. Trips saved on the `localhost` website do not appear in the extension.
+The step trace file is off by default, because Chrome shows a download each time it is written. Tick it under
+**⚙ Keys** to write `Downloads/GoldenWindow/agent_trace.txt` after every question. Trips saved on the `localhost` website do not appear in the extension.
 
 The extension does not read `.env`. The Python version and the extension are separate copies, so a change to one
 (including `events.json`) does not reach the other.
