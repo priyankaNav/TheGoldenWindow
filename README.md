@@ -35,15 +35,16 @@ California has a list of places checked by hand. Other states and picked cities 
 
 **Demo video:** add your YouTube link here
 
-These are real runs of `python3 demo.py` on 24 December 2026. Each log shows the question, every LLM call with the
+All of them are in one file, [logs/llm_log.txt](logs/llm_log.txt), from real runs of `python3 demo.py` on
+24 December 2026. It shows the question, every LLM call with the
 history it carries, each tool call and result, and the final answer.
 
 | Example | Question | Tools used, in order | LLM calls |
 | --- | --- | --- | --- |
-| [1a](logs/example1.txt) | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by` | 4 |
-| [1b](logs/example1.txt) | Using what you already found, how are the roads to get there? (same conversation) | `check_road_conditions` | 2 |
-| [2](logs/example2.txt) | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
-| [3](logs/example3.txt) | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` | 3 |
+| 1a, [part 2](logs/llm_log.txt) | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by` | 4 |
+| 1b, [part 2](logs/llm_log.txt) | Using what you already found, how are the roads to get there? (same conversation) | `check_road_conditions` | 2 |
+| 2, [part 3](logs/llm_log.txt) | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
+| 3, [part 4](logs/llm_log.txt) | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` | 3 |
 
 What these runs do not show reliably:
 
