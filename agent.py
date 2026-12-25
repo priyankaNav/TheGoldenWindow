@@ -18,7 +18,7 @@ Each request states the exact line format the app can display. Follow it exactly
 The app does not collect travel dates yet. Do not stop to ask for them: plan anyway, mark times as suggested and say the plan is provisional until dates are confirmed.
 Saving and replacing trips is done by the app's own buttons. Do not ask about saving.
 Use the tools for dates, events and rules. If the place is not the hand-checked California list, say its details come from web search and are unverified.
-For a booking question: find events, check the official page of the ones you recommend, then calculate dates. Check road conditions before recommending a drive within two weeks, or when asked about driving. Say what is known about parking reservations. Never promise a lower price."""
+For a booking question: find events, check the official page of the ones you recommend, then calculate dates. Check road conditions before recommending a drive within two weeks, or when asked about driving. Speak about closures only for the roads the road tool lists in roads_checked; for any other road say it was not checked. Say what is known about parking reservations. Never promise a lower price."""
 
 
 class LLMError(Exception):
