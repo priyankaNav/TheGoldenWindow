@@ -67,6 +67,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "text/html; charset=utf-8", (HERE / "static" / "index.html").read_bytes())
         if self.path in ("/api/states", "/api/cities"):
             return self._send(200, "application/json", (HERE / "static" / f"{self.path[5:]}.json").read_bytes())
+        if self.path in ("/loader-bg.jpg", "/loader-car.png", "/home-banner.jpg", "/idea-1.jpg", "/idea-2.jpg", "/idea-3.jpg"):
+            kind = "image/jpeg" if self.path.endswith("jpg") else "image/png"
+            return self._send(200, kind, (HERE / "static" / self.path[1:]).read_bytes())
         if self.path == "/jspdf.umd.min.js":
             return self._send(200, "text/javascript; charset=utf-8", (HERE / "static" / "jspdf.umd.min.js").read_bytes())
         if self.path == "/api/feed":

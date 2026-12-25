@@ -91,8 +91,6 @@ body:has(#onboard:not([hidden])) #pf,body:has(#edit:not([hidden])) #onboard{disp
 .likechips label:has(input:checked){background:#f7bd2a;border-color:#a87700}.likechips input{position:absolute;left:0;top:0;opacity:0;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;flex:none!important;border:0}.likechips label:focus-within{outline:2px solid #2a2118}
 .onrow{display:flex;gap:10px;justify-content:center;margin-top:14px}
 #mylikes{padding:4px 10px;font-size:13px;margin-left:6px}
-#foldbtn{display:block;margin:0 auto 12px;font-weight:700}#foldbtn[hidden]{display:none}
-#itin.folded>:not(#foldbtn):not(.saveask){display:none!important}
 #answer:has(ul){white-space:normal}#answer ul.bullets{margin:0;padding-left:20px}#answer .bullets li{margin:6px 0}
 #answer .addhead{margin:14px 0 6px;font-weight:700}
 #answer .addlist label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
@@ -101,7 +99,6 @@ body:has(#onboard:not([hidden])) #pf,body:has(#edit:not([hidden])) #onboard{disp
 #answer .saverow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}#answer .saverow button.quiet{background:#eee6d2;box-shadow:none}
 #answer button.see{padding:2px 12px;font-size:.85rem;box-shadow:none}
 .stop .updated{display:inline-block;background:#1f7a4d;color:#fff;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700}
-.road .waypoint.changed{border-color:#1f7a4d;background:#1f7a4d}
 body.failed .followup{display:none}body.planned header{padding-top:32px;padding-bottom:8px}
 #edit{display:block;margin:14px auto 0;background:rgba(42,33,24,.6);color:#fff;font-weight:600}#edit[hidden]{display:none}
 .planner+#edit{max-width:100%}
@@ -131,7 +128,6 @@ body.failed .followup{display:none}body.planned header{padding-top:32px;padding-
 #itinText .booktodo a{white-space:nowrap;background:var(--warm);color:var(--on-warm);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:.9rem}
 .know{background:#fbf3e2;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.92rem;color:#6b5b45}
 .know h4{margin:0 0 4px}.know ul{margin:0;padding-left:18px;line-height:1.5}
-#board{display:flex;flex-direction:column}#side{order:2}.askhead{display:none}
 #itinText nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 #itinText button.tab,#itinText button.day{margin:0;background:#fff;color:#2a2118;box-shadow:none;font-weight:700}
 #itinText button.tab[aria-pressed=true]{background:#2a2118;color:#fff}
@@ -149,7 +145,6 @@ body.failed .followup{display:none}body.planned header{padding-top:32px;padding-
 #itinText .part p.park{margin:auto 0 0;background:#fbf3e2;border-radius:12px;padding:8px 10px;font-size:13px}
 #itinText .know{border-radius:18px;padding:14px 18px;margin:0 0 12px;text-align:left;overflow-wrap:anywhere}.know li{margin-bottom:8px}
 #itinText .empty{background:#fff;border-radius:18px;padding:16px}
-#itinText .road{margin-top:46px}
 .nightgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .nighttile{display:flex;flex-direction:column;gap:2px;background:linear-gradient(160deg,#fff6df,#fdecc8);border:1px solid #f0d58a;border-radius:16px;padding:12px 14px}
 .nighttile .when{font-size:.8rem;font-weight:700;color:#8a6d2f;text-transform:uppercase;letter-spacing:.04em}
@@ -171,16 +166,10 @@ body.planned:not(.editing) #saved{display:none}
 #saved .savedbtns .primary{flex:1}#saved .savedbtns .quiet{background:transparent;color:var(--accent);box-shadow:none}
 .savedmore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}#saved .savedmore button{background:rgba(42,33,24,.7);color:#fff;font-weight:600}
 .savedpair{display:inline-flex;gap:2px}
-.road{position:relative;height:6px;border-radius:3px;background:#eadfce;margin:52px 14px 30px}
-.road .waypoint{position:absolute;top:-5px;width:16px;height:16px;min-width:0;padding:0;margin:0;border-radius:50%;border:3px solid var(--warm);background:#fff;transform:translateX(-50%);box-shadow:none}
-.road .waypoint.done{background:var(--warm)}
-.road .car{position:absolute;bottom:6px;font-size:30px;line-height:1;transform:translateX(-50%) scaleX(-1);transition:left .8s ease-in-out;pointer-events:none}
-.road .daymark{position:absolute;top:16px;transform:translateX(-30%);font-size:.8rem;font-weight:700;color:#6b5b45;white-space:nowrap}
 #itinText input.scrub{width:100%;margin:0 0 12px;padding:0;accent-color:var(--warm);border:0;background:none;box-shadow:none;min-height:28px}
 .stop{border-top:1px solid #eadfce;padding-top:14px;min-height:190px}
 .trip .nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .trip .nav button{margin:0}.trip .nav button:disabled{opacity:.35}
-@media (prefers-reduced-motion:reduce){.road .car{transition:none}}
 
 /* cream, navy and gold, following the approved pictures */
 :root{--navy:#0d1b33;--cream:#fdf8ef;--gold:#f5b301;--edge:#ecdfc4;--serif:Charter,'Iowan Old Style','Source Serif 4',Georgia,serif}
@@ -248,44 +237,8 @@ body.planned:not(.editing) .homegrid{display:none}
 #itinText button.tab[aria-pressed=true],#itinText button.day[aria-pressed=true]{border-bottom-color:#d9a21b}
 #itinText button.tab{margin-left:auto}
 #itinText .trip{border:1px solid var(--edge)}#itinText .daytitle{font:700 24px/1.25 var(--serif);color:var(--navy);display:block}
-/* a drawn landscape behind the car: decoration, not the real route */
-.road::after{content:"";position:absolute;left:0;right:0;top:-3px;border-top:3px dashed var(--navy);opacity:.6}
-.road{height:0;background:none;margin:58px 14px 34px;z-index:0}
-#itinText .road{margin-top:58px}
-.road::before{content:'';position:absolute;left:-14px;right:-14px;top:-52px;height:82px;border-radius:12px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Crect width='600' height='80' fill='%23e9efdc'/%3E%3Cpath d='M0 46 60 18l40 22 50-32 55 36 70-26 60 28 80-34 60 32 55-24 70 26v34H0z' fill='%23cfdcc0'/%3E%3Cpath d='M0 66q80-22 160-4t150 0 150-8 140 4v22H0z' fill='%23bacfa8'/%3E%3C/svg%3E") center/100% 100%}
-.road .waypoint{top:-10px;z-index:1;border-color:#d9a21b}.road .car{z-index:2;bottom:4px}.road .waypoint.changed{border-color:#1f7a4d;background:#1f7a4d}
 .part{border:1px solid var(--edge)}#itinText .part h4{background:#fdeab0}#itinText .part p.when{font-family:var(--serif)}
 /* wide screens: Good to know and the ask box on the left, the day on the right */
-@media(min-width:860px){
-body.planned main#home{max-width:1360px}
-#board{flex-direction:row;gap:16px;align-items:flex-start}
-#side{order:0;flex:0 0 330px;min-width:0;position:sticky;top:10px;height:calc(100vh - 200px);min-height:470px;display:flex;flex-direction:column;gap:10px;background:#fff;color:var(--navy);border:1px solid var(--edge);border-radius:20px;padding:14px;box-sizing:border-box}
-#knowside{order:0;flex:0 1 auto;min-height:90px;overflow:auto}
-.askhead{display:block}#side .askhead{order:1;margin:auto 0 0;padding:8px 0 0;border-top:1px solid var(--edge);background:none;color:var(--navy);text-shadow:none;font:700 15px var(--serif)}
-#side #answer{order:2;margin:0;flex:0 1 auto;min-height:60px;max-height:45%;overflow:auto}#side #answer:empty{display:none}
-#side .followup{order:3;margin:0}#side .followup input{border:2px solid #d9cba8;min-width:0}
-#board>#itin{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}#board>#itin>[hidden]{display:none!important}
-#board #itin:not(.folded)>#foldbtn{display:none}
-/* a question collapses the itinerary, so the chat takes the whole width until Show itinerary */
-#board:has(>#itin.folded){flex-direction:column;align-items:stretch}
-#board:has(>#itin.folded)>#itin{order:0;flex:none}#board #itin.folded>#foldbtn{margin:0 0 0 auto}
-#board:has(>#itin.folded)>#side{order:1;position:static;flex:none;width:100%;height:auto;min-height:0}
-#board:has(>#itin.folded) #knowside,#board:has(>#itin.folded) #side .askhead{margin:0;border:0}
-#board:has(>#itin.folded) #knowside{display:none}
-#board:has(>#itin.folded) #side #answer{max-height:none;overflow:visible;font-size:16px}
-body.planned #home>#board{margin-top:12px}
-#board #itinText .trip{padding:10px 18px;margin-bottom:10px}
-#board .saveask{order:-1;margin:0 0 8px;padding:8px 18px}
-#itinText .urgent{display:none}
-body.planned:not(.editing) .banner{min-height:100px}
-}
-@media(max-width:859px){#knowside{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:14px;margin-bottom:12px}}
-.knowtop{display:flex;align-items:center;gap:6px}.knowtop .knowhead{margin:0 auto 0 0}.knowcount{font-size:12px;color:#5b6478}
-#knowside .knowtop button{margin:0;padding:0;width:30px;height:30px;line-height:28px;background:#fff;color:var(--navy);border:1px solid var(--edge);box-shadow:none;font-size:18px}
-#knowside .knowtop button:disabled{opacity:.35}
-.knowtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}.knowtrack::-webkit-scrollbar{display:none}
-.knowtrack>.knowrow{flex:0 0 100%;min-width:0;border:0;scroll-snap-align:start;max-height:130px;overflow-y:auto;padding:8px 0 2px}
-@media(min-width:860px){#knowside{flex:0 0 auto;min-height:0;overflow:visible}#side #answer{flex:0 1 auto;max-height:none}#side #answer:empty~.followup{margin-top:0}}
 /* Travel by and Duration are the same height; − number + are centred in theirs */
 #pf.planner .modes,#pf.planner .daysbox{height:46px;box-sizing:border-box}
 #pf.planner .daysbox{padding:3px;gap:0;justify-content:center}
@@ -299,10 +252,156 @@ body.planned:not(.editing) .banner{min-height:100px}
 #today.waiting{width:min(460px,100%)}
 @keyframes drive{from{left:0}to{left:calc(100% - 28px)}}
 @media (prefers-reduced-motion:reduce){[data-wait]::before,#today.waiting::before{animation:none}}
-#board:has(>#itin.folded) #knowside{display:none}
-/* chat answers: a soft box with a thin edge, no brown bar, blue links */
-#answer{border:1px solid #e3e8f2;background:#f6f8fc;box-shadow:none;border-radius:14px}
-#side #answer a,#answer a{color:#1d4ed8}
+
+/* trip page: Good to know beside the day, chat across the bottom */
+#board{display:flex;flex-direction:column;gap:12px}#side{order:3}#askview{order:2}
+#knowside,#chat{background:#fff;color:var(--navy);border:1px solid var(--edge);border-radius:18px;padding:12px 16px;text-align:left}
+#knowside:empty{display:none}#side:has(>#knowside:empty){display:none}
+.knowrow{cursor:pointer;padding:8px 0;align-items:flex-start}.knowrow[hidden]{display:none}.knowrow>div{min-width:0}
+.knowicon{flex-basis:32px;height:32px;font-size:16px;border-radius:10px}
+.knowrow p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.knowrow.open p{-webkit-line-clamp:unset}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:start;margin-bottom:8px}
+.part{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:14px}
+.pphoto{position:relative;height:104px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#cfe0e6,#f6dcae) center/cover}
+.pcredit{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:0 6px;border-radius:999px;text-decoration:none}
+.pbody{display:flex;flex-direction:column;padding:8px 12px 6px;flex:1}
+#itinText .part h4{background:none;padding:0;margin:2px 0;font:700 16px/1.3 var(--serif);color:var(--navy);align-self:stretch}
+#itinText .part p.when{font:600 13px/1.4 inherit;font-family:inherit;margin:0}
+#itinText .part p.psub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:#4a5266;margin:0}
+#itinText .part.open p.psub{-webkit-line-clamp:unset}
+.pextra{display:none;margin-top:6px}.part.open .pextra{display:block}
+#itinText .part button.more{align-self:flex-start;background:none;box-shadow:none;border:0;padding:4px 0 0;margin:0;font-size:12px;color:#7a5200}
+#itinText .trip{background:none;border:0;box-shadow:none;padding:0;margin:0 0 8px}#itinText .daytitle{margin:0;text-align:left;font-size:21px}
+.chathead{display:flex;align-items:center;gap:10px;color:#a96f00;font-size:20px}
+.chathead h2{font:700 19px var(--serif);margin:0 auto 0 0;padding:0;color:var(--navy);text-shadow:none;background:none}
+#chattoggle{margin:0;padding:0;width:30px;height:30px;line-height:24px;background:#fff;color:var(--navy);border:1px solid var(--edge);box-shadow:none;font-size:18px}
+#chat.closed #chatbody{display:none}#chat.closed #chattoggle{transform:rotate(180deg)}
+#chatbody{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--edge)}
+#log{display:flex;flex-direction:column;gap:8px}#log:empty{display:none}
+#asked,.said.me{align-self:flex-end;max-width:80%;margin:0;background:#fdeab0;border-radius:16px;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere}#asked:empty{display:none}
+.said.bot{align-self:flex-start;max-width:90%;margin:0 0 0 42px;background:#f6f8fc;border:1px solid #e3e8f2;border-radius:14px;padding:8px 14px;white-space:pre-wrap;font-size:14px;color:#4a5266}
+.botrow{display:flex;gap:10px;align-items:flex-start}.botrow:has(>#answer:empty:not([data-wait])){display:none}
+.ava{flex:0 0 32px;height:32px;border-radius:50%;background:#fdeab0;display:grid;place-items:center}
+#chat #answer{flex:1;min-width:0;margin:0;border:1px solid #e3e8f2;background:#f6f8fc;box-shadow:none;border-radius:14px;padding:10px 14px}
+#chat #answer:empty:not([data-wait]){display:none}#answer a{color:#1d4ed8}
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{margin:0;padding:6px 14px;font-size:13px;font-weight:600;background:#fff;color:var(--navy);border:1px solid #d9cba8;box-shadow:none}
+#chat .followup{margin:0}#chat .followup input{border:2px solid #d9cba8;min-width:0;box-shadow:none}
+@media(min-width:860px){
+body.planned main#home{max-width:1360px}
+body.planned #home>#board{margin-top:12px}
+#board{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;column-gap:16px}
+#board:has(#knowside:empty){grid-template-columns:1fr}
+#side{grid-column:1;grid-row:1;order:0}
+#board>#itin{order:0;min-width:0;margin:0;display:flex;flex-direction:column}#board>#itin>[hidden]{display:none!important}
+#askview{grid-column:1/-1;order:0}
+#itinText .urgent{display:none}
+#board .saveask{order:-1;margin:0 0 8px;padding:8px 18px}
+}
+/* the planning loader: the car drives to the pin, turns round and drives back */
+#loader{width:min(980px,calc(100% - 24px));box-sizing:border-box;margin:14px auto;max-width:980px;background:#fffdf8;border:2px solid #ecd4a2;border-radius:22px;overflow:hidden;text-align:center;padding-bottom:16px}
+.scene{position:relative}.scene>img:first-child{display:block;width:100%;height:auto}
+.scene>img+img{position:absolute;width:13.44%;left:2.98%;top:52.64%;animation:loadgo 9s linear infinite,loadturn 9s linear infinite}
+#loader h3{margin:4px 12px 2px;font:700 clamp(24px,4.4vw,40px)/1.2 Georgia,serif;color:#0d2c4a}
+#loader p{margin:2px 12px;color:#48657a;font-size:clamp(14px,2.2vw,19px)}#loader #lstep{font-size:13px;opacity:.85;min-height:1.4em}
+@keyframes loadgo{0.00%{left:2.98%;top:52.64%}2.35%{left:7.05%;top:55.77%}4.70%{left:11.12%;top:53.02%}7.05%{left:15.19%;top:50.50%}9.40%{left:19.26%;top:53.05%}11.75%{left:23.33%;top:55.61%}14.10%{left:27.40%;top:56.31%}16.45%{left:31.47%;top:53.71%}18.80%{left:35.54%;top:51.01%}21.15%{left:39.61%;top:48.47%}23.50%{left:43.68%;top:48.83%}25.85%{left:47.75%;top:50.18%}28.20%{left:51.82%;top:51.71%}30.55%{left:55.89%;top:53.98%}32.90%{left:59.96%;top:56.25%}35.25%{left:64.03%;top:58.21%}37.60%{left:68.10%;top:55.10%}39.95%{left:72.17%;top:52.00%}42.30%{left:76.24%;top:48.89%}44.65%{left:80.31%;top:49.61%}47.00%{left:84.38%;top:51.26%}50.00%{left:84.38%;top:51.26%}52.35%{left:80.31%;top:49.61%}54.70%{left:76.24%;top:48.89%}57.05%{left:72.17%;top:52.00%}59.40%{left:68.10%;top:55.10%}61.75%{left:64.03%;top:58.21%}64.10%{left:59.96%;top:56.25%}66.45%{left:55.89%;top:53.98%}68.80%{left:51.82%;top:51.71%}71.15%{left:47.75%;top:50.18%}73.50%{left:43.68%;top:48.83%}75.85%{left:39.61%;top:48.47%}78.20%{left:35.54%;top:51.01%}80.55%{left:31.47%;top:53.71%}82.90%{left:27.40%;top:56.31%}85.25%{left:23.33%;top:55.61%}87.60%{left:19.26%;top:53.05%}89.95%{left:15.19%;top:50.50%}92.30%{left:11.12%;top:53.02%}94.65%{left:7.05%;top:55.77%}97.00%{left:2.98%;top:52.64%}100%{left:2.98%;top:52.64%}}
+@keyframes loadturn{0%,47%{transform:scaleX(1)}50%,97%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+body.planning #today.waiting,body.planning #home,body.planning #hero,body.planning #detail{display:none!important}
+#loader h3{display:block;width:auto;background:none!important;border:0;padding:0!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none;border-radius:0}
+/* the small loader inside the chat uses the same car */
+[data-wait]:not(#today)::before{content:'';display:block;position:relative;width:52px;height:30px;margin-bottom:8px;background:url('loader-car.png') center/contain no-repeat;animation:drive 4s linear infinite}
+@keyframes drive{0%{left:0;transform:scaleX(1)}46%{left:calc(100% - 52px);transform:scaleX(1)}50%{left:calc(100% - 52px);transform:scaleX(-1)}96%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.scene>img+img,[data-wait]:not(#today)::before{animation:none}}
+#chattoggle{display:grid;place-items:center}#chattoggle::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#answer .draft .addhead{margin:0 0 10px}#answer .draft ul{list-style:none;padding:0;margin:0}
+#answer .draft li{margin:0 0 8px;padding:10px 14px;background:#fff;border:1px solid var(--edge);border-radius:12px;line-height:1.5}
+#answer .draft li .chgwhen{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a5a00;margin-bottom:2px}
+#answer .draft li span{display:block}
+#answer .draft li button.see{display:inline-block;margin:6px 0 0;padding:0;background:none;border:0;box-shadow:none;color:#1d4ed8;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* Ask opens one screen: the conversation on the left, the plan on the right */
+#askview{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;min-width:0;scroll-margin-top:12px}
+#askview>#chat{flex:999 1 520px;min-width:0;box-sizing:border-box}
+#planside{flex:1 1 320px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;background:#fff;color:var(--navy);border:1px solid var(--edge);border-radius:18px;padding:12px 16px;text-align:left}
+#planside[hidden],#planside [hidden]{display:none!important}
+body.asking #planside{animation:slidein .5s ease both}@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#planside .ptabs{display:flex;gap:4px;border-bottom:1px solid var(--edge)}
+#planside button{margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--navy);cursor:pointer;font:700 14px/1.3 inherit;font-family:inherit}
+#planside .ptabs button{padding:10px;border-bottom:3px solid transparent}#planside .ptabs button[aria-pressed=true]{border-bottom-color:#d9a21b}
+#pplan,#pseason{flex:1;min-height:0;overflow:auto}
+#pplan h4{margin:10px 0 4px;font:700 16px/1.3 var(--serif)}
+#planside #pplan button{display:grid;grid-template-columns:66px 14px minmax(0,1fr);gap:8px;width:100%;padding:0;text-align:left;font-weight:400}
+.ptime{text-align:right;color:#5a6478;font-size:13px;padding-top:2px}
+.pline{position:relative}.pline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e8d9ad}
+.pline::after{content:'';position:absolute;left:1px;top:4px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:3px solid #d9a21b;background:#fff}
+.changed>.pline::after{border-color:#1f7a4d;background:#1f7a4d}
+.ptext{padding-bottom:10px}.ptext b{display:block}.ptext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:#4a5266}
+#pseason.tl{padding:12px;background:#6f685d}#pseason .months,#pseason .tline{grid-template-columns:1fr;gap:4px}#pseason .months>b{display:none}#pseason .tline{pointer-events:none}
+#planside #pback{align-self:flex-start;padding:6px 0;color:#1d4ed8}
+body.asking #chat{display:flex;flex-direction:column}
+@media(min-width:900px){
+body.asking #askview{height:calc(100vh - 24px);min-height:460px;flex-wrap:nowrap}
+body.asking #chatbody{flex:1;min-height:0}
+body.asking #talk{flex:1;min-height:0;overflow:auto}
+body.asking #chips,body.asking .followup{flex:none}
+}
+#talk{position:relative;display:flex;flex-direction:column;gap:8px}#talk>*{flex:none}
+/* home page, following the preview the user supplied */
+.brand .sun{color:#aa6500;font-size:32px;line-height:1}
+body:not(.planned) .homegrid #pf.planner{margin:0}
+.topbar{max-width:1240px}
+body:not(.planned) .topnav #navplan{border-bottom-color:#efac00}
+body:not(.planned) header#hero{max-width:1240px}
+body:not(.planned) .banner{aspect-ratio:1492/254;min-height:0;background:url('home-banner.jpg') center/cover}
+body:not(.planned) .banner::after,body:not(.planned) .bphoto,body:not(.planned) .bcredit{display:none}
+body:not(.planned) .btext{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:not(.planned) .homegrid{grid-template-columns:1.06fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:850px){body:not(.planned) .homegrid{grid-template-columns:minmax(0,1fr)}body:not(.planned) .banner{border-radius:10px}}
+body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1px solid #e7e0d4;border-radius:20px;box-shadow:0 5px 14px #4736140c;padding:25px}
+.sidecard{flex:1;display:flex;flex-direction:column;min-width:0;color:var(--navy);text-align:left}
+.planner .cardhead,.sidecard .cardhead{font:700 32px/1.2 Georgia,serif;letter-spacing:-.7px}
+.planner .cardhead span,.sidecard .cardhead .sun{color:#a56400}
+#pf.planner .field>input,#pf.planner .field>select,#pf.planner .modes,#pf.planner .daysbox{height:49px;border-color:#bcb6ae;font-size:16px}
+#pf.planner .modes label:has(:checked){background:#ffedb9}
+#pf .likes{border-color:#bcb6ae;padding:13px}
+#pf.planner #pgo{background:#ffbb08;border-radius:12px;padding:15px;font:700 21px Georgia,serif;margin-top:4px}#pf.planner #pgo:hover{background:#ffcd44}
+.ideahelp{color:#50586a;margin:6px 0 10px}
+#saved .idea{display:flex;align-items:center;gap:14px;width:100%;flex:1;margin:0;padding:10px 4px;background:none;border:0;border-bottom:1px solid #eee9e2;border-radius:11px;box-shadow:none;color:var(--navy);text-align:left;cursor:pointer;font:inherit}
+#saved .idea:hover,#saved .idea[aria-pressed=true]{background:#ffedb9}
+.idea img{width:38%;aspect-ratio:2.34;object-fit:cover;border-radius:12px;flex:none}
+.ideatext{flex:1;min-width:0;font-size:14px}.ideatext strong{display:block;font:700 25px/1.2 Georgia,serif;margin-bottom:4px}.idea .go{font-size:28px}
+.sidecard .note{text-align:center;margin:0;padding-top:16px;color:#52586a;font-size:14px}
+@media(max-width:850px){.planner .cardhead,.sidecard .cardhead{font-size:24px}body .planner,body #onboard,.sidecard,#saved .savedcard{padding:16px}.ideatext strong{font-size:20px}}
+.knowicon svg{width:20px;height:20px;color:#8a5a00}.knowbulb svg{width:24px;height:24px;color:#a96f00;vertical-align:-4px}
+#chatload{width:100%;max-width:760px;margin:0 auto;background:#fffdf8;border:2px solid #ecd4a2;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:12px}
+#chatload[hidden]{display:none}
+#chatload h4{margin:2px 12px;font:700 clamp(19px,2.4vw,28px)/1.2 Georgia,serif;color:#0d2c4a}
+#chatload p{margin:2px 12px;color:#48657a;font-size:14px}#chatload p+p{font-size:12px;min-height:1.4em}
+#chatbody .botrow:has(#answer[data-wait]){display:none}
+/* line icons, as in the home page picture */
+:root{--i-compass:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2710%27/%3E%3Cpath%20d%3D%27m16%208-2.5%205.5L8%2016l2.5-5.5z%27/%3E%3C/svg%3E");--i-bookmark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203h12v18l-6-4.5L6%2021z%27/%3E%3C/svg%3E");--i-map:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m3%206%206-2%206%202%206-2v14l-6%202-6-2-6%202zM9%204v14M15%206v14%27/%3E%3C/svg%3E");--i-pin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2022s7-6.5%207-12a7%207%200%200%200-14%200c0%205.5%207%2012%207%2012z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%272.5%27/%3E%3C/svg%3E");--i-car:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2017v-5l2-5h12l2%205v5zM4%2012h16M7%2017v2M17%2017v2M7%2014.5h1M16%2014.5h1%27/%3E%3C/svg%3E");--i-plane:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10.5%203.5a1.5%201.5%200%200%201%203%200V9l8%205v2l-8-2.5V19l2%201.5V22l-3.5-1-3.5%201v-1.5l2-1.5v-5.5L2.5%2016v-2l8-5z%27/%3E%3C/svg%3E");--i-bed:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206v13M3%2016h18v3M3%2012h18v4M21%2012a3%203%200%200%200-3-3h-7v3%27/%3E%3C/svg%3E");--i-sliders:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h18M3%2012h18M3%2018h18%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%276%27%20r%3D%272%27%20fill%3D%27white%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2712%27%20r%3D%272%27%20fill%3D%27white%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2718%27%20r%3D%272%27%20fill%3D%27white%27/%3E%3C/svg%3E");--i-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E");}
+.ic,#navplan::before,#navsaved::before,.modes label::before,#pf .likes summary::before,#pf .likes summary::after{content:'';display:inline-block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;vertical-align:-4px}
+.ic.compass{--m:var(--i-compass)}.ic.bookmark{--m:var(--i-bookmark)}.ic.map{--m:var(--i-map)}.ic.pin{--m:var(--i-pin)}.ic.car{--m:var(--i-car)}.ic.plane{--m:var(--i-plane)}.ic.bed{--m:var(--i-bed)}.ic.sliders{--m:var(--i-sliders)}.ic.chevron{--m:var(--i-chevron)}
+.cardhead .ic{width:36px;height:36px;color:#b87900;margin-right:6px}.savedsub .ic{margin-right:10px;color:#b87900}
+#navplan::before{--m:var(--i-map);margin-right:8px;color:#b87900}#navsaved::before{--m:var(--i-bookmark);margin-right:8px;color:#b87900}
+.topnav #navsaved{border-left:1px solid #cfc6b4;padding-left:20px;margin-left:10px}
+#pf.planner #from{padding-left:46px;background:#fff var(--i-pin) 14px center/20px no-repeat}
+#pf.planner .modes label::before{--m:var(--i-car)}#pf.planner .modes label:has([value=fly])::before{--m:var(--i-plane)}
+#pf.planner .daysbox #dminus{border-right:1px solid #ddd6c8;border-radius:0;width:56px}#pf.planner .daysbox #dplus{border-left:1px solid #ddd6c8;border-radius:0;width:56px}
+#pf .likes summary{list-style:none;display:flex;align-items:center;gap:14px}#pf .likes summary::-webkit-details-marker{display:none}
+#pf .likes summary::before{--m:var(--i-sliders);color:#b87900}#pf .likes summary::after{--m:var(--i-chevron);margin-left:auto}#pf .likes[open] summary::after{transform:rotate(180deg)}
+#saved .savedcard{flex:1;gap:8px;color:var(--navy);text-align:left}
+#saved .savedtop{gap:12px}#saved .savedtop .cardhead{margin-right:auto;font-size:26px}#saved .savedcard h2{margin:0;font:700 26px/1.2 Georgia,serif;color:var(--navy)}
+#saved .savedphoto{height:170px;flex:none}
+#saved .savedcard .savedname{margin:2px 0 0;font:700 32px/1.2 Georgia,serif}
+#saved .savedsub{display:flex;align-items:center;white-space:pre-wrap}
+#saved .saveddays{margin:2px 0;padding:0}#saved .saveddays li{position:relative;padding:8px 0 8px 40px;gap:18px;border:0}
+#saved .saveddays li span{flex:1;border-bottom:1px solid #eadfce;padding-bottom:8px;margin-bottom:-8px}#saved .saveddays li:last-child span{border:0}
+#saved .saveddays li:not(.more)::before{content:'';position:absolute;left:12px;top:12px;width:11px;height:11px;border:3px solid #e8a200;border-radius:50%;background:#fff;box-sizing:content-box;z-index:1}
+#saved .saveddays li:not(.more):not(:last-child)::after{content:'';position:absolute;left:19px;top:22px;bottom:-14px;width:3px;background:#e8a200}
+#saved .savedcard button.primary{margin-top:auto;background:#fff;color:var(--navy);border:2px solid #d9a21b;border-radius:14px;padding:13px;font:700 18px Georgia,serif;box-shadow:none}
+@media(max-width:850px){#saved .savedtop .cardhead,#saved .savedcard h2{font-size:21px}#saved .savedcard .savedname{font-size:26px}.topnav #navsaved{padding-left:10px;margin-left:4px}}
+@media(max-width:480px){#pf.planner .modes label{gap:4px;padding-left:4px;padding-right:4px;font-size:14px;min-width:0}#pf.planner .modes label::before{width:16px;height:16px;margin:0}#pf.planner .daysbox #dminus,#pf.planner .daysbox #dplus{width:40px}}
+#pf #refused{margin:0;padding:12px 16px;background:#fdecea;border:2px solid #c0392b;border-radius:12px;color:#8e1b10;font-weight:700;font-size:16px;text-align:left;text-shadow:none}
+#pf #refused[hidden]{display:none}
 </style></head><body>
 <div class="topbar">
 <button type="button" class="brand" id="brand"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 29 22 14l9 8 11-9 20 16M32 3v5M20 6l3 4M44 6l-3 4" fill="none" stroke="#a96f00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Golden Window</h1></button>
@@ -321,19 +420,21 @@ body.planned:not(.editing) .banner{min-height:100px}
 <div class="onrow"><button type="button" id="onsave">Save and continue</button><button type="button" id="onskip">Skip</button></div>
 </div>
 <form id="pf" class="planner">
-<h2 class="cardhead">🧭 Plan a new trip</h2>
+<h2 class="cardhead"><span class="ic compass" aria-hidden="true"></span> Plan a new trip</h2>
 <label class="field">Starting from<input id="from" required placeholder="Your city" aria-label="Starting city"></label>
 <div class="pair"><label class="field">Destination state<select id="state"><option>California</option></select></label><label class="field">City or area<select id="city" aria-label="City or area"><option value="">All areas</option></select></label></div>
-<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>🚗 Drive</label><label><input type="radio" name="mode" value="fly">✈️ Flight</label></div></div>
+<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>Drive</label><label><input type="radio" name="mode" value="fly">Flight</label></div></div>
 <div class="field">Duration<div class="daysbox"><button type="button" id="dminus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" max="60" step="1" value="3" required aria-label="Number of days"><span>days</span><button type="button" id="dplus" aria-label="One day more">+</button></div></div></div>
 <details class="likes"><summary>Browse interests <span id="likecount"></span></summary><div class="likechips" id="triplikes"></div><button type="button" id="mylikes">Edit my usual</button></details>
-<button id="pgo">Plan my trip →</button>
+<p id="refused" role="alert" hidden></p><button id="pgo">Plan my trip →</button>
 </form>
 </div>
 <div id="saved" hidden></div>
 </div>
 <div id="today" hidden></div>
+
 </div></header>
+<div id="loader" role="status" hidden><div class="scene"><img src="loader-bg.jpg" alt=""><img src="loader-car.png" alt=""></div><h3>Planning your trip…</h3><p id="lroute"></p><p id="lstep"></p></div>
 <main id="detail" hidden>
 <a href="#" class="back">← All trips</a>
 <div class="panel">
@@ -353,11 +454,22 @@ body.planned:not(.editing) .banner{min-height:100px}
 <div id="board">
 <aside id="side">
 <section id="knowside"></section>
-<h2 class="askhead">Ask or change your trip</h2>
-<div class="followup"><form id="f"><input id="q" placeholder="Ask a follow-up question" aria-label="Question"><button id="go">Ask</button></form></div>
-<p id="answer"></p>
 </aside>
-<section class="sec" id="itin" hidden><button type="button" id="foldbtn" hidden></button><div id="itinText"></div><div class="legend" id="itinNote"></div><button type="button" id="retry" hidden>Try again</button><div id="itintrace" hidden></div></section>
+<section class="sec" id="itin" hidden><div id="itinText"></div><div class="legend" id="itinNote"></div><button type="button" id="retry" hidden>Try again</button><div id="itintrace" hidden></div></section>
+<div id="askview">
+<section id="chat">
+<div class="chathead"><span aria-hidden="true">✦</span><h2>Ask Golden Window</h2><button type="button" id="chattoggle" aria-expanded="true" aria-label="Hide or show the chat"></button></div>
+<div id="chatbody"><div id="talk"><div id="log"></div><p id="asked"></p><div id="chatload" role="status" hidden><div class="scene"><img src="loader-bg.jpg" alt=""><img src="loader-car.png" alt=""></div><h4>Checking your trip…</h4><p id="croute"></p><p id="cstep"></p></div>
+<div class="botrow"><span class="ava" aria-hidden="true">🌅</span><p id="answer"></p></div></div>
+<div id="chips"><button type="button">Check road conditions</button><button type="button">What must I book?</button><button type="button">Add a sunset stop</button></div>
+<div class="followup"><form id="f"><input id="q" placeholder="Ask about your trip or request a change…" aria-label="Question"><button id="go">Ask ↑</button></form></div></div>
+</section>
+<aside id="planside" aria-label="Your plan" hidden>
+<nav class="ptabs"><button type="button" id="ptplan" aria-pressed="true">Your plan</button><button type="button" id="ptseason" aria-pressed="false">Best time to visit</button></nav>
+<div id="pplan"></div><div id="pseason" class="glass tl" hidden></div>
+<button type="button" id="pback">↑ Back to full itinerary</button>
+</aside>
+</div>
 </div>
 <div class="legend" id="hsources"></div>
 <div id="trace"></div>
@@ -615,7 +727,7 @@ $('f').onsubmit=e=>{e.preventDefault();if(busy)return;
   $('hsources').replaceChildren();
   if(!openPlan){askDest='';}
   if(!openPlan)return ask($('q').value||$('q').placeholder,$('answer'),$('trace'));
-  const q=$('q').value.trim();if(q)followUp(q)};
+  const q=$('q').value.trim();openAskView();if(q)followUp(q)};
 $('cf').onsubmit=e=>{e.preventDefault();
   const q=$('cq').value.trim();if(!q||busy)return;
   askDest='';
@@ -644,7 +756,7 @@ async function fillCities(state,picked){
   cityData||=fetch('/api/cities').then(r=>r.ok?r.json():{}).catch(()=>({}));
   const names=[...((await cityData)[state]||[])];
   if($('state').value!==state)return;   // the state changed while the towns were loading
-  const areas=AREAS[state]||[];
+  const areas=[...new Set([...(POPULAR_PLACES[state]||[]),...(AREAS[state]||[])])];
   if(picked&&!names.includes(picked)&&!areas.includes(picked))names.unshift(picked);
   const group=(label,list)=>{const g=el('optgroup');g.label=label;g.append(...list.map(n=>el('option',n)));return g};
   const all=el('option','All areas');all.value='';
@@ -667,6 +779,8 @@ function impossible(mode,from,state){
   return '';
 }
 let hawaiiTowns=[];
+// the warning goes away as soon as the trip is edited
+for(const type of ['input','change'])$('pf').addEventListener(type,()=>{$('refused').hidden=true});
 const post=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 function tripLinks(mode,from,dest){
   const e=encodeURIComponent;
@@ -795,11 +909,13 @@ $('pf').onsubmit=async e=>{e.preventDefault();
   const mode=document.querySelector('[name=mode]:checked').value;
   hawaiiTowns=(await cityData).Hawaii||[];
   const refused=impossible(mode,from,state);
-  if(refused){status(refused);return}
+  // shown inside the form, by the button that was pressed, not in the status line further down
+  $('refused').textContent=refused?'⚠️ '+refused:'';$('refused').hidden=!refused;
+  if(refused){status('');$('refused').scrollIntoView({block:'nearest'});return}
   const t={from,days:$('days').value,mode,dest:city?city+', '+state:state,likes:picked($('triplikes'))};
   busy=true;$('pgo').disabled=$('go').disabled=true;
   document.body.classList.remove('planned');
-  status('');$('today').hidden=false;$('today').dataset.wait='Finding places in '+t.dest+'… this can take a minute.';$('today').classList.add('waiting');
+  status('');planning(true,t);$('today').hidden=false;$('today').dataset.wait='Finding places in '+t.dest+'… this can take a minute.';$('today').classList.add('waiting');
   let listed=true,problem='';
   try{
     let r=await post('/api/place',{state,city});
@@ -819,8 +935,18 @@ $('pf').onsubmit=async e=>{e.preventDefault();
   busy=false;$('pgo').disabled=false;
   await writePlan(t,listed,problem);
 };
-// the itinerary, with its note and links only once there is something to act on
+// the big loader stays up from "Plan my trip" until the itinerary is ready
+function planning(on,t){
+  if(on)$('lroute').textContent=t.from+' → '+t.dest.split(',')[0];else $('lstep').textContent='';
+  $('loader').hidden=!on;document.body.classList.toggle('planning',on);
+}
+for(const id of ['today','itinText'])new MutationObserver(()=>{const w=$(id).dataset.wait;if(w&&w!=='Planning your trip…')$('lstep').textContent=w}).observe($(id),{attributeFilter:['data-wait']});
 async function writePlan(t,listed,problem){
+  planning(true,t);
+  try{await planSteps(t,listed,problem)}finally{planning(false)}
+}
+// the itinerary, with its note and links only once there is something to act on
+async function planSteps(t,listed,problem){
   $('retry').hidden=true;$('itinNote').textContent='';$('itinLinks').replaceChildren();
   $('itin').querySelectorAll('.aiwarn,.saveask').forEach(x=>x.remove());
   askDest=t.dest;
@@ -843,7 +969,7 @@ async function writePlan(t,listed,problem){
   if(/^\W*cannot plan:/i.test(text.trim())){$('itinNote').textContent='';return}
   openTrip=tripId(t);
   setOpenPlan({id:openTrip,t,text});
-  showPlan(t,problem);foldPlan(false);
+  showPlan(t,problem);
   askToSave(t,text);
 }
 const tripId=t=>[t.dest,t.from,t.days,t.mode].join('|');
@@ -857,15 +983,45 @@ async function destPhoto(dest,box,credit){
   const got=await (destPics[dest]||=wikiPics(names,1600));
   if(!Object.keys(got).length)delete destPics[dest];
   const pic=names.map(n=>got[n]).find(x=>x&&/\.jpe?g$/i.test(x.file));
-  if(!pic||box.dataset.dest!==dest)return;
+  if(box.dataset.dest!==dest)return;
+  if(!pic){
+    // Wikipedia has no photo for "California" as a whole: use one of the app's own, never a bare colour
+    if(names[names.length-1]==='California')box.style.backgroundImage='url("idea-'+(/yosemite/i.test(dest)?2:/napa|sonoma/i.test(dest)?3:1)+'.jpg")';
+    return;
+  }
   box.style.backgroundImage='url("'+pic.src+'")';
   if(credit){credit.textContent='Photo: Wikimedia';credit.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pic.file)}
+}
+// a free picture for each stop; an icon on a colour wash when none is found
+const placePics={},GENERIC=/^(state|national|park|beach|lake|road|point|city|county|trail|area|center|drive|view|downtown|historic|the)$/i;
+async function findPlace(name,state){
+  const clean=name.replace(/\(.*?\)/g,' ').replace(/\b(parking( lot| area)?|trailhead|visitor center)\b/gi,' ').replace(/\s+/g,' ').trim();
+  if(!clean||/^(your |the )?(hotel|lodge|lodging|home|room)\b/i.test(clean))return null;
+  const jpg=x=>x&&/\.jpe?g$/i.test(x.file);
+  const exact=(await wikiPics([clean],640))[clean];if(jpg(exact))return exact;
+  // otherwise search, and only trust a page that shares a telling word with the place
+  const words=clean.toLowerCase().split(/\W+/).filter(w=>w.length>3&&!GENERIC.test(w));
+  try{
+    const url='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&prop=pageimages&piprop=thumbnail|name&pilicense=free&pithumbsize=640&gsrsearch='+encodeURIComponent(clean+' '+state);
+    const pages=Object.values((await (await fetch(url)).json()).query.pages).sort((a,b)=>a.index-b.index);
+    for(const pg of pages){
+      const x=pg.thumbnail&&{src:pg.thumbnail.source,file:pg.pageimage};
+      if(jpg(x)&&words.some(w=>pg.title.toLowerCase().includes(w)))return x;
+    }
+  }catch(e){}
+  return null;
+}
+async function placePhoto(name,dest,box){
+  const key=name+'|'+dest,pic=await (placePics[key]||=findPlace(name,String(dest).split(',').pop().trim()));
+  if(!pic){delete placePics[key];return}
+  box.textContent='';box.style.backgroundImage='url("'+pic.src+'")';
+  const a=make('a','pcredit','Wikimedia');a.target='_blank';a.rel='noopener';a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pic.file);box.append(a);
 }
 function tripHead(t){
   const town=t.dest.split(',')[0].trim(),state=t.dest.includes(',')?t.dest.split(',').pop().trim():'',n=Number(t.days)-1;
   $('beyebrow').textContent=state;$('btitle').textContent=town;
   $('bsub').textContent=(t.mode==='drive'?'Drive':'Flight')+' from '+t.from+' · '+t.days+(t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'');
-  $('edit').textContent='✎ Change';
+  $('edit').textContent='✎ Edit trip';
   destPhoto(t.dest,$('bphoto'),$('bcredit'));
 }
 function homeHead(){
@@ -881,27 +1037,22 @@ function goHome(){
   return true;
 }
 $('brand').onclick=$('navplan').onclick=goHome;
-$('navsaved').onclick=()=>{if(!readTrips().length){status('No saved trips yet.');return}if(goHome())$('saved').scrollIntoView({behavior:'smooth'})};
+$('navsaved').onclick=()=>{if(goHome()){$('saved').scrollIntoView({behavior:'smooth',block:'nearest'});$('saved').firstChild.focus({preventScroll:true})}};
 const stepDays=by=>{$('days').value=Math.max(1,Math.min(60,(Number($('days').value)||1)+by))};
 $('dminus').onclick=()=>stepDays(-1);$('dplus').onclick=()=>stepDays(1);
 $('triplikes').addEventListener('change',()=>{const n=$('triplikes').querySelectorAll('input:checked').length;$('likecount').textContent=n?'· '+n+' picked':''});
 function setOpenPlan(plan){
   $('knowside').replaceChildren();
-  openPlan=plan;changedKeys=new Set();activeTab='plan';
-  $('q').placeholder=plan?'Ask or change something':'Ask a follow-up question';
+  openPlan=plan;changedKeys=new Set();activeTab='plan';closeAskView();
+  $('q').placeholder='Ask about your trip or request a change…';$('log').replaceChildren();$('asked').textContent='';$('chat').classList.remove('closed');
   $('q').value='';$('answer').textContent='';$('hsources').replaceChildren();
-  foldPlan(false);$('foldbtn').hidden=true;
+  
 }
-function foldPlan(folded){
-  $('itin').classList.toggle('folded',folded);
-  $('foldbtn').hidden=false;$('foldbtn').textContent=folded?'▸ Show itinerary':'▾ Hide itinerary';
-}
-$('foldbtn').onclick=()=>foldPlan(!$('itin').classList.contains('folded'));
 function renderPlan(t,text,note){
   $('itin').querySelectorAll('.aiwarn').forEach(x=>x.remove());$('itinLinks').replaceChildren();
   $('itinText').textContent=text;
-  showPlan(t,note);
   tripHead(t);
+  showPlan(t,note);   // after the header, so its route and overnight photo stay
 }
 function followPrompt(q,rule=''){
   const t=openPlan.t;
@@ -913,7 +1064,96 @@ function followPrompt(q,rule=''){
     +'B) They are asking a question. Do not rewrite the itinerary. Reply in short bullet points, each starting with "- ". If you suggest activities they could add to the trip, put each on its own line starting with "+ " and nothing else starting with "+ ". Every specific place or activity you suggest goes on such a line and not only in a bullet, one line for each, starting with its day when it has one, such as "+ Day 2: Sunset at Commons Beach". Never make such a line out of advice to check or look into something.\n'
     +'Only if no part of a change can be made, treat it as B, say why in one bullet, and offer alternatives as "+ " lines. Write plain text without markdown headings.'+POPULAR;
 }
-async function followUp(q){
+// while a question is being worked on, the same road picture plays inside the chat
+new MutationObserver(()=>{
+  const wait=$('answer').dataset.wait,box=$('chatload'),was=box.hidden;
+  box.hidden=!wait;
+  if(!wait)return;
+  $('cstep').textContent=wait;
+  if(openPlan)$('croute').textContent=openPlan.t.from+' → '+openPlan.t.dest.split(',')[0];
+  if(was&&document.body.classList.contains('asking'))$('talk').scrollTop=$('asked').offsetTop-4;
+}).observe($('answer'),{attributeFilter:['data-wait']});
+// Ask glides down to one screen with the conversation and the plan side by side
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openAskView(){
+  if(!openPlan)return;
+  $('chat').classList.remove('closed');$('chattoggle').setAttribute('aria-expanded','true');
+  document.body.classList.add('asking');$('planside').hidden=false;drawPlanSide();
+  requestAnimationFrame(()=>$('askview').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'}));
+}
+function closeAskView(){document.body.classList.remove('asking');$('planside').hidden=true}
+function drawPlanSide(){
+  if($('planside').hidden||!lastPlan)return;
+  const box=$('pplan');box.replaceChildren();let day=null;
+  for(const s of lastPlan.stops){
+    if(s.day!==day){day=s.day;box.append(make('h4','','Day '+day+(s.title?' · '+s.title:'')))}
+    const key=s.day+'|'+s.part,row=make('button',changedKeys.has(key)?'changed':''),text=make('span','ptext');row.type='button';
+    text.append(make('b','',s.to||s.part[0].toUpperCase()+s.part.slice(1)),make('span','',s.what));
+    row.append(make('span','ptime',s.time),make('span','pline'),text);
+    row.onclick=()=>{if($('itinText').jump){$('itinText').jump(key);$('itinText').querySelector('.trip').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'})}};
+    box.append(row);
+  }
+}
+function sideTab(season){
+  $('ptplan').setAttribute('aria-pressed',!season);$('ptseason').setAttribute('aria-pressed',season);
+  $('pplan').hidden=season;$('pseason').hidden=!season;
+  if(!season)return;
+  const source=$('timeline').closest('.sec'),ok=!source.hidden&&source.style.display!=='none'&&$('timeline').childNodes.length;
+  $('pseason').replaceChildren(...(ok?[...$('timeline').childNodes].map(x=>x.cloneNode(true)):[make('p','','No season dates are loaded for this state.')]));
+}
+$('ptplan').onclick=()=>sideTab(false);$('ptseason').onclick=()=>sideTab(true);
+$('pback').onclick=()=>window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});
+// keep the newest question and its answer in view inside the conversation
+let settle=0;
+new MutationObserver(()=>{
+  if(!document.body.classList.contains('asking'))return;
+  $('talk').scrollTop=$('asked').offsetTop-4;
+  // the plan above can change height while answering, so line the view up again if it is still on screen
+  clearTimeout(settle);settle=setTimeout(()=>{const off=$('askview').getBoundingClientRect().top;if(Math.abs(off-12)>2&&Math.abs(off)<160)$('askview').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},250);
+}).observe($('answer'),{childList:true,subtree:true,attributes:true});
+// the earlier question and answer move up into the conversation
+function keepTalk(){
+  const asked=$('asked').textContent;if(!asked)return;
+  const parts=[...$('answer').querySelectorAll('.bullets li,.addhead')].map(x=>x.textContent.trim()).filter(x=>!/^Tick what/.test(x));
+  const said=parts.length?parts.join('\n'):$('answer').textContent.trim();
+  $('log').append(make('p','said me',asked));if(said)$('log').append(make('p','said bot',said));
+  while($('log').children.length>8)$('log').firstChild.remove();
+}
+// "add a sunset" with no day named: ask which day, offering only the days that can fit one
+const asksSunset=q=>/^\W*(please |can you |could you |i (want|would like|'d like) (to )?)?(add|include|put|see|watch)\b[^?]*\bsunset/i.test(q)&&!/\bdays?\s*\d|\b(all|every|each|first|last)\b|\badd these\b/i.test(q);
+function pickSunsetDays(q){
+  const flat=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''),home=flat(String(openPlan.t.from).split(',')[0]);
+  const days=[...new Set(lastPlan.stops.map(p=>p.day))],open=[],full=[],back=[];
+  for(const d of days){
+    const stops=lastPlan.stops.filter(p=>p.day===d),eve=stops.find(p=>p.part==='evening');
+    if(stops.some(p=>/sunset/i.test(p.what)))full.push(d);
+    // the trip home can be in the afternoon, with no evening line that day
+    else if([eve||stops[stops.length-1]].some(e=>(home&&flat(e.to).startsWith(home))||/\b((drive|head|fly|return)\w*( back)? home|arrive (back )?home|return flight)\b/i.test(e.what)))back.push(d);
+    else open.push({d,where:(eve&&eve.to)||stops[0].title});
+  }
+  keepTalk();$('asked').textContent=q;$('q').value='';openAskView();
+  const box=$('answer'),picks=make('div','addlist'),nodes=[];
+  nodes.push(make('p','addhead',open.length?'Which day would you like to see the sunset?':'There is no free evening for another sunset.'));
+  for(const x of open){const row=make('label',''),tick=make('input','');tick.type='checkbox';tick.value=x.d;row.append(tick,make('span','','Day '+x.d+(x.where?' · '+x.where:'')));picks.append(row)}
+  if(open.length){
+    const go=make('button','','Add sunset');go.type='button';go.disabled=true;
+    picks.onchange=()=>{go.disabled=!picks.querySelector(':checked')};
+    go.onclick=()=>{if(busy)return;
+      const chosen=[...picks.querySelectorAll(':checked')].map(x=>x.value),list=chosen.map(d=>'day '+d).join(' and ');
+      followUp('Add a sunset stop on '+list+'. Change the evening of '+list+' to a popular sunset viewpoint near where that day is, and use the word sunset in that line.','Add a sunset on '+chosen.map(d=>'Day '+d).join(' and '))};
+    picks.append(go);nodes.push(picks);
+  }
+  const why=[...full.map(d=>'Day '+d+' already has a sunset.'),...back.map(d=>'Day '+d+' ends with the trip home.')];
+  if(why.length)nodes.push(make('p','mute',why.join(' ')));
+  box.replaceChildren();
+  if(openPlan.draft)showDraft('');
+  box.prepend(...nodes);
+}
+async function followUp(q,label){
+  if(busy)return;
+  if(asksSunset(q)&&lastPlan)return pickSunsetDays(q);
+  keepTalk();$('asked').textContent=label||(q.startsWith('Add these to the itinerary')?'Add the ticked places to my trip':q);
+  openAskView();
   askDest=openPlan.t.dest;
   const trip=await travel(openPlan.t);
   const plan=openPlan,ok=await ask(followPrompt(q,travelRule(openPlan.t,trip)),$('answer'),$('trace'));
@@ -924,7 +1164,7 @@ async function followUp(q){
   let updated=reply.replace(/^[\s\S]*?UPDATED ITINERARY\s*:?\s*/i,'');
   const isPlan=/^\s*day\s*\d+/im.test(updated)&&/^\s*morning\s*:/im.test(updated);
   if(isPlan){updated=await addSunTimes(updated,plan.t.dest,trip.far);if(openPlan!==plan)return}
-  if(isPlan)applyChange(updated,q.startsWith('Add these to the itinerary')?'':q,q,trip);else{
+  if(isPlan)applyChange(updated,label||(q.startsWith('Add these to the itinerary')?'':q),q,trip);else{
     const guide=await sunGuide(plan.t.dest,sunWords(q));
     if(openPlan===plan)showAnswer([reply.replace(/^\s*UPDATED ITINERARY\s*:?\s*/i,''),...guide.map(x=>'- '+x)].join('\n'));
   }
@@ -1021,7 +1261,7 @@ async function addSunTimes(text,dest,far){
     const latest=Math.floor((sun-20-drive)/5)*5,planned=minutesOf(time);
     const start=planned==null||planned>latest?clock(latest):time;
     const said=(word==='sunrise'?'Sunrise':'Sunset')+' is about '+clock(sun)+'.';
-    const clean=rest.replace(/\s*(Sunrise|Sunset) is about \d{1,2}:\d{2} [AP]M\./g,'');
+    const clean=rest.replace(/(^|[.!?])\s*(?:The )?(?:Sunrise|Sunset)(?: time)?(?: (?:here|there|today))? (?:is|will be|happens|falls)\b[^.!?]*?\d{1,2}:\d{2}\s*[AP]M[^.!?]*(?:[.!?]|$)/gi,'$1');
     const at=clean.search(/\s*Parking\s*:/i),what=at<0?clean:clean.slice(0,at),parking=at<0?'':clean.slice(at);
     out.push(head+start+route+what.trimEnd().replace(/([^.!?])$/,'$1.')+' '+said+(parking||''));
   }
@@ -1078,7 +1318,7 @@ function applyChange(reply,asked,request,trip){
   if(!changes.length){
     openPlan.draft=draft;openPlan.draftT=draftT;
     showAnswer(skipped.length?skipped.map(x=>'- '+x).join('\n'):after?'- Nothing in your itinerary changed. Try naming the day and the activity, for example "add kayaking on day 2".':'- That change could not be read, so your itinerary is as it was. Please ask again.');
-    foldPlan(false);return;
+    return;
   }
   skipped.push(...missedSun(request,after.stops),...outOfOrder(after.stops));
   if(trip.far&&earlySunrise(text))skipped.push('The Day 1 sunrise cannot be reached after travelling from '+openPlan.t.from+'. See it on a later morning.');
@@ -1094,22 +1334,24 @@ function showDraft(asked){
   renderPlan(openPlan.draftT,openPlan.draft,'');
   const changes=planChanges(before,lastPlan);
   changedKeys=new Set(changes.map(c=>c.key).filter(Boolean));
-  renderPlan(openPlan.draftT,openPlan.draft,'');foldPlan(false);
+  renderPlan(openPlan.draftT,openPlan.draft,'');
   const offer=$('itin').querySelector('.saveask');if(offer)offer.remove();
   // the reply and its buttons sit under the question, where the traveller is looking
-  const jump=key=>{const i=lastPlan.stops.findIndex(p=>p.day+'|'+p.part===key);if(i>=0)$('itinText').querySelectorAll('.waypoint')[i].click()};
+  const jump=key=>$('itinText').jump&&$('itinText').jump(key);
   const panel=make('div','draft'),list=make('ul','bullets');
   for(const c of changes){
-    const li=make('li','',c.text+' ');
-    if(c.key){const see=make('button','see','Show');see.type='button';see.onclick=()=>{jump(c.key);$('itinText').querySelector('.trip').scrollIntoView({behavior:'smooth',block:'center'})};li.append(see)}
+    const li=make('li',''),part=c.text.match(/^(Day \d+[^:]{0,30}):\s*(.*)$/s);
+    if(part)li.append(make('b','chgwhen',part[1]));
+    li.append(make('span','',part?part[2]:c.text));
+    if(c.key){const see=make('button','see','Show in plan →');see.type='button';see.onclick=()=>{jump(c.key);$('itinText').querySelector('.trip').scrollIntoView({behavior:'smooth',block:'center'})};li.append(see)}
     list.append(li);
   }
   for(const x of openPlan.skipped||[])list.append(make('li','skipped','⚠️ '+x));
   if(changedKeys.size)jump([...changedKeys][0]);
-  const head=make('p','addhead','✏️ Itinerary updated, not saved yet'+(asked?' · you asked: "'+asked+'"':''));
+  const head=make('p','addhead','✏️ Itinerary updated, not saved yet'+(asked&&asked!==$('asked').textContent?' · you asked: "'+asked+'"':''));
   const row=make('div','saverow'),yes=make('button','','Save changes'),no=make('button','quiet','Discard');
   yes.type=no.type='button';row.append(yes,no);
-  const clearMarks=()=>{changedKeys=new Set();$('itinText').querySelectorAll('.waypoint.changed').forEach(d=>d.classList.remove('changed'));$('itinText').querySelectorAll('.updated').forEach(x=>x.remove())};
+  const clearMarks=()=>{changedKeys=new Set();$('itinText').querySelectorAll('.updated').forEach(x=>x.remove());drawPlanSide()};
   yes.onclick=()=>{
     const {id,draft:text,draftT:t}=openPlan;
     writeTrips([{id,t,text,saved:Date.now()},...readTrips().filter(x=>x.id!==id)]);
@@ -1142,7 +1384,7 @@ function showAnswer(reply){
   }
   linkify(list);
   if(openPlan.draft){const reply=[...box.childNodes];box.replaceChildren();showDraft('');box.prepend(...reply)}
-  else foldPlan(true);
+  else if(!document.body.classList.contains('asking'))$('chat').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function askToSave(t,text){
   const bar=document.createElement('div'),words=document.createElement('div'),yes=document.createElement('button'),no=document.createElement('button');
@@ -1163,6 +1405,11 @@ function askToSave(t,text){
 }
 function showPlan(t,problem){
   formatPlan($('itinText'),t.mode);
+  const towns=lastPlan?[...new Set(Object.values(lastPlan.stays))]:[];
+  if(towns.length){
+    $('bsub').textContent=[t.from,...towns].join(' → ')+' · '+t.days+' days, '+(t.days-1)+(t.days-1===1?' night':' nights');
+    if(!t.dest.includes(','))destPhoto(towns[0]+', '+t.dest,$('bphoto'),$('bcredit'));
+  }
   // the warning sits with the Book now buttons; without that box it goes right under the plan
   const warn=document.createElement('div');warn.className='aiwarn';warn.setAttribute('role','note');
   warn.textContent='⚠️ AI suggestion: check times and prices before you book.';
@@ -1191,34 +1438,66 @@ function removeTrip(x){
 }
 // does a saved trip match the state or area picked in the search box?
 const matchesPick=x=>x.t.dest.toLowerCase().includes(($('city').value||$('state').value||'').toLowerCase());
+const POPULAR_PLACES={"Alabama":["Gulf Shores","Birmingham","Huntsville"],"Alaska":["Denali National Park","Seward","Juneau"],"Arizona":["Grand Canyon South Rim","Sedona","Page"],"Arkansas":["Hot Springs National Park","Bentonville","Buffalo National River"],"California":["Monterey","Yosemite","Napa Valley"],"Colorado":["Rocky Mountain National Park","Aspen","Denver"],"Connecticut":["Mystic","New Haven","Kent Falls"],"Delaware":["Rehoboth Beach","Lewes","Cape Henlopen"],"Florida":["Orlando","Miami Beach","Everglades National Park"],"Georgia":["Savannah","Atlanta","Blue Ridge"],"Hawaii":["Waik\u012bk\u012b","Haleakal\u0101","Hawai\u02bbi Volcanoes National Park"],"Idaho":["Sun Valley","Coeur d\u2019Alene","Shoshone Falls"],"Illinois":["Chicago","Starved Rock State Park","Galena"],"Indiana":["Indiana Dunes","Indianapolis","Brown County State Park"],"Iowa":["Des Moines","Dyersville","Pella"],"Kansas":["Flint Hills","Wichita","Lawrence"],"Kentucky":["Mammoth Cave","Louisville","Lexington"],"Louisiana":["New Orleans","Lafayette","Baton Rouge"],"Maine":["Acadia National Park","Portland","Bar Harbor"],"Maryland":["Baltimore","Annapolis","Ocean City"],"Massachusetts":["Boston","Cape Cod","Salem"],"Michigan":["Mackinac Island","Sleeping Bear Dunes","Detroit"],"Minnesota":["Minneapolis","Duluth","Boundary Waters"],"Mississippi":["Natchez","Biloxi","Oxford"],"Missouri":["St. Louis","Kansas City","Branson"],"Montana":["Glacier National Park","Bozeman","Missoula"],"Nebraska":["Omaha","Scotts Bluff","Kearney"],"Nevada":["Las Vegas","Red Rock Canyon","Valley of Fire"],"New Hampshire":["White Mountains","Portsmouth","Lake Winnipesaukee"],"New Jersey":["Cape May","Atlantic City","Princeton"],"New Mexico":["Santa Fe","Albuquerque","White Sands"],"New York":["New York City","Niagara Falls","Adirondacks"],"North Carolina":["Asheville","Outer Banks","Great Smoky Mountains"],"North Dakota":["Theodore Roosevelt National Park","Fargo","Medora"],"Ohio":["Cleveland","Hocking Hills","Cincinnati"],"Oklahoma":["Oklahoma City","Tulsa","Wichita Mountains"],"Oregon":["Cannon Beach","Columbia River Gorge","Crater Lake"],"Pennsylvania":["Philadelphia","Pittsburgh","Gettysburg"],"Rhode Island":["Newport","Providence","Block Island"],"South Carolina":["Charleston","Hilton Head Island","Myrtle Beach"],"South Dakota":["Mount Rushmore","Badlands National Park","Custer State Park"],"Tennessee":["Nashville","Memphis","Gatlinburg"],"Texas":["San Antonio","Austin","Big Bend National Park"],"Utah":["Zion","Bryce Canyon","Arches"],"Vermont":["Stowe","Burlington","Woodstock"],"Virginia":["Shenandoah National Park","Williamsburg","Virginia Beach"],"Washington":["Seattle","Mount Rainier","Olympic National Park"],"West Virginia":["New River Gorge","Harpers Ferry","Blackwater Falls"],"Wisconsin":["Door County","Madison","Wisconsin Dells"],"Wyoming":["Yellowstone","Grand Teton","Jackson"]};
+const WINTER_IDEAS=['Coastal walks and wildlife','Snowy peaks and valley views','Vineyards and cozy tasting rooms'];
 function showTrips(){
-  const list=readTrips(),box=$('saved');box.replaceChildren();box.hidden=!list.length;$('savedn').textContent=list.length;
-  if(!list.length)return;
+  const list=readTrips(),box=$('saved');box.replaceChildren();box.hidden=false;$('savedn').textContent=list.length;
   const part=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e};
   const button=(text,cls,click)=>{const e=part('button',cls,text);e.type='button';e.onclick=click;return e};
+  if(!list.length){const ideas=part('section','sidecard');ideas.tabIndex=-1;box.append(ideas);return showIdeas(ideas,part,button)}
+  // the trip for the destination picked in the form is shown in full, any others below it
   const main=list.find(matchesPick)||list[0];
-  // the trip for this destination, shown in full view
-  const card=part('section','savedcard'),head=part('div','savedtop'),days=part('ol','saveddays'),menu=part('details','savedmenu');
+  const card=part('section','savedcard'),head=part('div','savedtop'),days=part('ol','saveddays'),menu=part('details','savedmenu');card.tabIndex=-1;
   const sum=part('summary','','•••');sum.setAttribute('aria-label','More options');
   menu.append(sum,button('Delete trip','',()=>removeTrip(main)));
-  head.append(part('h2','cardhead','🔖 Your saved trip'),part('span','savedleft','Saved '+new Date(main.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})),menu);
+  const title=part('h2','cardhead');title.append(part('span','ic bookmark'),' Your saved trip');
+  head.append(title,part('span','savedleft','Saved '+new Date(main.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})),menu);
   const lines=main.text.replace(/\*\*|^#+\s*/gm,'').split('\n').map(x=>x.trim());
   const stays=[...new Set(lines.filter(x=>/^stay\s*:/i.test(x)).map(x=>x.replace(/^stay\s*:\s*/i,'').replace(/\s*\(.*|[.,;\s]+$/g,'')))];
   const titles=lines.map(x=>x.match(/^day\s*(\d+)\s*[:\-–—]?\s*(.*)$/i)).filter(Boolean);
   days.append(...titles.slice(0,4).map(m=>{const li=part('li');li.append(part('b','','Day '+m[1]),part('span','',m[2]));return li}));
   if(titles.length>4)days.append(part('li','more','+ '+(titles.length-4)+' more days'));
+  // a whole-state trip is named after the first town you sleep in
+  const place=main.t.dest.includes(',')||!stays.length?main.t.dest:stays[0]+', '+main.t.dest;
   const photo=part('div','savedphoto'),n=Number(main.t.days)-1;
-  destPhoto(main.t.dest,photo);
-  card.append(head,photo,part('h3','savedname',main.t.dest),part('p','savedsub',(main.t.mode==='drive'?'🚗':'✈️')+' From '+main.t.from+' · '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'')),days);
-  if(stays.length)card.append(part('p','savedsub','🛏️ '+stays.join(' · ')));
+  destPhoto(place,photo);
+  const trip=part('p','savedsub'),sleep=part('p','savedsub');
+  trip.append(part('span','ic '+(main.t.mode==='drive'?'car':'plane')),'From '+main.t.from+'  ·  '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):''));
+  sleep.append(part('span','ic bed'),stays.join(' · '));
+  card.append(head,photo,part('h3','savedname',place),trip,days);
+  if(stays.length)card.append(sleep);
   card.append(button('Open full itinerary →','primary',()=>openSaved(main)));box.append(card);
   const others=list.filter(x=>x!==main);
   if(others.length){
     const row=part('div','savedmore');
     row.append(...others.map(x=>{
       const pair=part('span','savedpair'),drop=button('✕','',()=>removeTrip(x));drop.setAttribute('aria-label','Delete '+tripTitle(x.t));
-      pair.append(button('🧳 '+tripTitle(x.t),'',()=>openSaved(x)),drop);return pair}));box.append(row);
+      pair.append(button(tripTitle(x.t),'',()=>openSaved(x)),drop);return pair}));box.append(row);
   }
+}
+function showIdeas(card,part,button){
+  const state=$('state').value,month=new Date().getMonth(),winter=month===11||month<2,ca=state==='California';
+  const head=part('h2','cardhead');head.append(part('span','sun','☼'),' '+(winter&&ca?'Winter trip ideas':'Trip ideas'));
+  card.append(head,part('p','ideahelp','Choose a place to fill in your destination.'));
+  (POPULAR_PLACES[state]||[]).forEach((place,i)=>{
+    const b=button('','idea',async()=>{
+      if($('city').dataset.state!==state)await fillCities(state,'');
+      $('city').value=place;showTrips();$('city').focus();
+    });
+    b.setAttribute('aria-pressed',$('city').value===place);
+    if(ca){const img=part('img');img.src='idea-'+(i+1)+'.jpg';img.alt='';b.append(img)}
+    const text=part('span','ideatext');text.append(part('strong','',place),part('span','',ca?(!winter&&i===1?'Granite cliffs and valley views':WINTER_IDEAS[i]):state));
+    b.append(text,part('span','go','›'));card.append(b);
+  });
+  card.append(part('p','note','Your saved trips will appear here.'));
+}
+// the season timeline belongs under a saved trip too, when the places loaded are for its state
+async function savedTimeline(x){
+  const state=x.t.dest.split(',').pop().trim(),loaded=()=>feedData&&feedData.place&&feedData.place.state===state;
+  // California has a hand-checked list, so loading it costs no AI call
+  if(!loaded()&&state==='California'){const r=await post('/api/place',{state,city:''});if(r.ok)await loadFeed()}
+  if(openTrip!==x.id||!loaded())return;
+  $('timeline').closest('.sec').style.display='';$('itin').hidden=false;
 }
 function openSaved(x){
   if(busy)return;
@@ -1233,7 +1512,8 @@ function openSaved(x){
   $('edit').hidden=false;$('pf').hidden=true;
   $('itinText').textContent=x.text;
   showPlan(t,'Saved on '+new Date(x.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.');
-  foldPlan(false);
+  savedTimeline(x);
+  
 }
 showTrips();homeHead();$('triplikes').dispatchEvent(new Event('change'));
 // turns the plain-text plan into a timeline; text is only ever set as text, never as HTML
@@ -1313,35 +1593,37 @@ function formatPlan(box,mode){
     planBox.append(w);
   }
   intro.forEach(x=>planBox.append(make('p','',x)));
-  const n=stops.length,at=i=>n>1?i/(n-1)*100:50;
+  const n=stops.length;
   const days=[...new Set(stops.map(p=>p.day))];
-  const card=make('section','trip'),road=make('div','road'),car=make('span','car'),heading=make('h3','daytitle'),cards=make('div','parts');
+  const card=make('section','trip'),heading=make('h3','daytitle'),cards=make('div','parts');
   const firstTab=tabs.firstChild;
   days.forEach(d=>{const b=make('button','day','Day '+d);b.type='button';b.dataset.day=d;b.onclick=()=>{showTab('plan');go(stops.findIndex(p=>p.day===d))};tabs.insertBefore(b,firstTab)});
-  stops.forEach((p,i)=>{
-    const dot=make('button',changedKeys.has(p.day+'|'+p.part)?'waypoint changed':'waypoint');dot.type='button';dot.style.left=at(i)+'%';dot.setAttribute('aria-label','Day '+p.day+' '+p.part);dot.onclick=()=>{showTab('plan');go(i)};road.append(dot);
-  });
-  road.append(car);
   function partCard(p){
-    const c=make('article','part'+(changedKeys.has(p.day+'|'+p.part)?' changedpart':''));
-    c.append(make('h4','',PARTS[p.part][0]+' '+p.part[0].toUpperCase()+p.part.slice(1)),make('p','when','Leave '+p.time),make('p','sug','suggested time'));
-    if(changedKeys.has(p.day+'|'+p.part))c.append(make('span','updated','✏️ Updated'));
-    if(p.from)c.append(make('p','route','📍 '+p.from+' → '+p.to));
-    c.append(make('p','',p.what));
-    if(WEAK_SIGNAL.test([p.from,p.to,p.what].join(' ')))c.append(make('div','maptip','📶 Signal may be weak here. Have your offline map ready.'));
-    if(p.parking)c.append(make('p','park','🅿️ '+p.parking));
-    linkify(c);return c;
+    const changed=changedKeys.has(p.day+'|'+p.part),c=make('article','part'+(changed?' changedpart':''));
+    const icon=mode!=='fly'&&p===stops[0]?'🚗':PARTS[p.part][0],photo=make('div','pphoto',icon),body=make('div','pbody');
+    const place=p.to||p.from||'';
+    body.append(make('p','when',icon+'  |  '+p.time),make('h4','',place||p.part[0].toUpperCase()+p.part.slice(1)));
+    if(changed)body.append(make('span','updated','✏️ Updated'));
+    body.append(make('p','psub',p.what));
+    const extra=make('div','pextra');
+    extra.append(make('p','sug',p.part[0].toUpperCase()+p.part.slice(1)+' · the time is a suggestion'));
+    if(p.from)extra.append(make('p','route','📍 '+p.from+' → '+p.to));
+    if(WEAK_SIGNAL.test([p.from,p.to,p.what].join(' ')))extra.append(make('div','maptip','📶 Signal may be weak here. Have your offline map ready.'));
+    if(p.parking)extra.append(make('p','park','🅿️ '+p.parking));
+    const more=make('button','more','Details ▾');more.type='button';more.setAttribute('aria-expanded','false');
+    more.onclick=()=>{const open=c.classList.toggle('open');more.textContent=open?'Less ▴':'Details ▾';more.setAttribute('aria-expanded',open)};
+    body.append(extra,more);c.append(photo,body);linkify(body);
+    if(place)placePhoto(place,openPlan?openPlan.t.dest:askDest,photo);
+    return c;
   }
   function go(i){
-    const now=Math.max(0,Math.min(n-1,i)),d=stops[now].day,first=stops.findIndex(p=>p.day===d);
-    car.style.left=at(now)+'%';
-    car.textContent=mode==='fly'&&!now?'✈️':'🚗';
-    road.querySelectorAll('.waypoint').forEach((dot,k)=>dot.classList.toggle('done',k<=now));
+    const d=stops[Math.max(0,Math.min(n-1,i))].day,first=stops.findIndex(p=>p.day===d);
     shownDay=d;tabs.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',activeTab==='plan'&&b.dataset.day===d));
-    const name=stops[first].title;heading.textContent='Day '+d+(name?' · '+name:'');
+    heading.textContent=stops[first].title||'Day '+d;
     cards.replaceChildren(...stops.filter(p=>p.day===d).map(partCard));
   }
-  card.append(heading,road);planBox.append(card,cards);go(0);
+  box.jump=key=>{const i=stops.findIndex(p=>p.day+'|'+p.part===key);if(i>=0){showTab('plan');go(i)}};
+  card.append(heading);planBox.append(card,cards);go(0);drawPlanSide();
   if(nights){
     const h=make('section','daycard staybox');h.append(make('h3','','⏰ Book your stay now'),make('p','fillnote','Rooms can fill up, so book early.'));
     const grid=make('div','nightgrid');
@@ -1365,24 +1647,53 @@ function formatPlan(box,mode){
   }
   if(!toBook)bookBox.append(make('p','empty','Nothing in this plan needs booking.'));
   // Good to know sits on the left, each item with a small icon and a heading
-  const KINDS=[[/chain control|highway|road|traffic|driv/i,'🛣️','Road conditions'],[/park/i,'🅿️','Parking'],[/sunrise|sunset|photo/i,'📷','Sun and photos'],[/snow|weather|rain|wind|heat|cold|ice\b/i,'🌦️','Weather'],[/clos|permit|reserv|ticket|sold out/i,'🎟️','Before you go']];
-  const know=$('knowside'),items2=[];
-  const top=make('div','knowtop'),count=make('span','knowcount'),prev=make('button','','‹'),next=make('button','','›'),track=make('div','knowtrack');
-  prev.type=next.type='button';prev.setAttribute('aria-label','Previous tip');next.setAttribute('aria-label','Next tip');
-  top.append(make('h3','knowhead','💡 Good to know'),count,prev,next);know.replaceChildren(top,track);
-  // one tip at a time: arrows or a swipe move along; it never moves by itself
-  const slide=()=>Math.round(track.scrollLeft/(track.clientWidth||1));
-  const mark=()=>{const n=track.children.length,i=Math.min(n-1,slide());count.textContent=(i+1)+' of '+n;prev.disabled=i<=0;next.disabled=i>=n-1;prev.hidden=next.hidden=count.hidden=n<2};
-  const step=by=>track.scrollTo({left:(slide()+by)*track.clientWidth,behavior:'smooth'});
-  prev.onclick=()=>step(-1);next.onclick=()=>step(1);track.addEventListener('scroll',mark);
-  const row=(icon,head,text,extra)=>{const r=make('div','knowrow'),body=make('div','');body.append(make('strong','',head),make('p','',text));if(extra)body.append(extra);r.append(make('span','knowicon',icon),body);linkify(body);track.append(r)};
-  for(const x of notes.filter(x=>!/what would you like to (add|remove|change)/i.test(x)).sort((a,b)=>urgent.includes(b)-urgent.includes(a))){const k=KINDS.find(k=>k[0].test(x));row(k?k[1]:'ℹ️',k?k[2]:'Tip',x.replace(/^⚠️\s*/,''))}
-  if(nights){const see=make('button','linkish','See bookings');see.type='button';see.onclick=()=>showTab('book');row('🛏️','Where to stay',groups.map(g=>(g.to-g.from+1)+(g.to>g.from?' nights':' night')+' in '+g.town).join(', ')+'. Rooms can fill up.',see)}
-  row('📶','Offline maps','Signal can drop. In Google Maps, tap your profile picture, then Offline maps, then Select your own map.');
-  mark();
+  // one row per subject, each with its own heading and line icon; tips on the same subject share a row
+  const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+  const ICONS={
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    road:'<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>',
+    park:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+    camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
+    wave:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+    ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    bed:'<path d="M3 6v13M3 16h18v3M3 12h18v4M21 12a3 3 0 0 0-3-3h-7v3"/>',
+    map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'};
+  const KINDS=[
+    [/provisional|(times?|dates?)\b.*\b(estimated|approximate)|(estimated|approximate)\b.*\b(times?|dates?)/i,'clock','Times are estimates'],
+    [/chain control|highway|\broads?\b|traffic|\bclosure on|caltrans/i,'road','Road conditions'],
+    [/\bparking\b|\bpark early|arrive early/i,'park','Parking'],
+    [/\btides?\b|surf|sneaker wave/i,'wave','Tides and surf'],
+    [/sunrise|sunset|photo|\blight\b/i,'camera','Photography'],
+    [/snow|weather|\brain|\bwind\b|heat|\bcold\b|\bice\b|\bfog/i,'cloud','Weather'],
+    [/permit|reserv|ticket|sold out|\bbook/i,'ticket','Reservations'],
+    [/clos|official|\bcheck\b|confirm|verify/i,'check','Check before you go']];
+  const know=$('knowside'),items2=[],rows=new Map();
+  const knowTitle=make('h3','knowhead',''),bulb=make('span','knowbulb','');bulb.innerHTML=svg(ICONS.bulb);knowTitle.append(bulb,' Good to know');know.replaceChildren(knowTitle);
+  const row=(icon,head,text,extra)=>{const r=make('div','knowrow'),body=make('div',''),badge=make('span','knowicon','');badge.innerHTML=svg(ICONS[icon]);body.append(make('strong','',head),make('p','',text));if(extra)body.append(extra);r.append(badge,body);linkify(body);r.onclick=()=>r.classList.toggle('open');know.append(r)};
+  for(const x of notes.filter(x=>!/what would you like to (add|remove|change)/i.test(x)).sort((a,b)=>urgent.includes(b)-urgent.includes(a))){
+    const k=KINDS.find(k=>k[0].test(x))||[0,'info','Also note'],text=x.replace(/^⚠️\s*/,'');
+    if(!rows.has(k[2]))rows.set(k[2],{icon:k[1],texts:[]});
+    rows.get(k[2]).texts.push(text);
+  }
+  for(const [head,v] of rows)row(v.icon,head,v.texts.join(' '));
+  if(nights){const see=make('button','linkish','See bookings');see.type='button';see.onclick=()=>showTab('book');row('bed','Where to stay',groups.map(g=>(g.to-g.from+1)+(g.to>g.from?' nights':' night')+' in '+g.town).join(', ')+'. Rooms can fill up.',see)}
+  row('map','Offline maps','Signal can drop. In Google Maps, tap your profile picture, then Offline maps, then Select your own map.');
+  const extra=[...know.querySelectorAll('.knowrow')].slice(3);
+  if(extra.length){
+    extra.forEach(r=>r.hidden=true);
+    const more=make('button','linkish','+'+extra.length+' more');more.type='button';
+    more.onclick=()=>{const show=extra[0].hidden;extra.forEach(r=>r.hidden=!show);more.textContent=show?'Show less':'+'+extra.length+' more'};
+    know.append(more);
+  }
   if(activeTab==='know')activeTab='plan';
   showTab(changedKeys.size?'plan':activeTab);
 }
+$('chattoggle').onclick=()=>{const shut=$('chat').classList.toggle('closed');if(shut)closeAskView();$('chattoggle').setAttribute('aria-expanded',!shut)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;$('q').value=b.textContent;$('f').requestSubmit()};
 $('edit').onclick=()=>{document.body.classList.add('editing');$('pf').hidden=false;$('edit').hidden=true;scrollTo({top:0,behavior:'smooth'})};
 loadFeed();
 </script></body></html>

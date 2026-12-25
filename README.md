@@ -1,20 +1,68 @@
-# Season Agent (California), version 1
+# Golden Window
+
+A trip planner for any US state that helps you go while the season is still on.
+
+## The story
+
+Life gets busy. The seasons change, and one day you hear that the butterflies have left, the flowers are gone, or every room near the waterfall is taken. Golden Window is for that moment, before it happens.
+
+**You start with a few questions.** Where are you leaving from? Where do you want to go? Will you drive or fly, and for how many days? The first time, it also asks what you enjoy: trails, lakes, water sports, snow, shows, or just sitting back.
+
+**It plans your days.** Each day has a morning, an afternoon and an evening. It looks for the well-known spots first and tries to order them so you are not late for a sunrise or sunset. After a long travel day, it keeps the sunrise for a later morning.
+
+**It tells you what not to miss.** "Good to know" lists the tips, warnings first. "Bookings" lists the nights to reserve. From the top of the page you can open your route in Google Maps (or search flights) and download a PDF.
+
+**You talk to it.** Ask a question in the chat under your itinerary. Ask for a change and it shows the new plan, which you can save or discard. You can also tick suggestions to add them.
+
+**It remembers your trip.** Press Save, and the trip waits on the home page until you delete it and confirm.
+
+## Why it is an agent, not just a chatbot
+
+A language model alone can guess dates, road conditions and booking deadlines. Golden Window gives it tools and calls it in a loop: each call carries the question, earlier replies, tool calls and tool results, until it has an answer.
+
+| Tool | What it does |
+| --- | --- |
+| `find_upcoming` | Lists what is in season soon |
+| `check_official_page` | Reads the official page for a place |
+| `calculate_book_by` | Works out the date to book by, in code |
+| `save_and_remind` | Saves an event with a reminder |
+| `check_road_conditions` | Reads today's Caltrans road report |
+| `search_web` | Searches the web |
+
+California has a list of places checked by hand. Other states and picked cities come from web search and are not verified. It is AI advice: travel times are estimates, so check times, prices and closures before you go.
+
+## LLM logs: which tools the agent used
+
+**Demo video:** add your YouTube link here
+
+These are real runs of `python3 demo.py` on 24 December 2026. Each log shows the question, every LLM call with the
+history it carries, each tool call and result, and the final answer.
+
+| Example | Question | Tools used, in order | LLM calls |
+| --- | --- | --- | --- |
+| [1a](logs/example1.txt) | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by` | 4 |
+| [1b](logs/example1.txt) | Using what you already found, how are the roads to get there? (same conversation) | `check_road_conditions` | 2 |
+| [2](logs/example2.txt) | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
+| [3](logs/example3.txt) | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` | 3 |
+
+What these runs do not show reliably:
+
+- `check_official_page` got back mostly the site's menu text, so the page did not confirm anything about the butterflies.
+- `check_road_conditions` found no report lines for San Luis Obispo county. That does not prove the road is clear,
+  although the final answers read as if no closures were reported.
 
 ## Run it (needs Python 3.9 or newer, nothing to install)
-1. Open `.env` (hidden on Mac: press Cmd+Shift+. in Finder) and replace `paste_your_key_here` with your Gemini API key (from Google AI Studio). Remove the key before you submit or share the folder.
+1. Copy `.env.example` to `.env` (hidden on Mac: press Cmd+Shift+. in Finder), then replace `paste_your_key_here` with your Gemini API key (from Google AI Studio). Remove the key before you submit or share the folder.
 2. In this folder: `python3 server.py`  (Windows: `python server.py`)
 3. Open http://localhost:8000
 
 The booking list and season columns work without a key. Asking a question needs one.
 
 ## Try
+Plan a California trip from Foster City (leave City as All areas), then ask:
+- Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder.
+- Add a sunset spot to Day 2.
 - What should I book now?
-- When should I book for the firefall?
-- Is the road to Pfeiffer Beach open?
-- Save Yosemite summer camping and remind me.
-
-## Tools
-`find_upcoming`, `check_official_page`, `calculate_book_by`, `save_and_remind`, `check_road_conditions`, `search_web` (in `tools.py`).
 
 ## Limits
 - Event dates are typical windows. Hotel and dinner lead times are estimates.

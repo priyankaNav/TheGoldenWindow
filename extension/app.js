@@ -244,7 +244,7 @@ $('f').onsubmit=e=>{e.preventDefault();if(busy)return;
   $('hsources').replaceChildren();
   if(!openPlan){askDest='';}
   if(!openPlan)return ask($('q').value||$('q').placeholder,$('answer'),$('trace'));
-  const q=$('q').value.trim();if(q)followUp(q)};
+  const q=$('q').value.trim();openAskView();if(q)followUp(q)};
 $('cf').onsubmit=e=>{e.preventDefault();
   const q=$('cq').value.trim();if(!q||busy)return;
   askDest='';
@@ -273,7 +273,7 @@ async function fillCities(state,picked){
   cityData||=api('/api/cities').then(r=>r.ok?r.json():{}).catch(()=>({}));
   const names=[...((await cityData)[state]||[])];
   if($('state').value!==state)return;   // the state changed while the towns were loading
-  const areas=AREAS[state]||[];
+  const areas=[...new Set([...(POPULAR_PLACES[state]||[]),...(AREAS[state]||[])])];
   if(picked&&!names.includes(picked)&&!areas.includes(picked))names.unshift(picked);
   const group=(label,list)=>{const g=el('optgroup');g.label=label;g.append(...list.map(n=>el('option',n)));return g};
   const all=el('option','All areas');all.value='';
@@ -296,6 +296,8 @@ function impossible(mode,from,state){
   return '';
 }
 let hawaiiTowns=[];
+// the warning goes away as soon as the trip is edited
+for(const type of ['input','change'])$('pf').addEventListener(type,()=>{$('refused').hidden=true});
 const post=(url,body)=>api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 function tripLinks(mode,from,dest){
   const e=encodeURIComponent;
@@ -424,11 +426,13 @@ $('pf').onsubmit=async e=>{e.preventDefault();
   const mode=document.querySelector('[name=mode]:checked').value;
   hawaiiTowns=(await cityData).Hawaii||[];
   const refused=impossible(mode,from,state);
-  if(refused){status(refused);return}
+  // shown inside the form, by the button that was pressed, not in the status line further down
+  $('refused').textContent=refused?'⚠️ '+refused:'';$('refused').hidden=!refused;
+  if(refused){status('');$('refused').scrollIntoView({block:'nearest'});return}
   const t={from,days:$('days').value,mode,dest:city?city+', '+state:state,likes:picked($('triplikes'))};
   busy=true;$('pgo').disabled=$('go').disabled=true;
   document.body.classList.remove('planned');
-  status('');$('today').hidden=false;$('today').dataset.wait='Finding places in '+t.dest+'… this can take a minute.';$('today').classList.add('waiting');
+  status('');planning(true,t);$('today').hidden=false;$('today').dataset.wait='Finding places in '+t.dest+'… this can take a minute.';$('today').classList.add('waiting');
   let listed=true,problem='';
   try{
     let r=await post('/api/place',{state,city});
@@ -448,8 +452,18 @@ $('pf').onsubmit=async e=>{e.preventDefault();
   busy=false;$('pgo').disabled=false;
   await writePlan(t,listed,problem);
 };
-// the itinerary, with its note and links only once there is something to act on
+// the big loader stays up from "Plan my trip" until the itinerary is ready
+function planning(on,t){
+  if(on)$('lroute').textContent=t.from+' → '+t.dest.split(',')[0];else $('lstep').textContent='';
+  $('loader').hidden=!on;document.body.classList.toggle('planning',on);
+}
+for(const id of ['today','itinText'])new MutationObserver(()=>{const w=$(id).dataset.wait;if(w&&w!=='Planning your trip…')$('lstep').textContent=w}).observe($(id),{attributeFilter:['data-wait']});
 async function writePlan(t,listed,problem){
+  planning(true,t);
+  try{await planSteps(t,listed,problem)}finally{planning(false)}
+}
+// the itinerary, with its note and links only once there is something to act on
+async function planSteps(t,listed,problem){
   $('retry').hidden=true;$('itinNote').textContent='';$('itinLinks').replaceChildren();
   $('itin').querySelectorAll('.aiwarn,.saveask').forEach(x=>x.remove());
   askDest=t.dest;
@@ -472,7 +486,7 @@ async function writePlan(t,listed,problem){
   if(/^\W*cannot plan:/i.test(text.trim())){$('itinNote').textContent='';return}
   openTrip=tripId(t);
   setOpenPlan({id:openTrip,t,text});
-  showPlan(t,problem);foldPlan(false);
+  showPlan(t,problem);
   askToSave(t,text);
 }
 const tripId=t=>[t.dest,t.from,t.days,t.mode].join('|');
@@ -486,15 +500,45 @@ async function destPhoto(dest,box,credit){
   const got=await (destPics[dest]||=wikiPics(names,1600));
   if(!Object.keys(got).length)delete destPics[dest];
   const pic=names.map(n=>got[n]).find(x=>x&&/\.jpe?g$/i.test(x.file));
-  if(!pic||box.dataset.dest!==dest)return;
+  if(box.dataset.dest!==dest)return;
+  if(!pic){
+    // Wikipedia has no photo for "California" as a whole: use one of the app's own, never a bare colour
+    if(names[names.length-1]==='California')box.style.backgroundImage='url("idea-'+(/yosemite/i.test(dest)?2:/napa|sonoma/i.test(dest)?3:1)+'.jpg")';
+    return;
+  }
   box.style.backgroundImage='url("'+pic.src+'")';
   if(credit){credit.textContent='Photo: Wikimedia';credit.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pic.file)}
+}
+// a free picture for each stop; an icon on a colour wash when none is found
+const placePics={},GENERIC=/^(state|national|park|beach|lake|road|point|city|county|trail|area|center|drive|view|downtown|historic|the)$/i;
+async function findPlace(name,state){
+  const clean=name.replace(/\(.*?\)/g,' ').replace(/\b(parking( lot| area)?|trailhead|visitor center)\b/gi,' ').replace(/\s+/g,' ').trim();
+  if(!clean||/^(your |the )?(hotel|lodge|lodging|home|room)\b/i.test(clean))return null;
+  const jpg=x=>x&&/\.jpe?g$/i.test(x.file);
+  const exact=(await wikiPics([clean],640))[clean];if(jpg(exact))return exact;
+  // otherwise search, and only trust a page that shares a telling word with the place
+  const words=clean.toLowerCase().split(/\W+/).filter(w=>w.length>3&&!GENERIC.test(w));
+  try{
+    const url='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&prop=pageimages&piprop=thumbnail|name&pilicense=free&pithumbsize=640&gsrsearch='+encodeURIComponent(clean+' '+state);
+    const pages=Object.values((await (await fetch(url)).json()).query.pages).sort((a,b)=>a.index-b.index);
+    for(const pg of pages){
+      const x=pg.thumbnail&&{src:pg.thumbnail.source,file:pg.pageimage};
+      if(jpg(x)&&words.some(w=>pg.title.toLowerCase().includes(w)))return x;
+    }
+  }catch(e){}
+  return null;
+}
+async function placePhoto(name,dest,box){
+  const key=name+'|'+dest,pic=await (placePics[key]||=findPlace(name,String(dest).split(',').pop().trim()));
+  if(!pic){delete placePics[key];return}
+  box.textContent='';box.style.backgroundImage='url("'+pic.src+'")';
+  const a=make('a','pcredit','Wikimedia');a.target='_blank';a.rel='noopener';a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pic.file);box.append(a);
 }
 function tripHead(t){
   const town=t.dest.split(',')[0].trim(),state=t.dest.includes(',')?t.dest.split(',').pop().trim():'',n=Number(t.days)-1;
   $('beyebrow').textContent=state;$('btitle').textContent=town;
   $('bsub').textContent=(t.mode==='drive'?'Drive':'Flight')+' from '+t.from+' · '+t.days+(t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'');
-  $('edit').textContent='✎ Change';
+  $('edit').textContent='✎ Edit trip';
   destPhoto(t.dest,$('bphoto'),$('bcredit'));
 }
 function homeHead(){
@@ -510,27 +554,22 @@ function goHome(){
   return true;
 }
 $('brand').onclick=$('navplan').onclick=goHome;
-$('navsaved').onclick=()=>{if(!readTrips().length){status('No saved trips yet.');return}if(goHome())$('saved').scrollIntoView({behavior:'smooth'})};
+$('navsaved').onclick=()=>{if(goHome()){$('saved').scrollIntoView({behavior:'smooth',block:'nearest'});$('saved').firstChild.focus({preventScroll:true})}};
 const stepDays=by=>{$('days').value=Math.max(1,Math.min(60,(Number($('days').value)||1)+by))};
 $('dminus').onclick=()=>stepDays(-1);$('dplus').onclick=()=>stepDays(1);
 $('triplikes').addEventListener('change',()=>{const n=$('triplikes').querySelectorAll('input:checked').length;$('likecount').textContent=n?'· '+n+' picked':''});
 function setOpenPlan(plan){
   $('knowside').replaceChildren();
-  openPlan=plan;changedKeys=new Set();activeTab='plan';
-  $('q').placeholder=plan?'Ask or change something':'Ask a follow-up question';
+  openPlan=plan;changedKeys=new Set();activeTab='plan';closeAskView();
+  $('q').placeholder='Ask about your trip or request a change…';$('log').replaceChildren();$('asked').textContent='';$('chat').classList.remove('closed');
   $('q').value='';$('answer').textContent='';$('hsources').replaceChildren();
-  foldPlan(false);$('foldbtn').hidden=true;
+  
 }
-function foldPlan(folded){
-  $('itin').classList.toggle('folded',folded);
-  $('foldbtn').hidden=false;$('foldbtn').textContent=folded?'▸ Show itinerary':'▾ Hide itinerary';
-}
-$('foldbtn').onclick=()=>foldPlan(!$('itin').classList.contains('folded'));
 function renderPlan(t,text,note){
   $('itin').querySelectorAll('.aiwarn').forEach(x=>x.remove());$('itinLinks').replaceChildren();
   $('itinText').textContent=text;
-  showPlan(t,note);
   tripHead(t);
+  showPlan(t,note);   // after the header, so its route and overnight photo stay
 }
 function followPrompt(q,rule=''){
   const t=openPlan.t;
@@ -542,7 +581,96 @@ function followPrompt(q,rule=''){
     +'B) They are asking a question. Do not rewrite the itinerary. Reply in short bullet points, each starting with "- ". If you suggest activities they could add to the trip, put each on its own line starting with "+ " and nothing else starting with "+ ". Every specific place or activity you suggest goes on such a line and not only in a bullet, one line for each, starting with its day when it has one, such as "+ Day 2: Sunset at Commons Beach". Never make such a line out of advice to check or look into something.\n'
     +'Only if no part of a change can be made, treat it as B, say why in one bullet, and offer alternatives as "+ " lines. Write plain text without markdown headings.'+POPULAR;
 }
-async function followUp(q){
+// while a question is being worked on, the same road picture plays inside the chat
+new MutationObserver(()=>{
+  const wait=$('answer').dataset.wait,box=$('chatload'),was=box.hidden;
+  box.hidden=!wait;
+  if(!wait)return;
+  $('cstep').textContent=wait;
+  if(openPlan)$('croute').textContent=openPlan.t.from+' → '+openPlan.t.dest.split(',')[0];
+  if(was&&document.body.classList.contains('asking'))$('talk').scrollTop=$('asked').offsetTop-4;
+}).observe($('answer'),{attributeFilter:['data-wait']});
+// Ask glides down to one screen with the conversation and the plan side by side
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openAskView(){
+  if(!openPlan)return;
+  $('chat').classList.remove('closed');$('chattoggle').setAttribute('aria-expanded','true');
+  document.body.classList.add('asking');$('planside').hidden=false;drawPlanSide();
+  requestAnimationFrame(()=>$('askview').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'}));
+}
+function closeAskView(){document.body.classList.remove('asking');$('planside').hidden=true}
+function drawPlanSide(){
+  if($('planside').hidden||!lastPlan)return;
+  const box=$('pplan');box.replaceChildren();let day=null;
+  for(const s of lastPlan.stops){
+    if(s.day!==day){day=s.day;box.append(make('h4','','Day '+day+(s.title?' · '+s.title:'')))}
+    const key=s.day+'|'+s.part,row=make('button',changedKeys.has(key)?'changed':''),text=make('span','ptext');row.type='button';
+    text.append(make('b','',s.to||s.part[0].toUpperCase()+s.part.slice(1)),make('span','',s.what));
+    row.append(make('span','ptime',s.time),make('span','pline'),text);
+    row.onclick=()=>{if($('itinText').jump){$('itinText').jump(key);$('itinText').querySelector('.trip').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'})}};
+    box.append(row);
+  }
+}
+function sideTab(season){
+  $('ptplan').setAttribute('aria-pressed',!season);$('ptseason').setAttribute('aria-pressed',season);
+  $('pplan').hidden=season;$('pseason').hidden=!season;
+  if(!season)return;
+  const source=$('timeline').closest('.sec'),ok=!source.hidden&&source.style.display!=='none'&&$('timeline').childNodes.length;
+  $('pseason').replaceChildren(...(ok?[...$('timeline').childNodes].map(x=>x.cloneNode(true)):[make('p','','No season dates are loaded for this state.')]));
+}
+$('ptplan').onclick=()=>sideTab(false);$('ptseason').onclick=()=>sideTab(true);
+$('pback').onclick=()=>window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});
+// keep the newest question and its answer in view inside the conversation
+let settle=0;
+new MutationObserver(()=>{
+  if(!document.body.classList.contains('asking'))return;
+  $('talk').scrollTop=$('asked').offsetTop-4;
+  // the plan above can change height while answering, so line the view up again if it is still on screen
+  clearTimeout(settle);settle=setTimeout(()=>{const off=$('askview').getBoundingClientRect().top;if(Math.abs(off-12)>2&&Math.abs(off)<160)$('askview').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},250);
+}).observe($('answer'),{childList:true,subtree:true,attributes:true});
+// the earlier question and answer move up into the conversation
+function keepTalk(){
+  const asked=$('asked').textContent;if(!asked)return;
+  const parts=[...$('answer').querySelectorAll('.bullets li,.addhead')].map(x=>x.textContent.trim()).filter(x=>!/^Tick what/.test(x));
+  const said=parts.length?parts.join('\n'):$('answer').textContent.trim();
+  $('log').append(make('p','said me',asked));if(said)$('log').append(make('p','said bot',said));
+  while($('log').children.length>8)$('log').firstChild.remove();
+}
+// "add a sunset" with no day named: ask which day, offering only the days that can fit one
+const asksSunset=q=>/^\W*(please |can you |could you |i (want|would like|'d like) (to )?)?(add|include|put|see|watch)\b[^?]*\bsunset/i.test(q)&&!/\bdays?\s*\d|\b(all|every|each|first|last)\b|\badd these\b/i.test(q);
+function pickSunsetDays(q){
+  const flat=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''),home=flat(String(openPlan.t.from).split(',')[0]);
+  const days=[...new Set(lastPlan.stops.map(p=>p.day))],open=[],full=[],back=[];
+  for(const d of days){
+    const stops=lastPlan.stops.filter(p=>p.day===d),eve=stops.find(p=>p.part==='evening');
+    if(stops.some(p=>/sunset/i.test(p.what)))full.push(d);
+    // the trip home can be in the afternoon, with no evening line that day
+    else if([eve||stops[stops.length-1]].some(e=>(home&&flat(e.to).startsWith(home))||/\b((drive|head|fly|return)\w*( back)? home|arrive (back )?home|return flight)\b/i.test(e.what)))back.push(d);
+    else open.push({d,where:(eve&&eve.to)||stops[0].title});
+  }
+  keepTalk();$('asked').textContent=q;$('q').value='';openAskView();
+  const box=$('answer'),picks=make('div','addlist'),nodes=[];
+  nodes.push(make('p','addhead',open.length?'Which day would you like to see the sunset?':'There is no free evening for another sunset.'));
+  for(const x of open){const row=make('label',''),tick=make('input','');tick.type='checkbox';tick.value=x.d;row.append(tick,make('span','','Day '+x.d+(x.where?' · '+x.where:'')));picks.append(row)}
+  if(open.length){
+    const go=make('button','','Add sunset');go.type='button';go.disabled=true;
+    picks.onchange=()=>{go.disabled=!picks.querySelector(':checked')};
+    go.onclick=()=>{if(busy)return;
+      const chosen=[...picks.querySelectorAll(':checked')].map(x=>x.value),list=chosen.map(d=>'day '+d).join(' and ');
+      followUp('Add a sunset stop on '+list+'. Change the evening of '+list+' to a popular sunset viewpoint near where that day is, and use the word sunset in that line.','Add a sunset on '+chosen.map(d=>'Day '+d).join(' and '))};
+    picks.append(go);nodes.push(picks);
+  }
+  const why=[...full.map(d=>'Day '+d+' already has a sunset.'),...back.map(d=>'Day '+d+' ends with the trip home.')];
+  if(why.length)nodes.push(make('p','mute',why.join(' ')));
+  box.replaceChildren();
+  if(openPlan.draft)showDraft('');
+  box.prepend(...nodes);
+}
+async function followUp(q,label){
+  if(busy)return;
+  if(asksSunset(q)&&lastPlan)return pickSunsetDays(q);
+  keepTalk();$('asked').textContent=label||(q.startsWith('Add these to the itinerary')?'Add the ticked places to my trip':q);
+  openAskView();
   askDest=openPlan.t.dest;
   const trip=await travel(openPlan.t);
   const plan=openPlan,ok=await ask(followPrompt(q,travelRule(openPlan.t,trip)),$('answer'),$('trace'));
@@ -553,7 +681,7 @@ async function followUp(q){
   let updated=reply.replace(/^[\s\S]*?UPDATED ITINERARY\s*:?\s*/i,'');
   const isPlan=/^\s*day\s*\d+/im.test(updated)&&/^\s*morning\s*:/im.test(updated);
   if(isPlan){updated=await addSunTimes(updated,plan.t.dest,trip.far);if(openPlan!==plan)return}
-  if(isPlan)applyChange(updated,q.startsWith('Add these to the itinerary')?'':q,q,trip);else{
+  if(isPlan)applyChange(updated,label||(q.startsWith('Add these to the itinerary')?'':q),q,trip);else{
     const guide=await sunGuide(plan.t.dest,sunWords(q));
     if(openPlan===plan)showAnswer([reply.replace(/^\s*UPDATED ITINERARY\s*:?\s*/i,''),...guide.map(x=>'- '+x)].join('\n'));
   }
@@ -650,7 +778,7 @@ async function addSunTimes(text,dest,far){
     const latest=Math.floor((sun-20-drive)/5)*5,planned=minutesOf(time);
     const start=planned==null||planned>latest?clock(latest):time;
     const said=(word==='sunrise'?'Sunrise':'Sunset')+' is about '+clock(sun)+'.';
-    const clean=rest.replace(/\s*(Sunrise|Sunset) is about \d{1,2}:\d{2} [AP]M\./g,'');
+    const clean=rest.replace(/(^|[.!?])\s*(?:The )?(?:Sunrise|Sunset)(?: time)?(?: (?:here|there|today))? (?:is|will be|happens|falls)\b[^.!?]*?\d{1,2}:\d{2}\s*[AP]M[^.!?]*(?:[.!?]|$)/gi,'$1');
     const at=clean.search(/\s*Parking\s*:/i),what=at<0?clean:clean.slice(0,at),parking=at<0?'':clean.slice(at);
     out.push(head+start+route+what.trimEnd().replace(/([^.!?])$/,'$1.')+' '+said+(parking||''));
   }
@@ -707,7 +835,7 @@ function applyChange(reply,asked,request,trip){
   if(!changes.length){
     openPlan.draft=draft;openPlan.draftT=draftT;
     showAnswer(skipped.length?skipped.map(x=>'- '+x).join('\n'):after?'- Nothing in your itinerary changed. Try naming the day and the activity, for example "add kayaking on day 2".':'- That change could not be read, so your itinerary is as it was. Please ask again.');
-    foldPlan(false);return;
+    return;
   }
   skipped.push(...missedSun(request,after.stops),...outOfOrder(after.stops));
   if(trip.far&&earlySunrise(text))skipped.push('The Day 1 sunrise cannot be reached after travelling from '+openPlan.t.from+'. See it on a later morning.');
@@ -723,22 +851,24 @@ function showDraft(asked){
   renderPlan(openPlan.draftT,openPlan.draft,'');
   const changes=planChanges(before,lastPlan);
   changedKeys=new Set(changes.map(c=>c.key).filter(Boolean));
-  renderPlan(openPlan.draftT,openPlan.draft,'');foldPlan(false);
+  renderPlan(openPlan.draftT,openPlan.draft,'');
   const offer=$('itin').querySelector('.saveask');if(offer)offer.remove();
   // the reply and its buttons sit under the question, where the traveller is looking
-  const jump=key=>{const i=lastPlan.stops.findIndex(p=>p.day+'|'+p.part===key);if(i>=0)$('itinText').querySelectorAll('.waypoint')[i].click()};
+  const jump=key=>$('itinText').jump&&$('itinText').jump(key);
   const panel=make('div','draft'),list=make('ul','bullets');
   for(const c of changes){
-    const li=make('li','',c.text+' ');
-    if(c.key){const see=make('button','see','Show');see.type='button';see.onclick=()=>{jump(c.key);$('itinText').querySelector('.trip').scrollIntoView({behavior:'smooth',block:'center'})};li.append(see)}
+    const li=make('li',''),part=c.text.match(/^(Day \d+[^:]{0,30}):\s*(.*)$/s);
+    if(part)li.append(make('b','chgwhen',part[1]));
+    li.append(make('span','',part?part[2]:c.text));
+    if(c.key){const see=make('button','see','Show in plan →');see.type='button';see.onclick=()=>{jump(c.key);$('itinText').querySelector('.trip').scrollIntoView({behavior:'smooth',block:'center'})};li.append(see)}
     list.append(li);
   }
   for(const x of openPlan.skipped||[])list.append(make('li','skipped','⚠️ '+x));
   if(changedKeys.size)jump([...changedKeys][0]);
-  const head=make('p','addhead','✏️ Itinerary updated, not saved yet'+(asked?' · you asked: "'+asked+'"':''));
+  const head=make('p','addhead','✏️ Itinerary updated, not saved yet'+(asked&&asked!==$('asked').textContent?' · you asked: "'+asked+'"':''));
   const row=make('div','saverow'),yes=make('button','','Save changes'),no=make('button','quiet','Discard');
   yes.type=no.type='button';row.append(yes,no);
-  const clearMarks=()=>{changedKeys=new Set();$('itinText').querySelectorAll('.waypoint.changed').forEach(d=>d.classList.remove('changed'));$('itinText').querySelectorAll('.updated').forEach(x=>x.remove())};
+  const clearMarks=()=>{changedKeys=new Set();$('itinText').querySelectorAll('.updated').forEach(x=>x.remove());drawPlanSide()};
   yes.onclick=()=>{
     const {id,draft:text,draftT:t}=openPlan;
     writeTrips([{id,t,text,saved:Date.now()},...readTrips().filter(x=>x.id!==id)]);
@@ -771,7 +901,7 @@ function showAnswer(reply){
   }
   linkify(list);
   if(openPlan.draft){const reply=[...box.childNodes];box.replaceChildren();showDraft('');box.prepend(...reply)}
-  else foldPlan(true);
+  else if(!document.body.classList.contains('asking'))$('chat').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function askToSave(t,text){
   const bar=document.createElement('div'),words=document.createElement('div'),yes=document.createElement('button'),no=document.createElement('button');
@@ -792,6 +922,11 @@ function askToSave(t,text){
 }
 function showPlan(t,problem){
   formatPlan($('itinText'),t.mode);
+  const towns=lastPlan?[...new Set(Object.values(lastPlan.stays))]:[];
+  if(towns.length){
+    $('bsub').textContent=[t.from,...towns].join(' → ')+' · '+t.days+' days, '+(t.days-1)+(t.days-1===1?' night':' nights');
+    if(!t.dest.includes(','))destPhoto(towns[0]+', '+t.dest,$('bphoto'),$('bcredit'));
+  }
   // the warning sits with the Book now buttons; without that box it goes right under the plan
   const warn=document.createElement('div');warn.className='aiwarn';warn.setAttribute('role','note');
   warn.textContent='⚠️ AI suggestion: check times and prices before you book.';
@@ -820,34 +955,66 @@ function removeTrip(x){
 }
 // does a saved trip match the state or area picked in the search box?
 const matchesPick=x=>x.t.dest.toLowerCase().includes(($('city').value||$('state').value||'').toLowerCase());
+const POPULAR_PLACES={"Alabama":["Gulf Shores","Birmingham","Huntsville"],"Alaska":["Denali National Park","Seward","Juneau"],"Arizona":["Grand Canyon South Rim","Sedona","Page"],"Arkansas":["Hot Springs National Park","Bentonville","Buffalo National River"],"California":["Monterey","Yosemite","Napa Valley"],"Colorado":["Rocky Mountain National Park","Aspen","Denver"],"Connecticut":["Mystic","New Haven","Kent Falls"],"Delaware":["Rehoboth Beach","Lewes","Cape Henlopen"],"Florida":["Orlando","Miami Beach","Everglades National Park"],"Georgia":["Savannah","Atlanta","Blue Ridge"],"Hawaii":["Waik\u012bk\u012b","Haleakal\u0101","Hawai\u02bbi Volcanoes National Park"],"Idaho":["Sun Valley","Coeur d\u2019Alene","Shoshone Falls"],"Illinois":["Chicago","Starved Rock State Park","Galena"],"Indiana":["Indiana Dunes","Indianapolis","Brown County State Park"],"Iowa":["Des Moines","Dyersville","Pella"],"Kansas":["Flint Hills","Wichita","Lawrence"],"Kentucky":["Mammoth Cave","Louisville","Lexington"],"Louisiana":["New Orleans","Lafayette","Baton Rouge"],"Maine":["Acadia National Park","Portland","Bar Harbor"],"Maryland":["Baltimore","Annapolis","Ocean City"],"Massachusetts":["Boston","Cape Cod","Salem"],"Michigan":["Mackinac Island","Sleeping Bear Dunes","Detroit"],"Minnesota":["Minneapolis","Duluth","Boundary Waters"],"Mississippi":["Natchez","Biloxi","Oxford"],"Missouri":["St. Louis","Kansas City","Branson"],"Montana":["Glacier National Park","Bozeman","Missoula"],"Nebraska":["Omaha","Scotts Bluff","Kearney"],"Nevada":["Las Vegas","Red Rock Canyon","Valley of Fire"],"New Hampshire":["White Mountains","Portsmouth","Lake Winnipesaukee"],"New Jersey":["Cape May","Atlantic City","Princeton"],"New Mexico":["Santa Fe","Albuquerque","White Sands"],"New York":["New York City","Niagara Falls","Adirondacks"],"North Carolina":["Asheville","Outer Banks","Great Smoky Mountains"],"North Dakota":["Theodore Roosevelt National Park","Fargo","Medora"],"Ohio":["Cleveland","Hocking Hills","Cincinnati"],"Oklahoma":["Oklahoma City","Tulsa","Wichita Mountains"],"Oregon":["Cannon Beach","Columbia River Gorge","Crater Lake"],"Pennsylvania":["Philadelphia","Pittsburgh","Gettysburg"],"Rhode Island":["Newport","Providence","Block Island"],"South Carolina":["Charleston","Hilton Head Island","Myrtle Beach"],"South Dakota":["Mount Rushmore","Badlands National Park","Custer State Park"],"Tennessee":["Nashville","Memphis","Gatlinburg"],"Texas":["San Antonio","Austin","Big Bend National Park"],"Utah":["Zion","Bryce Canyon","Arches"],"Vermont":["Stowe","Burlington","Woodstock"],"Virginia":["Shenandoah National Park","Williamsburg","Virginia Beach"],"Washington":["Seattle","Mount Rainier","Olympic National Park"],"West Virginia":["New River Gorge","Harpers Ferry","Blackwater Falls"],"Wisconsin":["Door County","Madison","Wisconsin Dells"],"Wyoming":["Yellowstone","Grand Teton","Jackson"]};
+const WINTER_IDEAS=['Coastal walks and wildlife','Snowy peaks and valley views','Vineyards and cozy tasting rooms'];
 function showTrips(){
-  const list=readTrips(),box=$('saved');box.replaceChildren();box.hidden=!list.length;$('savedn').textContent=list.length;
-  if(!list.length)return;
+  const list=readTrips(),box=$('saved');box.replaceChildren();box.hidden=false;$('savedn').textContent=list.length;
   const part=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e};
   const button=(text,cls,click)=>{const e=part('button',cls,text);e.type='button';e.onclick=click;return e};
+  if(!list.length){const ideas=part('section','sidecard');ideas.tabIndex=-1;box.append(ideas);return showIdeas(ideas,part,button)}
+  // the trip for the destination picked in the form is shown in full, any others below it
   const main=list.find(matchesPick)||list[0];
-  // the trip for this destination, shown in full view
-  const card=part('section','savedcard'),head=part('div','savedtop'),days=part('ol','saveddays'),menu=part('details','savedmenu');
+  const card=part('section','savedcard'),head=part('div','savedtop'),days=part('ol','saveddays'),menu=part('details','savedmenu');card.tabIndex=-1;
   const sum=part('summary','','•••');sum.setAttribute('aria-label','More options');
   menu.append(sum,button('Delete trip','',()=>removeTrip(main)));
-  head.append(part('h2','cardhead','🔖 Your saved trip'),part('span','savedleft','Saved '+new Date(main.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})),menu);
+  const title=part('h2','cardhead');title.append(part('span','ic bookmark'),' Your saved trip');
+  head.append(title,part('span','savedleft','Saved '+new Date(main.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})),menu);
   const lines=main.text.replace(/\*\*|^#+\s*/gm,'').split('\n').map(x=>x.trim());
   const stays=[...new Set(lines.filter(x=>/^stay\s*:/i.test(x)).map(x=>x.replace(/^stay\s*:\s*/i,'').replace(/\s*\(.*|[.,;\s]+$/g,'')))];
   const titles=lines.map(x=>x.match(/^day\s*(\d+)\s*[:\-–—]?\s*(.*)$/i)).filter(Boolean);
   days.append(...titles.slice(0,4).map(m=>{const li=part('li');li.append(part('b','','Day '+m[1]),part('span','',m[2]));return li}));
   if(titles.length>4)days.append(part('li','more','+ '+(titles.length-4)+' more days'));
+  // a whole-state trip is named after the first town you sleep in
+  const place=main.t.dest.includes(',')||!stays.length?main.t.dest:stays[0]+', '+main.t.dest;
   const photo=part('div','savedphoto'),n=Number(main.t.days)-1;
-  destPhoto(main.t.dest,photo);
-  card.append(head,photo,part('h3','savedname',main.t.dest),part('p','savedsub',(main.t.mode==='drive'?'🚗':'✈️')+' From '+main.t.from+' · '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'')),days);
-  if(stays.length)card.append(part('p','savedsub','🛏️ '+stays.join(' · ')));
+  destPhoto(place,photo);
+  const trip=part('p','savedsub'),sleep=part('p','savedsub');
+  trip.append(part('span','ic '+(main.t.mode==='drive'?'car':'plane')),'From '+main.t.from+'  ·  '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):''));
+  sleep.append(part('span','ic bed'),stays.join(' · '));
+  card.append(head,photo,part('h3','savedname',place),trip,days);
+  if(stays.length)card.append(sleep);
   card.append(button('Open full itinerary →','primary',()=>openSaved(main)));box.append(card);
   const others=list.filter(x=>x!==main);
   if(others.length){
     const row=part('div','savedmore');
     row.append(...others.map(x=>{
       const pair=part('span','savedpair'),drop=button('✕','',()=>removeTrip(x));drop.setAttribute('aria-label','Delete '+tripTitle(x.t));
-      pair.append(button('🧳 '+tripTitle(x.t),'',()=>openSaved(x)),drop);return pair}));box.append(row);
+      pair.append(button(tripTitle(x.t),'',()=>openSaved(x)),drop);return pair}));box.append(row);
   }
+}
+function showIdeas(card,part,button){
+  const state=$('state').value,month=new Date().getMonth(),winter=month===11||month<2,ca=state==='California';
+  const head=part('h2','cardhead');head.append(part('span','sun','☼'),' '+(winter&&ca?'Winter trip ideas':'Trip ideas'));
+  card.append(head,part('p','ideahelp','Choose a place to fill in your destination.'));
+  (POPULAR_PLACES[state]||[]).forEach((place,i)=>{
+    const b=button('','idea',async()=>{
+      if($('city').dataset.state!==state)await fillCities(state,'');
+      $('city').value=place;showTrips();$('city').focus();
+    });
+    b.setAttribute('aria-pressed',$('city').value===place);
+    if(ca){const img=part('img');img.src='idea-'+(i+1)+'.jpg';img.alt='';b.append(img)}
+    const text=part('span','ideatext');text.append(part('strong','',place),part('span','',ca?(!winter&&i===1?'Granite cliffs and valley views':WINTER_IDEAS[i]):state));
+    b.append(text,part('span','go','›'));card.append(b);
+  });
+  card.append(part('p','note','Your saved trips will appear here.'));
+}
+// the season timeline belongs under a saved trip too, when the places loaded are for its state
+async function savedTimeline(x){
+  const state=x.t.dest.split(',').pop().trim(),loaded=()=>feedData&&feedData.place&&feedData.place.state===state;
+  // California has a hand-checked list, so loading it costs no AI call
+  if(!loaded()&&state==='California'){const r=await post('/api/place',{state,city:''});if(r.ok)await loadFeed()}
+  if(openTrip!==x.id||!loaded())return;
+  $('timeline').closest('.sec').style.display='';$('itin').hidden=false;
 }
 function openSaved(x){
   if(busy)return;
@@ -862,7 +1029,8 @@ function openSaved(x){
   $('edit').hidden=false;$('pf').hidden=true;
   $('itinText').textContent=x.text;
   showPlan(t,'Saved on '+new Date(x.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.');
-  foldPlan(false);
+  savedTimeline(x);
+  
 }
 showTrips();homeHead();$('triplikes').dispatchEvent(new Event('change'));
 // turns the plain-text plan into a timeline; text is only ever set as text, never as HTML
@@ -942,35 +1110,37 @@ function formatPlan(box,mode){
     planBox.append(w);
   }
   intro.forEach(x=>planBox.append(make('p','',x)));
-  const n=stops.length,at=i=>n>1?i/(n-1)*100:50;
+  const n=stops.length;
   const days=[...new Set(stops.map(p=>p.day))];
-  const card=make('section','trip'),road=make('div','road'),car=make('span','car'),heading=make('h3','daytitle'),cards=make('div','parts');
+  const card=make('section','trip'),heading=make('h3','daytitle'),cards=make('div','parts');
   const firstTab=tabs.firstChild;
   days.forEach(d=>{const b=make('button','day','Day '+d);b.type='button';b.dataset.day=d;b.onclick=()=>{showTab('plan');go(stops.findIndex(p=>p.day===d))};tabs.insertBefore(b,firstTab)});
-  stops.forEach((p,i)=>{
-    const dot=make('button',changedKeys.has(p.day+'|'+p.part)?'waypoint changed':'waypoint');dot.type='button';dot.style.left=at(i)+'%';dot.setAttribute('aria-label','Day '+p.day+' '+p.part);dot.onclick=()=>{showTab('plan');go(i)};road.append(dot);
-  });
-  road.append(car);
   function partCard(p){
-    const c=make('article','part'+(changedKeys.has(p.day+'|'+p.part)?' changedpart':''));
-    c.append(make('h4','',PARTS[p.part][0]+' '+p.part[0].toUpperCase()+p.part.slice(1)),make('p','when','Leave '+p.time),make('p','sug','suggested time'));
-    if(changedKeys.has(p.day+'|'+p.part))c.append(make('span','updated','✏️ Updated'));
-    if(p.from)c.append(make('p','route','📍 '+p.from+' → '+p.to));
-    c.append(make('p','',p.what));
-    if(WEAK_SIGNAL.test([p.from,p.to,p.what].join(' ')))c.append(make('div','maptip','📶 Signal may be weak here. Have your offline map ready.'));
-    if(p.parking)c.append(make('p','park','🅿️ '+p.parking));
-    linkify(c);return c;
+    const changed=changedKeys.has(p.day+'|'+p.part),c=make('article','part'+(changed?' changedpart':''));
+    const icon=mode!=='fly'&&p===stops[0]?'🚗':PARTS[p.part][0],photo=make('div','pphoto',icon),body=make('div','pbody');
+    const place=p.to||p.from||'';
+    body.append(make('p','when',icon+'  |  '+p.time),make('h4','',place||p.part[0].toUpperCase()+p.part.slice(1)));
+    if(changed)body.append(make('span','updated','✏️ Updated'));
+    body.append(make('p','psub',p.what));
+    const extra=make('div','pextra');
+    extra.append(make('p','sug',p.part[0].toUpperCase()+p.part.slice(1)+' · the time is a suggestion'));
+    if(p.from)extra.append(make('p','route','📍 '+p.from+' → '+p.to));
+    if(WEAK_SIGNAL.test([p.from,p.to,p.what].join(' ')))extra.append(make('div','maptip','📶 Signal may be weak here. Have your offline map ready.'));
+    if(p.parking)extra.append(make('p','park','🅿️ '+p.parking));
+    const more=make('button','more','Details ▾');more.type='button';more.setAttribute('aria-expanded','false');
+    more.onclick=()=>{const open=c.classList.toggle('open');more.textContent=open?'Less ▴':'Details ▾';more.setAttribute('aria-expanded',open)};
+    body.append(extra,more);c.append(photo,body);linkify(body);
+    if(place)placePhoto(place,openPlan?openPlan.t.dest:askDest,photo);
+    return c;
   }
   function go(i){
-    const now=Math.max(0,Math.min(n-1,i)),d=stops[now].day,first=stops.findIndex(p=>p.day===d);
-    car.style.left=at(now)+'%';
-    car.textContent=mode==='fly'&&!now?'✈️':'🚗';
-    road.querySelectorAll('.waypoint').forEach((dot,k)=>dot.classList.toggle('done',k<=now));
+    const d=stops[Math.max(0,Math.min(n-1,i))].day,first=stops.findIndex(p=>p.day===d);
     shownDay=d;tabs.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',activeTab==='plan'&&b.dataset.day===d));
-    const name=stops[first].title;heading.textContent='Day '+d+(name?' · '+name:'');
+    heading.textContent=stops[first].title||'Day '+d;
     cards.replaceChildren(...stops.filter(p=>p.day===d).map(partCard));
   }
-  card.append(heading,road);planBox.append(card,cards);go(0);
+  box.jump=key=>{const i=stops.findIndex(p=>p.day+'|'+p.part===key);if(i>=0){showTab('plan');go(i)}};
+  card.append(heading);planBox.append(card,cards);go(0);drawPlanSide();
   if(nights){
     const h=make('section','daycard staybox');h.append(make('h3','','⏰ Book your stay now'),make('p','fillnote','Rooms can fill up, so book early.'));
     const grid=make('div','nightgrid');
@@ -994,23 +1164,52 @@ function formatPlan(box,mode){
   }
   if(!toBook)bookBox.append(make('p','empty','Nothing in this plan needs booking.'));
   // Good to know sits on the left, each item with a small icon and a heading
-  const KINDS=[[/chain control|highway|road|traffic|driv/i,'🛣️','Road conditions'],[/park/i,'🅿️','Parking'],[/sunrise|sunset|photo/i,'📷','Sun and photos'],[/snow|weather|rain|wind|heat|cold|ice\b/i,'🌦️','Weather'],[/clos|permit|reserv|ticket|sold out/i,'🎟️','Before you go']];
-  const know=$('knowside'),items2=[];
-  const top=make('div','knowtop'),count=make('span','knowcount'),prev=make('button','','‹'),next=make('button','','›'),track=make('div','knowtrack');
-  prev.type=next.type='button';prev.setAttribute('aria-label','Previous tip');next.setAttribute('aria-label','Next tip');
-  top.append(make('h3','knowhead','💡 Good to know'),count,prev,next);know.replaceChildren(top,track);
-  // one tip at a time: arrows or a swipe move along; it never moves by itself
-  const slide=()=>Math.round(track.scrollLeft/(track.clientWidth||1));
-  const mark=()=>{const n=track.children.length,i=Math.min(n-1,slide());count.textContent=(i+1)+' of '+n;prev.disabled=i<=0;next.disabled=i>=n-1;prev.hidden=next.hidden=count.hidden=n<2};
-  const step=by=>track.scrollTo({left:(slide()+by)*track.clientWidth,behavior:'smooth'});
-  prev.onclick=()=>step(-1);next.onclick=()=>step(1);track.addEventListener('scroll',mark);
-  const row=(icon,head,text,extra)=>{const r=make('div','knowrow'),body=make('div','');body.append(make('strong','',head),make('p','',text));if(extra)body.append(extra);r.append(make('span','knowicon',icon),body);linkify(body);track.append(r)};
-  for(const x of notes.filter(x=>!/what would you like to (add|remove|change)/i.test(x)).sort((a,b)=>urgent.includes(b)-urgent.includes(a))){const k=KINDS.find(k=>k[0].test(x));row(k?k[1]:'ℹ️',k?k[2]:'Tip',x.replace(/^⚠️\s*/,''))}
-  if(nights){const see=make('button','linkish','See bookings');see.type='button';see.onclick=()=>showTab('book');row('🛏️','Where to stay',groups.map(g=>(g.to-g.from+1)+(g.to>g.from?' nights':' night')+' in '+g.town).join(', ')+'. Rooms can fill up.',see)}
-  row('📶','Offline maps','Signal can drop. In Google Maps, tap your profile picture, then Offline maps, then Select your own map.');
-  mark();
+  // one row per subject, each with its own heading and line icon; tips on the same subject share a row
+  const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+  const ICONS={
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    road:'<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>',
+    park:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+    camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
+    wave:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+    ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    bed:'<path d="M3 6v13M3 16h18v3M3 12h18v4M21 12a3 3 0 0 0-3-3h-7v3"/>',
+    map:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'};
+  const KINDS=[
+    [/provisional|(times?|dates?)\b.*\b(estimated|approximate)|(estimated|approximate)\b.*\b(times?|dates?)/i,'clock','Times are estimates'],
+    [/chain control|highway|\broads?\b|traffic|\bclosure on|caltrans/i,'road','Road conditions'],
+    [/\bparking\b|\bpark early|arrive early/i,'park','Parking'],
+    [/\btides?\b|surf|sneaker wave/i,'wave','Tides and surf'],
+    [/sunrise|sunset|photo|\blight\b/i,'camera','Photography'],
+    [/snow|weather|\brain|\bwind\b|heat|\bcold\b|\bice\b|\bfog/i,'cloud','Weather'],
+    [/permit|reserv|ticket|sold out|\bbook/i,'ticket','Reservations'],
+    [/clos|official|\bcheck\b|confirm|verify/i,'check','Check before you go']];
+  const know=$('knowside'),items2=[],rows=new Map();
+  const knowTitle=make('h3','knowhead',''),bulb=make('span','knowbulb','');bulb.innerHTML=svg(ICONS.bulb);knowTitle.append(bulb,' Good to know');know.replaceChildren(knowTitle);
+  const row=(icon,head,text,extra)=>{const r=make('div','knowrow'),body=make('div',''),badge=make('span','knowicon','');badge.innerHTML=svg(ICONS[icon]);body.append(make('strong','',head),make('p','',text));if(extra)body.append(extra);r.append(badge,body);linkify(body);r.onclick=()=>r.classList.toggle('open');know.append(r)};
+  for(const x of notes.filter(x=>!/what would you like to (add|remove|change)/i.test(x)).sort((a,b)=>urgent.includes(b)-urgent.includes(a))){
+    const k=KINDS.find(k=>k[0].test(x))||[0,'info','Also note'],text=x.replace(/^⚠️\s*/,'');
+    if(!rows.has(k[2]))rows.set(k[2],{icon:k[1],texts:[]});
+    rows.get(k[2]).texts.push(text);
+  }
+  for(const [head,v] of rows)row(v.icon,head,v.texts.join(' '));
+  if(nights){const see=make('button','linkish','See bookings');see.type='button';see.onclick=()=>showTab('book');row('bed','Where to stay',groups.map(g=>(g.to-g.from+1)+(g.to>g.from?' nights':' night')+' in '+g.town).join(', ')+'. Rooms can fill up.',see)}
+  row('map','Offline maps','Signal can drop. In Google Maps, tap your profile picture, then Offline maps, then Select your own map.');
+  const extra=[...know.querySelectorAll('.knowrow')].slice(3);
+  if(extra.length){
+    extra.forEach(r=>r.hidden=true);
+    const more=make('button','linkish','+'+extra.length+' more');more.type='button';
+    more.onclick=()=>{const show=extra[0].hidden;extra.forEach(r=>r.hidden=!show);more.textContent=show?'Show less':'+'+extra.length+' more'};
+    know.append(more);
+  }
   if(activeTab==='know')activeTab='plan';
   showTab(changedKeys.size?'plan':activeTab);
 }
+$('chattoggle').onclick=()=>{const shut=$('chat').classList.toggle('closed');if(shut)closeAskView();$('chattoggle').setAttribute('aria-expanded',!shut)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;$('q').value=b.textContent;$('f').requestSubmit()};
 $('edit').onclick=()=>{document.body.classList.add('editing');$('pf').hidden=false;$('edit').hidden=true;scrollTo({top:0,behavior:'smooth'})};
 loadFeed();
