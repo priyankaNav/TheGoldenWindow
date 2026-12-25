@@ -59,9 +59,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var
 </main>
 <footer><div class="wrap">Built by <a href="https://priyankaindrajeet.com">Priyanka</a> · <a href="https://github.com/priyankaNav/TheGoldenWindow">Code on GitHub</a></div></footer>
 <script>
-// free lead photos of California places, fetched from Wikipedia; the colour wash stays if none load
+// free lead photos of California and other US places, fetched from Wikipedia; the colour wash stays if none load
 (async()=>{
-const places=[['Yosemite Valley','Yosemite Valley'],['McWay Falls','Big Sur'],['Emerald Bay State Park','Lake Tahoe'],['Death Valley National Park','Death Valley'],['Redwood National and State Parks','Redwood forests'],['Joshua Tree National Park','Joshua Tree'],['Antelope Valley California Poppy Reserve','Antelope Valley poppies']];
+const places=[['Yosemite Valley','Yosemite Valley'],['McWay Falls','Big Sur'],['Emerald Bay State Park','Lake Tahoe'],['Death Valley National Park','Death Valley'],['Redwood National and State Parks','Redwood forests'],['Joshua Tree National Park','Joshua Tree'],['Antelope Valley California Poppy Reserve','Antelope Valley poppies'],['Grand Canyon','Grand Canyon, Arizona'],['Grand Prismatic Spring','Yellowstone, Wyoming'],['Niagara Falls','Niagara Falls, New York'],['Statue of Liberty','Statue of Liberty, New York'],['Zion National Park','Zion, Utah'],['Monument Valley','Monument Valley, Utah and Arizona'],['Grand Teton National Park','Grand Teton, Wyoming'],['Acadia National Park','Acadia, Maine'],['Nā Pali Coast State Park','Nā Pali Coast, Hawaii'],['Great Smoky Mountains National Park','Great Smoky Mountains']];
 const url='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pilicense=free&pithumbsize=1600&titles='+encodeURIComponent(places.map(p=>p[0]).join('|'));
 let q;try{q=(await (await fetch(url)).json()).query}catch(e){return}
 const alias={},found={};
