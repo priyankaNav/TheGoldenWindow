@@ -10,3 +10,5 @@ places_cache.json
 agent.log*
 
 agent_trace.txt
+
+Claude outputs/
