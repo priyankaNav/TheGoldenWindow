@@ -55,6 +55,15 @@ What these runs got wrong or could not show:
   road is clear, and US-101 was not checked.
 - Web search results, including event names and dates, are not verified.
 
+## Bring your own key
+
+Golden Window does not come with an API key. You use your own, and any usage limits or charges are on your account.
+
+- **Gemini key (needed to ask questions and plan trips):** get it from [Google AI Studio](https://aistudio.google.com/apikey).
+- **Tavily key (optional, for web search):** get it from [Tavily](https://app.tavily.com). Without it, Google Search through Gemini is used.
+
+In the Chrome extension, enter keys under **⚙ Keys**. In the Python version, put them in `.env`. Never commit or share your keys.
+
 ## Run it (needs Python 3.9 or newer, nothing to install)
 1. Copy `.env.example` to `.env` (hidden on Mac: press Cmd+Shift+. in Finder), then replace `paste_your_key_here` with your Gemini API key (from Google AI Studio). Remove the key before you submit or share the folder.
 2. In this folder: `python3 server.py`  (Windows: `python server.py`)
