@@ -35,22 +35,25 @@ California has a list of places checked by hand. Other states and picked cities 
 
 **Demo video:** add your YouTube link here
 
-All of them are in one file, [logs/llm_log.txt](logs/llm_log.txt), from real runs of `python3 demo.py` on
+All of them are in one file, [logs/llm_log.txt](logs/llm_log.txt), from real runs of `python3 demo.py --log` on
 24 December 2026. It shows the question, every LLM call with the
 history it carries, each tool call and result, and the final answer.
 
 | Example | Question | Tools used, in order | LLM calls |
 | --- | --- | --- | --- |
-| 1a, [part 2](logs/llm_log.txt) | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by` | 4 |
-| 1b, [part 2](logs/llm_log.txt) | Using what you already found, how are the roads to get there? (same conversation) | `check_road_conditions` | 2 |
-| 2, [part 3](logs/llm_log.txt) | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
-| 3, [part 4](logs/llm_log.txt) | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` | 3 |
+| 1a | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions` | 5 |
+| 1b | Using what you already found, how are the roads to get there? (same conversation) | none: answered from the history | 1 |
+| 2 | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
+| 3 | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` (twice) | 4 |
 
-What these runs do not show reliably:
+The app uses Gemini's native function calling; the log writes each call as JSON so it is easy to read.
+
+What these runs got wrong or could not show:
 
 - `check_official_page` got back mostly the site's menu text, so the page did not confirm anything about the butterflies.
-- `check_road_conditions` found no report lines for San Luis Obispo county. That does not prove the road is clear,
-  although the final answers read as if no closures were reported.
+- `check_road_conditions` read Highway 1 only and found no lines for San Luis Obispo county. The answers still say
+  there are no closures on US-101, which no tool checked.
+- Web search results, including event names and dates, are not verified.
 
 ## Run it (needs Python 3.9 or newer, nothing to install)
 1. Copy `.env.example` to `.env` (hidden on Mac: press Cmd+Shift+. in Finder), then replace `paste_your_key_here` with your Gemini API key (from Google AI Studio). Remove the key before you submit or share the folder.
