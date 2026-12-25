@@ -4,3 +4,9 @@ page_checks.json
 __pycache__/
 index.old.html
 .DS_Store
+
+places_cache.json
+
+agent.log*
+
+agent_trace.txt

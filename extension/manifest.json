@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Golden Window",
+  "version": "2.0",
+  "description": "Plans seasonal trips with an AI agent that runs inside Chrome. Uses your own API keys.",
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.api.tavily.com/*",
+    "https://*.fs.usda.gov/*",
+    "https://*.generativelanguage.googleapis.com/*",
+    "https://*.monocounty.org/*",
+    "https://*.montereybay.noaa.gov/*",
+    "https://*.nps.gov/*",
+    "https://*.parks.ca.gov/*",
+    "https://*.roads.dot.ca.gov/*",
+    "https://*.theabf.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Golden Window",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
