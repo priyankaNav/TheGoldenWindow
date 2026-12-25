@@ -41,18 +41,18 @@ history it carries, each tool call and result, and the final answer.
 
 | Example | Question | Tools used, in order | LLM calls |
 | --- | --- | --- | --- |
-| 1a | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions` | 5 |
-| 1b | Using what you already found, how are the roads to get there? (same conversation) | none: answered from the history | 1 |
-| 2 | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 3 |
-| 3 | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` (twice) | 4 |
+| 1a | I want to see the monarch butterflies. Check the official page and tell me when to book a hotel. | `find_upcoming`, `check_official_page`, `calculate_book_by` | 3 |
+| 1b | Using what you already found, how are the roads to get there? (same conversation) | `check_road_conditions` | 2 |
+| 2 | Check the official page for the monarch butterflies, work out the date I must book by, check the road conditions, and save it with a reminder. | `find_upcoming`, `check_official_page`, `calculate_book_by`, `check_road_conditions`, `save_and_remind` | 6 |
+| 3 | What food festivals are on in Monterey this weekend? | `find_upcoming`, `search_web` | 3 |
 
 The app uses Gemini's native function calling; the log writes each call as JSON so it is easy to read.
 
 What these runs got wrong or could not show:
 
 - `check_official_page` got back mostly the site's menu text, so the page did not confirm anything about the butterflies.
-- `check_road_conditions` read Highway 1 only and found no lines for San Luis Obispo county. The answers still say
-  there are no closures on US-101, which no tool checked.
+- `check_road_conditions` reads Highway 1 only and found no lines for San Luis Obispo county. That does not prove the
+  road is clear, and US-101 was not checked.
 - Web search results, including event names and dates, are not verified.
 
 ## Run it (needs Python 3.9 or newer, nothing to install)
