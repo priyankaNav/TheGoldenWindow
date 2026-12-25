@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Window: seasonal trip planner for Chrome</title>
+<meta name="description" content="An AI agent in a Chrome extension that shows when to visit, when to book, and plans the trip.">
+<meta property="og:title" content="Golden Window"><meta property="og:description" content="Where should you go this season, and will you book in time?">
+<meta property="og:image" content="https://thegoldenwindow.priyankaindrajeet.com/assets/poster.jpg">
+<meta property="og:url" content="https://thegoldenwindow.priyankaindrajeet.com/">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--cream:#fbf7ee;--navy:#0f1b33;--gold:#f6b51e;--brown:#8a6a10;--grey:#5b6275;--line:#e8dfc6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--navy);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,h3{font-family:Charter,'Iowan Old Style',Georgia,serif;line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(2.1rem,6vw,3.8rem);color:#fff}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.15rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;gap:10px;align-items:center;font:700 1.25rem Georgia,serif}.logo img{width:34px;height:34px}
+a{color:var(--brown)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;border-radius:999px;padding:12px 26px}
+.btn.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff99}
+.hero{background:linear-gradient(90deg,rgba(10,18,36,.9),rgba(10,18,36,.55) 60%,rgba(10,18,36,.15)),url(assets/banner.jpg) right center/cover;border-radius:22px;padding:clamp(34px,8vw,90px) clamp(22px,6vw,60px);color:#fff}
+.hero p{max-width:540px;font-size:1.15rem}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+section{padding:56px 0 0}.sub{color:var(--grey);max-width:680px;margin:0 0 24px}
+img,video{max-width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff}video{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.card p{margin:0;color:var(--grey)}
+.loop{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.loop li{counter-increment:s;background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:16px}
+.loop li::before{content:counter(s);display:block;font:700 1.6rem Georgia,serif;color:var(--brown)}
+.note{background:#fff2cc;border-radius:12px;padding:14px 18px;margin-top:18px}
+code{background:#f1ead6;border-radius:6px;padding:1px 6px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var(--grey);font-size:.95rem}
+@media(max-width:800px){.two,.grid{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap"><div class="logo"><img src="assets/icon.png" alt="">Golden Window</div><a href="#install">Install</a></div></header>
+<main class="wrap">
+<div class="hero"><h1>Where should you go<br>this season?</h1>
+<p>Seasonal trips are easy to miss when you book late. Golden Window shows when to visit and when to book, then plans the trip with you.</p>
+<div class="row"><a class="btn" href="#install">Get the extension</a><a class="btn ghost" href="#demo">Watch the demo</a></div></div>
+<section id="demo"><h2>See it in under a minute</h2><video controls preload="metadata" playsinline poster="assets/poster.jpg" src="assets/demo.mp4"></video></section>
+<section><h2>Know when to book</h2><p class="sub">Each bar is the best time to visit. Each yellow dot is when to book. The timeline covers a hand-checked California list, and most booking dates are estimates.</p><img src="assets/timeline.jpg" width="1600" height="459" alt="Season timeline with visit windows and booking dates" loading="lazy"></section>
+<section><h2>Plan it your way</h2><p class="sub">Pick where you start, where you are going, how long and what you like. Then ask questions or request changes.</p><div class="two"><img src="assets/interests.jpg" width="1600" height="950" alt="Trip form with interests picked" loading="lazy"><img src="assets/plan.jpg" width="1600" height="910" alt="Day by day itinerary for Yosemite" loading="lazy"></div></section>
+<section><h2>How the agent works</h2><p class="sub">The model does not answer from memory alone. It works in a loop and uses tools.</p>
+<ol class="loop"><li>Your question goes to Gemini with the history so far.</li><li>Gemini asks for a tool.</li><li>The extension runs it and adds the result to the history.</li><li>This repeats until Gemini can answer.</li></ol>
+<div class="grid"><div class="card"><h3>Find events</h3><p>Looks up what is coming up this season.</p></div><div class="card"><h3>Read official pages</h3><p>Checks park and event websites.</p></div><div class="card"><h3>Book-by date</h3><p>Works out when to book, in code.</p></div><div class="card"><h3>Road conditions</h3><p>Reads the official road report.</p></div><div class="card"><h3>Search the web</h3><p>Covers places outside the hand-checked list.</p></div><div class="card"><h3>Save an event</h3><p>Keeps it for you when you ask.</p></div></div></section>
+<section id="install"><h2>Install in Chrome</h2><p class="sub">Golden Window is not on the Chrome Web Store, so you load it yourself. It uses your own API key.</p>
+<div class="card"><ol>
+<li><a href="https://github.com/priyankaNav/TheGoldenWindow/archive/refs/heads/main.zip">Download the code</a> and unzip it.</li>
+<li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+<li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
+<li>Pin Golden Window, then click its icon.</li>
+<li>Under <b>⚙ Keys</b>, enter a Gemini API key from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. A Tavily key is optional.</li></ol></div>
+<div class="note"><b>Your keys and trips</b> are stored in your Chrome profile. The keys are not encrypted, so do not share the profile. Your questions are sent to Google (and to Tavily, if you add its key).</div>
+<div class="note"><b>AI suggestions can be wrong.</b> Check dates, prices, bookings and road conditions on official pages before you go.</div></section>
+</main>
+<footer><div class="wrap">Built by <a href="https://priyankaindrajeet.com">Priyanka</a> · <a href="https://github.com/priyankaNav/TheGoldenWindow">Code on GitHub</a></div></footer>
+</body></html>
