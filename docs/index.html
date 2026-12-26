@@ -28,6 +28,7 @@ main section{background:rgba(251,247,238,.94);border-radius:20px;padding:28px cl
 section{padding:56px 0 0}.sub{color:var(--grey);max-width:680px;margin:0 0 24px}
 img,video{max-width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff}video{width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.season{display:grid;grid-template-columns:1600fr 979fr;gap:20px;align-items:start}.season img{width:100%}.fine{margin:14px 0 0;font-size:.92rem;color:var(--grey)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.card p{margin:0;color:var(--grey)}
 .loop{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -36,7 +37,7 @@ img,video{max-width:100%;height:auto;display:block;border-radius:16px;border:1px
 .note{background:#fff2cc;border-radius:12px;padding:14px 18px;margin-top:18px}
 code{background:#f1ead6;border-radius:6px;padding:1px 6px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var(--grey);font-size:.95rem}
-@media(max-width:800px){.two,.grid{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.season,.two,.grid{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="wrap"><div class="logo"><img src="assets/icon.png" alt="">Golden Window</div><a href="#install">Install</a></div></header>
 <main class="wrap">
@@ -44,7 +45,11 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var
 <p>Seasonal trips are easy to miss when you book late. Golden Window shows when to visit and when to book, then plans the trip with you.</p>
 <div class="row"><a class="btn" href="#install">Get the extension</a><a class="btn ghost" href="#demo">Watch the demo</a></div></div>
 <section id="demo"><video controls preload="metadata" playsinline poster="assets/poster.jpg" src="assets/demo.mp4"></video></section>
-<section><h2>Know when to book</h2><p class="sub">Each bar is the best time to visit. Each yellow dot is when to book. The timeline covers a hand-checked California list, and most booking dates are estimates.</p><img src="assets/timeline.jpg" width="1600" height="459" alt="Season timeline with visit windows and booking dates" loading="lazy"></section>
+<section><h2>Do this now</h2><p class="sub">The three places to book first, each with its best dates and what to book. Tap + to add one to your trip. A green tick means it is already in your plan.</p>
+<div class="grid"><img src="assets/now-1.jpg" width="800" height="546" alt="Angels Landing Winter Hike, Springdale, December 25 to February 28. Hiking permit: book now. Not yet in the plan." loading="lazy"><img src="assets/now-2.jpg" width="800" height="546" alt="Skiing and Snowboarding at Brian Head Resort, December 25 to April 15. Lift ticket: book now. In the plan." loading="lazy"><img src="assets/now-3.jpg" width="800" height="546" alt="Snow Tubing at Brian Head, December 25 to March 31. Tubing ticket: book now. In the plan." loading="lazy"></div></section>
+<section><h2>Season timeline and map</h2><p class="sub">Each bar is the best time to visit, and each yellow dot is when to book. Green places are in your plan. The numbers match the map, so you can see when to go and where.</p>
+<div class="season"><img src="assets/season-timeline.jpg" width="1600" height="979" alt="Season timeline for Utah with six winter places, their best dates and when to book" loading="lazy"><img src="assets/season-map.jpg" width="934" height="1024" alt="Map of Utah with the same six places, numbered" loading="lazy"></div>
+<p class="fine">Shown for Utah in winter. California uses a hand-checked list. Other states come from web search and are not verified. Most booking dates are estimates.</p></section>
 <section><h2>Plan it your way</h2><p class="sub">Pick where you start, where you are going, how long and what you like. Then ask questions or request changes.</p><div class="two"><img src="assets/interests.jpg" width="1600" height="950" alt="Trip form with interests picked" loading="lazy"><img src="assets/plan.jpg" width="1600" height="910" alt="Day by day itinerary for Yosemite" loading="lazy"></div></section>
 <section><h2>How the agent works</h2><p class="sub">The model does not answer from memory alone. It works in a loop and uses tools.</p>
 <ol class="loop"><li>Your question goes to Gemini with the history so far.</li><li>Gemini asks for a tool.</li><li>The extension runs it and adds the result to the history.</li><li>This repeats until Gemini can answer.</li></ol>
