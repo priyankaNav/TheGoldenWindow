@@ -33,7 +33,7 @@ California has a list of places checked by hand. Other states and picked cities 
 
 ## LLM logs: which tools the agent used
 
-**Demo video:** add your YouTube link here
+**Demo video:** [Watch Golden Window on YouTube](https://youtu.be/v1F1qbzAj8E)
 
 All of them are in one file, [logs/llm_log.txt](logs/llm_log.txt), from real runs of `python3 demo.py --log` on
 24 December 2026. It shows the question, every LLM call with the
