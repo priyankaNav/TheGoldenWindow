@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00.220 --> 00:03.873
+Ever hear about the perfect season for a place, just after it ended?
+
+00:03.953 --> 00:08.799
+Golden Window is an AI agent that plans the trip while the season is still on.
+
+00:09.420 --> 00:14.214
+It opens with the best months for all fifty states, so you can start from the season.
+
+00:14.820 --> 00:19.917
+Pick a state and a spot. Add your city and the number of days, and choose drive or flight.
+
+00:20.553 --> 00:22.211
+Then the agent goes to work.
+
+00:23.053 --> 00:29.337
+You get a plan for each day, with photos of the places, parking, things to book, and what to know before you go.
+
+00:29.953 --> 00:37.720
+Ask for a change in plain words. Here it adds nearby national parks, shows what changed, and waits for you to save or discard.
+
+00:38.353 --> 00:43.364
+The season timeline shows when to visit and when to book. Places in your plan turn green.
+
+00:43.444 --> 00:45.746
+Tap plus, and the agent fits one more in.
+
+00:46.353 --> 00:51.138
+It also flags what to reserve early, like a guided tour at Antelope Canyon.
+
+00:51.753 --> 00:57.547
+Ask for a sunrise or a sunset. It suggests well known spots, and you tick the ones you want.
+
+00:58.153 --> 01:03.949
+Download the whole trip as a PDF, with the route, photos, rooms to find, and a booking checklist.
+
+01:04.553 --> 01:06.414
+Saved trips wait for you in Chrome.
+
+01:07.053 --> 01:10.112
+So what happens underneath? It starts with your question.
+
+01:10.192 --> 01:14.134
+The question goes to Gemini, along with six tools it can ask for.
+
+01:14.214 --> 01:16.412
+When it asks for one, my code runs it.
+
+01:16.492 --> 01:18.179
+The result joins the history,
+
+01:18.259 --> 01:21.314
+and everything goes back to Gemini, again and again,
+
+01:21.394 --> 01:22.950
+until it has enough to answer.
+
+01:23.553 --> 01:28.494
+Here is a real run, for the Grand Canyon. In call one, it asks what is in season.
+
+01:28.574 --> 01:34.208
+In call two, it tries the road checker. That only covers California, so it gets a clear error.
+
+01:34.288 --> 01:37.866
+In call three, it reads that error, and searches the web instead.
+
+01:37.946 --> 01:41.046
+In call four, it has what it needs, and writes the plan.
+
+01:41.653 --> 01:45.589
+It is still AI advice, so check times and prices before you book.
+
+01:45.669 --> 01:47.372
+Bring your own key, and try it.

@@ -3,7 +3,7 @@
 <title>Golden Window: seasonal trip planner for Chrome</title>
 <meta name="description" content="An AI agent in a Chrome extension that shows when to visit, when to book, and plans the trip.">
 <meta property="og:title" content="Golden Window"><meta property="og:description" content="Where should you go this season, and will you book in time?">
-<meta property="og:image" content="https://thegoldenwindow.priyankaindrajeet.com/assets/poster.jpg">
+<meta property="og:image" content="https://thegoldenwindow.priyankaindrajeet.com/assets/share.jpg">
 <meta property="og:url" content="https://thegoldenwindow.priyankaindrajeet.com/">
 <link rel="icon" href="assets/icon.png">
 <style>
@@ -37,31 +37,46 @@ img,video{max-width:100%;height:auto;display:block;border-radius:16px;border:1px
 .note{background:#fff2cc;border-radius:12px;padding:14px 18px;margin-top:18px}
 code{background:#f1ead6;border-radius:6px;padding:1px 6px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;color:var(--grey);font-size:.95rem}
+@media(min-width:801px){.small{display:none}}
+.gap{margin:34px 0 6px;font-size:1.35rem}.gap+.sub{margin-bottom:16px}.gap+.grid{margin-top:14px}.card code{display:inline-block;margin-top:10px;font-size:.82rem;color:var(--brown)}.loop b{display:block;margin-bottom:2px}
+.run,.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.run li,.steps li{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.run div,.steps div{flex:1;min-width:0}.run div span{display:block}.run small{color:var(--grey);white-space:nowrap}.ok{color:#1f6e44}.bad{color:#a32d2d}
+.num,.steps li::before{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:700 1.05rem Georgia,serif}
+.steps{counter-reset:t}.steps li{counter-increment:t;align-items:flex-start}.steps li::before{content:counter(t);background:var(--gold);color:var(--navy)}.steps p{margin:2px 0 0;color:var(--grey)}.steps code,.fine code{overflow-wrap:anywhere}
 @media(max-width:800px){.season,.two,.grid{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.loop{grid-template-columns:1fr}.run li{flex-wrap:wrap}.run small{width:100%;padding-left:54px}}
 </style></head><body>
 <header><div class="wrap"><div class="logo"><img src="assets/icon.png" alt="">Golden Window</div><a href="#install">Install</a></div></header>
 <main class="wrap">
 <div class="hero"><div class="slides" id="slides" aria-hidden="true"></div><div class="cap" id="cap"></div><h1>Where should you go<br>this season?</h1>
 <p>Seasonal trips are easy to miss when you book late. Golden Window shows when to visit and when to book, then plans the trip with you.</p>
 <div class="row"><a class="btn" href="#install">Get the extension</a><a class="btn ghost" href="#demo">Watch the demo</a></div></div>
-<section id="demo"><video controls preload="metadata" playsinline poster="assets/poster.jpg" src="assets/demo.mp4"></video></section>
+<section id="demo"><video controls preload="metadata" playsinline width="1280" height="720" poster="assets/share.jpg" src="assets/golden-window-demo.mp4"><track kind="captions" srclang="en" label="English" src="assets/golden-window-demo.vtt"></video></section>
 <section><h2>Do this now</h2><p class="sub">The three places to book first, each with its best dates and what to book. Tap + to add one to your trip. A green tick means it is already in your plan.</p>
 <div class="grid"><img src="assets/now-1.jpg" width="800" height="546" alt="Angels Landing Winter Hike, Springdale, December 25 to February 28. Hiking permit: book now. Not yet in the plan." loading="lazy"><img src="assets/now-2.jpg" width="800" height="546" alt="Skiing and Snowboarding at Brian Head Resort, December 25 to April 15. Lift ticket: book now. In the plan." loading="lazy"><img src="assets/now-3.jpg" width="800" height="546" alt="Snow Tubing at Brian Head, December 25 to March 31. Tubing ticket: book now. In the plan." loading="lazy"></div></section>
 <section><h2>Season timeline and map</h2><p class="sub">Each bar is the best time to visit, and each yellow dot is when to book. Green places are in your plan. The numbers match the map, so you can see when to go and where.</p>
 <div class="season"><img src="assets/season-timeline.jpg" width="1600" height="979" alt="Season timeline for Utah with six winter places, their best dates and when to book" loading="lazy"><img src="assets/season-map.jpg" width="934" height="1024" alt="Map of Utah with the same six places, numbered" loading="lazy"></div>
 <p class="fine">Shown for Utah in winter. California uses a hand-checked list. Other states come from web search and are not verified. Most booking dates are estimates.</p></section>
-<section><h2>Plan it your way</h2><p class="sub">Pick where you start, where you are going, how long and what you like. Then ask questions or request changes.</p><div class="two"><img src="assets/interests.jpg" width="1600" height="950" alt="Trip form with interests picked" loading="lazy"><img src="assets/plan.jpg" width="1600" height="910" alt="Day by day itinerary for Yosemite" loading="lazy"></div></section>
-<section><h2>How the agent works</h2><p class="sub">The model does not answer from memory alone. It works in a loop and uses tools.</p>
-<ol class="loop"><li>Your question goes to Gemini with the history so far.</li><li>Gemini asks for a tool.</li><li>The extension runs it and adds the result to the history.</li><li>This repeats until Gemini can answer.</li></ol>
-<div class="grid"><div class="card"><h3>Find events</h3><p>Looks up what is coming up this season.</p></div><div class="card"><h3>Read official pages</h3><p>Checks park and event websites.</p></div><div class="card"><h3>Book-by date</h3><p>Works out when to book, in code.</p></div><div class="card"><h3>Road conditions</h3><p>Reads the official road report.</p></div><div class="card"><h3>Search the web</h3><p>Covers places outside the hand-checked list.</p></div><div class="card"><h3>Save an event</h3><p>Keeps it for you when you ask.</p></div></div></section>
-<section id="install"><h2>Install in Chrome</h2><p class="sub">Golden Window is not on the Chrome Web Store, so you load it yourself. It uses your own API key.</p>
-<div class="card"><ol>
-<li><a href="https://github.com/priyankaNav/TheGoldenWindow/archive/refs/heads/main.zip">Download the code</a> and unzip it.</li>
-<li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
-<li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
-<li>Pin Golden Window, then click its icon.</li>
-<li>Under <b>⚙ Keys</b>, enter a Gemini API key from <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. A Tavily key is optional.</li></ol></div>
-<div class="note"><b>Bring your own key.</b> Golden Window does not come with an API key. You use your own, and any usage limits or charges are on your account. Your keys and trips are stored in your Chrome profile. The keys are not encrypted, so do not share the profile. Your questions are sent to Google (and to Tavily, if you add its key).</div>
+<section><h2>Book these early</h2><p class="sub">Each new trip lists what to reserve besides hotels: park entry, permits, tours, cruises and restaurants. What often sells out comes first.</p><picture><source media="(max-width:800px)" srcset="assets/book-early-small.jpg" width="1068" height="225"><img src="assets/book-early.jpg" width="1600" height="168" alt="Book these early: Antelope Canyon Guided Tour, reservation required, day 2, book several months in advance" loading="lazy"></picture>
+<p class="fine small">Suggested by AI and web search. Live availability is not checked.</p></section>
+<section><h2>Plan it your way</h2><p class="sub">Pick where you start, where you are going, how long and what you like. Then ask for changes in plain words, and save the trip or download it as a PDF.</p><div class="two"><img src="assets/trip-form.jpg" width="1600" height="754" alt="Trip form for five days from Foster City to Zion, with trip ideas for Utah" loading="lazy"><img src="assets/trip-plan.jpg" width="1600" height="606" alt="Day 2 of a Zion trip, with sunrise, trails and sunset in Bryce Canyon" loading="lazy"></div></section>
+<section id="how"><h2>How the agent works</h2><p class="sub">The AI does not answer from memory alone. It works in a loop, asking for tools until it has enough to answer.</p>
+<ol class="loop"><li><b>You ask.</b> Your question goes to Gemini with the conversation so far.</li><li><b>Gemini decides.</b> It answers, or asks for a tool.</li><li><b>The extension runs the tool.</b> The result joins the conversation.</li><li><b>It repeats.</b> Gemini reads the result and picks the next step.</li></ol>
+<h3 class="gap">A real run: 4 days at the Grand Canyon</h3><p class="sub">One tool could not help, so the agent read the error and found another way.</p>
+<ol class="run"><li><span class="num">1</span><div><b>Gemini asks what is in season</b><span class="ok">5 places found by web search</span></div><small>Sends 1 item</small></li><li><span class="num">2</span><div><b>Gemini asks for road conditions</b><span class="bad">Error: covers California places only</span></div><small>Sends 4 items</small></li><li><span class="num">3</span><div><b>Gemini searches the web instead</b><span class="ok">6 sources on winter roads</span></div><small>Sends 7 items</small></li><li><span class="num">4</span><div><b>Gemini has enough</b><span class="ok">Writes the 4-day plan</span></div><small>Sends 10 items</small></li></ol>
+<p class="fine">From the extension's own log, 25 December 2026, shortened. Each call sends everything so far, which is why the number grows.</p>
+<h3 class="gap">The six tools</h3>
+<div class="grid"><div class="card"><h3>Find what is in season</h3><p>Lists places and events coming up in the state you pick.</p><code>find_upcoming</code></div><div class="card"><h3>Read official pages</h3><p>Checks park and event websites. Some return little useful text.</p><code>check_official_page</code></div><div class="card"><h3>Work out when to book</h3><p>Calculates the date in code. Most lead times are estimates.</p><code>calculate_book_by</code></div><div class="card"><h3>Check California roads</h3><p>Reads the official Caltrans report. Other states are not covered yet.</p><code>check_road_conditions</code></div><div class="card"><h3>Search the web</h3><p>Looks up anything the other tools cannot answer.</p><code>search_web</code></div><div class="card"><h3>Save an event</h3><p>Marks it with a star when you ask. It does not send notifications.</p><code>save_and_remind</code></div></div></section>
+<section id="install"><h2>Install in Chrome</h2><p class="sub">It takes a few minutes. Golden Window is not in the Chrome Web Store, so you add it yourself, and you need a computer.</p>
+<ol class="steps">
+<li><div><b>Get a Gemini API key</b><p>Create one in <a href="https://aistudio.google.com/apikey">Google AI Studio</a> and copy it. Golden Window does not come with a key.</p></div></li>
+<li><div><b>Download the extension</b><p><a href="https://github.com/priyankaNav/TheGoldenWindow/archive/refs/heads/main.zip">Download the ZIP file</a> and unzip it. Keep the folder, because Chrome runs the extension from it.</p></div></li>
+<li><div><b>Turn on Developer mode</b><p>Type <code>chrome://extensions</code> in the address bar, then switch on <b>Developer mode</b> at the top right.</p></div></li>
+<li><div><b>Load it</b><p>Click <b>Load unpacked</b>, open the unzipped <code>TheGoldenWindow-main</code> folder and choose the <code>extension</code> folder inside it.</p></div></li>
+<li><div><b>Open it and add your key</b><p>Click the puzzle icon in Chrome, pin Golden Window, then click its icon. Paste your key in the box that opens and click <b>Save</b>. A <a href="https://app.tavily.com">Tavily</a> key for web search is optional.</p></div></li>
+</ol>
+<p class="fine"><b>To update later:</b> download the ZIP again, replace the old folder in the same place, then click the reload arrow on Golden Window in <code>chrome://extensions</code>.</p>
+<div class="note"><b>Your key, your data.</b> Any usage limits or charges are on your own account. Keys and trips are stored in your Chrome profile and are not encrypted, so do not share the profile. Your questions are sent to Google, and to Tavily if you add its key.</div>
 <div class="note"><b>AI suggestions can be wrong.</b> Check dates, prices, bookings and road conditions on official pages before you go.</div></section>
 </main>
 <footer><div class="wrap">Built by <a href="https://priyankaindrajeet.com">Priyanka</a> · <a href="https://github.com/priyankaNav/TheGoldenWindow">Code on GitHub</a></div></footer>
