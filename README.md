@@ -96,6 +96,7 @@ Free web search: add TAVILY_API_KEY=... to .env (free key at https://app.tavily.
 After a plan appears, the app asks whether to save it. Saving keeps the plan in Chrome (local storage) until you delete it and confirm. Clearing the browser's site data also removes it.
 
 PDFs are made with jsPDF 4.2.1 (MIT, `static/jspdf.LICENSE.txt`).
+The copy in `extension/` has one unused output option removed, because it loaded a script from the web.
 
 ## Chrome extension (no server)
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Golden Window",
-  "version": "2.0",
-  "description": "Plans seasonal trips with an AI agent that runs inside Chrome. Uses your own API keys.",
+  "version": "2.1.0",
+  "description": "Plan US trips by season. An AI agent finds the best time to go, plans each day and shows what to book. Needs your own API key.",
   "permissions": [
     "storage",
     "downloads"
@@ -32,5 +32,6 @@
     "16": "icon16.png",
     "48": "icon48.png",
     "128": "icon128.png"
-  }
+  },
+  "homepage_url": "https://thegoldenwindow.priyankaindrajeet.com/"
 }
