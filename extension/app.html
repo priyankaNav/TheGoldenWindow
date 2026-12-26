@@ -49,24 +49,12 @@ h3{display:table;font-size:14px;letter-spacing:.06em;text-transform:uppercase;ma
 #csources iframe{width:100%;height:60px;border:0}.row{cursor:pointer}
 .sec{margin:28px 0 0}.sec>h2{display:block;margin:0 0 12px;padding:0;background:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .glass{background:rgba(42,33,24,.55);border-radius:18px;color:#fff;padding:16px}
-.now3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.todo{display:block;text-align:left;border-radius:18px;background:rgba(42,33,24,.6);color:#fff;padding:14px 16px;font-weight:400}
-.todo b{display:block;font:600 18px Georgia,serif}.todo span{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--warm);color:var(--on-warm);font-size:13px;font-weight:600}
-.tl{position:relative}.months,.tline{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center}
-.axis,.track{position:relative;height:22px}.axis span{position:absolute;font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.35);padding-left:4px}
-.tline{width:100%;background:none;border-radius:8px;padding:5px 0;text-align:left;color:#fff;font-weight:400;font-size:14px}.tline:hover{background:rgba(255,255,255,.12)}
-.track{background:rgba(255,255,255,.1);border-radius:999px;height:14px}.track i{position:absolute;top:0;bottom:0;border-radius:999px}
-.track i.dot{width:14px;margin-left:-7px;background:var(--warm);border:2px solid #fff}
-.key{font-size:12px;margin-top:10px;opacity:.9}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px}
-.mapwrap{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center}
-#map svg{width:100%;height:auto;display:block}#map .pin{cursor:pointer}#map text{fill:#fff;font-size:12px;paint-order:stroke;stroke:rgba(0,0,0,.8);stroke-width:3px}
-#mappick button{display:block;width:100%;text-align:left;margin-bottom:6px;background:rgba(255,255,255,.14)}
+.tlmsg{margin:4px 0 8px;padding:9px 12px;background:#fdecea;border:2px solid #c0392b;border-radius:10px;color:#8e1b10;font-weight:700;font-size:14px}
 .spot{position:relative;min-height:82vh;display:flex;align-items:flex-end;border-radius:22px;overflow:hidden;margin-bottom:16px;background:linear-gradient(135deg,#35606e,#d18a55) center/cover;cursor:pointer;box-shadow:var(--shadow)}
 .spot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.82));pointer-events:none}
 .spot .info{position:relative;z-index:1;padding:22px;color:#fff;max-width:720px}.spot .info strong{display:block;font:600 clamp(24px,5vw,38px)/1.15 Georgia,serif}
 .spot .credit{z-index:2;left:auto}.spot .mute{color:#e8e8e8}.spot a,.spot summary{color:#fff}.spot .chip{background:#fff;color:#1f2421}.spot .chip.now{background:var(--warm);color:var(--on-warm)}
 .spot .nudge{color:#ffd86b}.spot details{background:none;border:0;padding:0;margin:0 0 10px}
-@media(max-width:640px){.months,.tline{grid-template-columns:1fr;gap:4px}.months>b{display:none}.mapwrap{grid-template-columns:1fr}}
 #pf{justify-content:center;margin-top:10px}#pf select{flex:0 1 220px;min-width:0;font:inherit;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#1f2421}#pf button{padding:10px 20px}
 #pf select{text-overflow:ellipsis;appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f2421' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center}
 #sources a,#hsources a{color:#fff;margin-right:10px}#hsources iframe,#sources iframe{width:100%;height:60px;border:0}
@@ -331,10 +319,9 @@ body.asking #planside{animation:slidein .5s ease both}@keyframes slidein{from{op
 #planside #pplan button{display:grid;grid-template-columns:66px 14px minmax(0,1fr);gap:8px;width:100%;padding:0;text-align:left;font-weight:400}
 .ptime{text-align:right;color:#5a6478;font-size:13px;padding-top:2px}
 .pline{position:relative}.pline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e8d9ad}
-.pline::after{content:'';position:absolute;left:1px;top:4px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:3px solid #d9a21b;background:#fff}
+.pline::after{content:'';position:absolute;left:1px;top:4px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:3px solid #d9a21b;background:#fff}
 .changed>.pline::after{border-color:#1f7a4d;background:#1f7a4d}
 .ptext{padding-bottom:10px}.ptext b{display:block}.ptext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:#4a5266}
-#pseason.tl{padding:12px;background:#6f685d}#pseason .months,#pseason .tline{grid-template-columns:1fr;gap:4px}#pseason .months>b{display:none}#pseason .tline{pointer-events:none}
 #planside #pback{align-self:flex-start;padding:6px 0;color:#1d4ed8}
 body.asking #chat{display:flex;flex-direction:column}
 @media(min-width:900px){
@@ -366,7 +353,8 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 .ideahelp{color:#50586a;margin:6px 0 10px}
 #saved .idea{display:flex;align-items:center;gap:14px;width:100%;flex:1;margin:0;padding:10px 4px;background:none;border:0;border-bottom:1px solid #eee9e2;border-radius:11px;box-shadow:none;color:var(--navy);text-align:left;cursor:pointer;font:inherit}
 #saved .idea:hover,#saved .idea[aria-pressed=true]{background:#ffedb9}
-.idea img{width:38%;aspect-ratio:2.34;object-fit:cover;border-radius:12px;flex:none}
+.ideaphoto{background:linear-gradient(135deg,#cfe0e6,#f6dcae) center/cover}.ideacredit{margin:8px 0 0;font-size:12px;color:#4a5266}.ideacredit:empty{display:none}
+.idea img,.ideaphoto{width:38%;aspect-ratio:2.34;object-fit:cover;border-radius:12px;flex:none}
 .ideatext{flex:1;min-width:0;font-size:14px}.ideatext strong{display:block;font:700 25px/1.2 Georgia,serif;margin-bottom:4px}.idea .go{font-size:28px}
 .sidecard .note{text-align:center;margin:0;padding-top:16px;color:#52586a;font-size:14px}
 @media(max-width:850px){.planner .cardhead,.sidecard .cardhead{font-size:24px}body .planner,body #onboard,.sidecard,#saved .savedcard{padding:16px}.ideatext strong{font-size:20px}}
@@ -414,6 +402,81 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 #keys .keyrow{display:flex;gap:10px;justify-content:flex-end}
 #keys .keyrow button{border:0;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;background:#e9dfc6;color:#1f1600}
 #keys .keyrow button[value=save]{background:#f7bd2a}
+#saved .seasons{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;color:var(--navy);text-align:left}
+#saved .seasons .cardhead{display:flex;align-items:center;justify-content:space-between;margin:0}
+#saved .sclear{font:600 13px system-ui;background:#fff;border:1.5px solid #d9a21b;border-radius:999px;padding:6px 14px;margin:0;color:var(--navy);box-shadow:none;cursor:pointer}
+#saved .sclear:hover{background:#ffedb9}
+.snote{margin:0;font-size:13px;color:#4a5266}
+.slist{flex:1 1 0;min-height:420px;overflow:auto;border-top:1px solid #eadfce;scrollbar-width:thin;scrollbar-color:#d9c48a transparent}
+.sgroup{margin:12px 0 4px;padding:0 8px;font:700 15px Georgia,serif;color:#8a5a08}
+#saved .srow,.srow.shead{display:grid;grid-template-columns:minmax(104px,1.6fr) repeat(12,minmax(0,1fr));gap:0;align-items:center;width:100%;margin:0;padding:0 8px;box-sizing:border-box}
+#saved .srow{flex:none;background:none;border:0;border-radius:12px;box-shadow:none;color:var(--navy);font:13px system-ui;text-align:left;cursor:pointer}
+#saved .srow:hover{background:#fbf5e8}#saved .srow[aria-pressed=true]{background:#fff6da;box-shadow:inset 0 0 0 2px #d9a21b}
+.srow>b{font-weight:600;line-height:1.2;padding:3px 6px 3px 0}
+.srow i{position:relative;height:28px}.srow i::before{content:'';position:absolute;left:0;right:0;top:9px;height:10px;background:var(--bar,#f4efe5)}
+.srow i.good{--bar:#e8a200}.srow i.snow{--bar:#8fa8cc}.srow i.on{background:rgba(31,45,77,.09)}
+.srow b+i::before,.srow i:not(.good)+i.good::before,.srow i:not(.snow)+i.snow::before{border-top-left-radius:9px;border-bottom-left-radius:9px}
+.srow i:last-child::before,.srow i.good:has(+i:not(.good))::before,.srow i.snow:has(+i:not(.snow))::before{border-top-right-radius:9px;border-bottom-right-radius:9px}
+#saved .srow.off b{color:#8b8577;font-weight:500}#saved .srow.off i.good{--bar:#ecd9a6}
+.srow.shead{font:600 12px system-ui;color:#6b5b45;text-align:center}.shead span{display:block;width:100%;padding:4px 0;margin:0;text-align:center}.shead span.on{background:var(--navy);color:#fff;border-radius:8px}
+.skey{display:flex;gap:16px;flex-wrap:wrap}.skey span{display:flex;align-items:center;gap:6px}.skey span::before{content:'';width:18px;height:8px;border-radius:9px;background:#e8a200}.skey .ksnow::before{background:#8fa8cc}.skey .kmine::before{height:14px;width:14px;border-radius:4px;background:rgba(31,45,77,.2)}
+/* season overview: Do this now cards, then the timeline beside the map */
+.ovhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 16px}
+.ovhead h2{display:block;margin:0;padding:0;background:none;font:700 clamp(26px,4vw,36px)/1.15 var(--serif);color:var(--navy);text-shadow:none}
+.ovhead p,.ovsub p{margin:0;font-size:14px;color:#4a5266}
+.ovsub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}.ovsub h3{all:unset;display:block;font-weight:700;font-size:17px;color:var(--navy)}
+.now3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.todo,.ovcard{background:#fff;color:var(--navy);border:1px solid var(--edge);border-radius:18px;box-shadow:0 5px 14px #4736140c;overflow:hidden}
+.todo{display:flex;flex-direction:column}
+.todophoto{position:relative;height:150px;background:linear-gradient(135deg,#35606e,#d18a55) center/cover}
+.todophoto .credit{top:auto;bottom:8px;left:auto;right:10px}
+.todophoto .tag{position:absolute;left:12px;top:12px;right:auto;bottom:auto;margin:0;padding:5px 12px;border-radius:999px;background:#ffedb9;color:#5c3d00;font-size:12px;font-weight:700}
+.todophoto .tladd{position:absolute;right:12px;top:12px;background:#fff}
+.todobody{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.todobody b{font:700 20px/1.25 var(--serif)}.todobody span{font-size:14px;color:#4a5266}
+.todobody button{align-self:flex-start;margin:auto 0 0;padding:4px 0;background:none;border:0;box-shadow:none;color:#7a5200;font-size:14px;font-weight:700;text-align:left;cursor:pointer}.todobody button:hover{text-decoration:underline}
+.tladd{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:1px solid #d9a21b;border-radius:50%;background:#fff;color:var(--navy);box-shadow:none;font:700 18px/1 system-ui;cursor:pointer}.tladd:hover{background:#ffedb9}
+.ovlower{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+.ovlower>.sec{margin:18px 0 0;min-width:0;display:flex;flex-direction:column}.ovlower>.sec[hidden]{display:none}
+.ovlower>.ovtime{flex:2 1 540px}.ovlower>.ovmap{flex:1 1 320px}
+.ovtime{padding:20px 22px 10px;box-sizing:border-box}
+.ovlower .ovsub h3{font:700 24px/1.2 var(--serif)}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:#4a5266}.tkey span{display:flex;align-items:center;gap:7px}
+.tkey span::before{content:'';width:22px;height:9px;border-radius:9px;background:#5f7fb3}.tkey .kdot::before{width:11px;height:11px;border-radius:50%;background:#f2a900}
+.tl{container-type:inline-size;flex:1;display:flex;flex-direction:column}.tl>.tlrow{flex:1 0 auto}#pseason>.tlrow{flex:none}
+.tlrow,.months{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:12px;align-items:center;padding:0 8px}
+.tline,.months>div{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.35fr);gap:12px;align-items:stretch;width:100%;margin:0;padding:0}
+.months{font-size:12px;font-weight:700;color:#4a5266;padding-bottom:6px}.months b{grid-column:1/3}.months .axis{position:relative;height:16px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.tlrow{border-top:1px solid #eee6d8}.tlrow:has([aria-pressed=true]){background:#fff6da;border-radius:12px;border-color:transparent}.tlrow:has([aria-pressed=true])+.tlrow{border-color:transparent}
+.tline{background:none;border:0;border-radius:0;box-shadow:none;color:var(--navy);font-weight:400;text-align:left;cursor:pointer}
+.tnum{align-self:center;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1ebdf;color:var(--navy);font-size:13px;font-weight:700}
+.tline[aria-pressed=true] .tnum{background:var(--navy);color:#fff}
+.tname{padding:10px 0;font-size:14.5px;font-weight:700;line-height:1.3}.tname small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#4a5266}.tlrow:hover .tname{color:#7a5200}
+.track{position:relative;min-height:20px}.track::before{content:'';position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:#f1ebdf}
+.track i{position:absolute}.track .mline{top:0;bottom:0;width:1px;background:#e6dfd2}
+.track .bar{top:50%;height:12px;margin-top:-6px;min-width:8px;border-radius:12px;background:#8fa8cc}.tline[aria-pressed=true] .bar{background:#2f4f86}
+.track .dot{top:50%;width:14px;height:14px;box-sizing:border-box;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;background:#f2a900;box-shadow:0 0 0 1px #d9a21b}
+@container (max-width:560px){.tline{grid-template-columns:28px minmax(0,1fr);row-gap:0;padding-bottom:8px}.tname{padding-bottom:4px}.tline .track{grid-column:1/3}.months>div{grid-template-columns:minmax(0,1fr)}.months b{display:none}.tlrow,.months{gap:8px;padding:0 4px}}
+.ovmap .ovsub{margin:0;padding:20px 22px 14px}
+#map{flex:1;display:grid;place-items:center;min-height:300px;background:#f4eee2 radial-gradient(#d9cfb8 1px,transparent 1.2px) 0 0/16px 16px}
+#map svg{display:block;width:100%;height:auto;max-height:460px}
+#map polygon{fill:#dbe4f1;stroke:#8fa8cc;stroke-width:1.2;stroke-linejoin:round}
+#map .pin{cursor:pointer;outline:none}#map .pin line{stroke:#4a5b7d;stroke-width:1}#map .pin .at{fill:var(--navy)}
+#map .pin .disc{fill:var(--navy);stroke:#fff;stroke-width:2}#map .pin .n{fill:#fff;font:700 12px system-ui;text-anchor:middle}
+#map .pin .where{fill:var(--navy);font:600 12px system-ui;paint-order:stroke;stroke:#f4eee2;stroke-width:3px}
+#map .pin.on .disc{fill:#f2a900}#map .pin.on .n{fill:var(--navy)}#map .pin:focus-visible .disc,#map .pin:hover .disc{stroke:#d9a21b}
+#mappick{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:44px}
+#mappick b{display:block;font-size:15px}#mappick small{display:block;margin-top:2px;font-size:13px;color:#4a5266}
+#mappick button{flex:none;display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;border:0;border-radius:50%;background:#ffc84a;color:var(--navy);box-shadow:none;font-size:20px;cursor:pointer}#mappick button:hover{background:#f2a900}
+#pseason .tline{pointer-events:none}
+/* places that are part of the itinerary */
+.tkey .kplan::before{background:#2f8f5b}.tkey [hidden]{display:none}
+.tline.inplan .bar{background:#2f8f5b}.tline.inplan[aria-pressed=true] .bar{background:#1f6e44}
+.tline.inplan .tnum{background:#d9efe2;color:#17553a}.tline.inplan[aria-pressed=true] .tnum{background:#1f6e44;color:#fff}
+.tline.inplan .tname small::after{content:' · In your plan';color:#1f6e44;font-weight:700}
+.tladd.inplan,.todophoto .tladd.inplan{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+#map .pin.inplan:not(.on) .disc{fill:#2f8f5b}
 </style></head><body>
 <div class="topbar">
 <button type="button" class="brand" id="brand"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 29 22 14l9 8 11-9 20 16M32 3v5M20 6l3 4M44 6l-3 4" fill="none" stroke="#a96f00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Golden Window</h1></button>
@@ -433,10 +496,10 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 </div>
 <form id="pf" class="planner">
 <h2 class="cardhead"><span class="ic compass" aria-hidden="true"></span> Plan a new trip</h2>
+<div class="pair"><label class="field">Start date (optional)<input id="start" type="date" aria-label="Start date"></label><div class="field">Duration<div class="daysbox"><button type="button" id="dminus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" max="60" step="1" value="3" required aria-label="Number of days"><span>days</span><button type="button" id="dplus" aria-label="One day more">+</button></div></div></div>
 <label class="field">Starting from<input id="from" required placeholder="Your city" aria-label="Starting city"></label>
-<div class="pair"><label class="field">Destination state<select id="state"><option>California</option></select></label><label class="field">City or area<select id="city" aria-label="City or area"><option value="">All areas</option></select></label></div>
-<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>Drive</label><label><input type="radio" name="mode" value="fly">Flight</label></div></div>
-<div class="field">Duration<div class="daysbox"><button type="button" id="dminus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" max="60" step="1" value="3" required aria-label="Number of days"><span>days</span><button type="button" id="dplus" aria-label="One day more">+</button></div></div></div>
+<div class="pair"><label class="field">Destination state<select id="state"><option value="">All states</option></select></label><label class="field">City or area<select id="city" aria-label="City or area"><option value="">All areas</option></select></label></div>
+<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>Drive</label><label><input type="radio" name="mode" value="fly">Flight</label></div></div></div>
 <details class="likes"><summary>Browse interests <span id="likecount"></span></summary><div class="likechips" id="triplikes"></div><button type="button" id="mylikes">Edit my usual</button></details>
 <p id="refused" role="alert" hidden></p><button id="pgo">Plan my trip →</button>
 </form>
@@ -478,16 +541,17 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 </section>
 <aside id="planside" aria-label="Your plan" hidden>
 <nav class="ptabs"><button type="button" id="ptplan" aria-pressed="true">Your plan</button><button type="button" id="ptseason" aria-pressed="false">Best time to visit</button></nav>
-<div id="pplan"></div><div id="pseason" class="glass tl" hidden></div>
+<div id="pplan"></div><div id="pseason" class="tl" hidden></div>
 <button type="button" id="pback">↑ Back to full itinerary</button>
 </aside>
 </div>
 </div>
 <div class="legend" id="hsources"></div>
 <div id="trace"></div>
-<section class="sec"><h2>Do this now</h2><div class="now3" id="now3"></div></section>
-<section class="sec"><h2>Season timeline</h2><div class="glass tl" id="timeline"></div></section>
-<section class="sec"><h2>On the map</h2><div class="glass mapwrap"><div id="map"></div><div id="mappick"></div></div></section>
+<section class="sec ov"><div class="ovhead"><h2 id="ovtitle"></h2><p id="ovmeta"></p></div>
+<div class="ovsub"><h3>Do this now</h3><p>Book these first</p></div><div class="now3" id="now3"></div></section>
+<div class="ovlower"><section class="sec ovcard ovtime"><div class="ovsub"><h3>Season timeline</h3><div class="tkey"><span>Best time to visit</span><span class="kplan" hidden>In your plan</span><span class="kdot">When to book</span></div></div><div class="tl" id="timeline"></div></section>
+<section class="sec ovcard ovmap"><div class="ovsub"><h3>On the map</h3><p id="mapstate"></p></div><div id="map"></div><div id="mappick"></div></section></div>
 <div id="booking"></div>
 <p class="legend" id="headsup"></p>
 <p class="legend">Most booking dates are estimates. Confirm on the official page.</p>

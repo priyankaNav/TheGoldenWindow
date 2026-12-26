@@ -49,24 +49,12 @@ h3{display:table;font-size:14px;letter-spacing:.06em;text-transform:uppercase;ma
 #csources iframe{width:100%;height:60px;border:0}.row{cursor:pointer}
 .sec{margin:28px 0 0}.sec>h2{display:block;margin:0 0 12px;padding:0;background:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .glass{background:rgba(42,33,24,.55);border-radius:18px;color:#fff;padding:16px}
-.now3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.todo{display:block;text-align:left;border-radius:18px;background:rgba(42,33,24,.6);color:#fff;padding:14px 16px;font-weight:400}
-.todo b{display:block;font:600 18px Georgia,serif}.todo span{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--warm);color:var(--on-warm);font-size:13px;font-weight:600}
-.tl{position:relative}.months,.tline{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center}
-.axis,.track{position:relative;height:22px}.axis span{position:absolute;font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.35);padding-left:4px}
-.tline{width:100%;background:none;border-radius:8px;padding:5px 0;text-align:left;color:#fff;font-weight:400;font-size:14px}.tline:hover{background:rgba(255,255,255,.12)}
-.track{background:rgba(255,255,255,.1);border-radius:999px;height:14px}.track i{position:absolute;top:0;bottom:0;border-radius:999px}
-.track i.dot{width:14px;margin-left:-7px;background:var(--warm);border:2px solid #fff}
-.key{font-size:12px;margin-top:10px;opacity:.9}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px}
-.mapwrap{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center}
-#map svg{width:100%;height:auto;display:block}#map .pin{cursor:pointer}#map text{fill:#fff;font-size:12px;paint-order:stroke;stroke:rgba(0,0,0,.8);stroke-width:3px}
-#mappick button{display:block;width:100%;text-align:left;margin-bottom:6px;background:rgba(255,255,255,.14)}
+.tlmsg{margin:4px 0 8px;padding:9px 12px;background:#fdecea;border:2px solid #c0392b;border-radius:10px;color:#8e1b10;font-weight:700;font-size:14px}
 .spot{position:relative;min-height:82vh;display:flex;align-items:flex-end;border-radius:22px;overflow:hidden;margin-bottom:16px;background:linear-gradient(135deg,#35606e,#d18a55) center/cover;cursor:pointer;box-shadow:var(--shadow)}
 .spot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.82));pointer-events:none}
 .spot .info{position:relative;z-index:1;padding:22px;color:#fff;max-width:720px}.spot .info strong{display:block;font:600 clamp(24px,5vw,38px)/1.15 Georgia,serif}
 .spot .credit{z-index:2;left:auto}.spot .mute{color:#e8e8e8}.spot a,.spot summary{color:#fff}.spot .chip{background:#fff;color:#1f2421}.spot .chip.now{background:var(--warm);color:var(--on-warm)}
 .spot .nudge{color:#ffd86b}.spot details{background:none;border:0;padding:0;margin:0 0 10px}
-@media(max-width:640px){.months,.tline{grid-template-columns:1fr;gap:4px}.months>b{display:none}.mapwrap{grid-template-columns:1fr}}
 #pf{justify-content:center;margin-top:10px}#pf select{flex:0 1 220px;min-width:0;font:inherit;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#1f2421}#pf button{padding:10px 20px}
 #pf select{text-overflow:ellipsis;appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f2421' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center}
 #sources a,#hsources a{color:#fff;margin-right:10px}#hsources iframe,#sources iframe{width:100%;height:60px;border:0}
@@ -331,10 +319,9 @@ body.asking #planside{animation:slidein .5s ease both}@keyframes slidein{from{op
 #planside #pplan button{display:grid;grid-template-columns:66px 14px minmax(0,1fr);gap:8px;width:100%;padding:0;text-align:left;font-weight:400}
 .ptime{text-align:right;color:#5a6478;font-size:13px;padding-top:2px}
 .pline{position:relative}.pline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e8d9ad}
-.pline::after{content:'';position:absolute;left:1px;top:4px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:3px solid #d9a21b;background:#fff}
+.pline::after{content:'';position:absolute;left:1px;top:4px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:3px solid #d9a21b;background:#fff}
 .changed>.pline::after{border-color:#1f7a4d;background:#1f7a4d}
 .ptext{padding-bottom:10px}.ptext b{display:block}.ptext span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:#4a5266}
-#pseason.tl{padding:12px;background:#6f685d}#pseason .months,#pseason .tline{grid-template-columns:1fr;gap:4px}#pseason .months>b{display:none}#pseason .tline{pointer-events:none}
 #planside #pback{align-self:flex-start;padding:6px 0;color:#1d4ed8}
 body.asking #chat{display:flex;flex-direction:column}
 @media(min-width:900px){
@@ -366,7 +353,8 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 .ideahelp{color:#50586a;margin:6px 0 10px}
 #saved .idea{display:flex;align-items:center;gap:14px;width:100%;flex:1;margin:0;padding:10px 4px;background:none;border:0;border-bottom:1px solid #eee9e2;border-radius:11px;box-shadow:none;color:var(--navy);text-align:left;cursor:pointer;font:inherit}
 #saved .idea:hover,#saved .idea[aria-pressed=true]{background:#ffedb9}
-.idea img{width:38%;aspect-ratio:2.34;object-fit:cover;border-radius:12px;flex:none}
+.ideaphoto{background:linear-gradient(135deg,#cfe0e6,#f6dcae) center/cover}.ideacredit{margin:8px 0 0;font-size:12px;color:#4a5266}.ideacredit:empty{display:none}
+.idea img,.ideaphoto{width:38%;aspect-ratio:2.34;object-fit:cover;border-radius:12px;flex:none}
 .ideatext{flex:1;min-width:0;font-size:14px}.ideatext strong{display:block;font:700 25px/1.2 Georgia,serif;margin-bottom:4px}.idea .go{font-size:28px}
 .sidecard .note{text-align:center;margin:0;padding-top:16px;color:#52586a;font-size:14px}
 @media(max-width:850px){.planner .cardhead,.sidecard .cardhead{font-size:24px}body .planner,body #onboard,.sidecard,#saved .savedcard{padding:16px}.ideatext strong{font-size:20px}}
@@ -402,6 +390,81 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 @media(max-width:480px){#pf.planner .modes label{gap:4px;padding-left:4px;padding-right:4px;font-size:14px;min-width:0}#pf.planner .modes label::before{width:16px;height:16px;margin:0}#pf.planner .daysbox #dminus,#pf.planner .daysbox #dplus{width:40px}}
 #pf #refused{margin:0;padding:12px 16px;background:#fdecea;border:2px solid #c0392b;border-radius:12px;color:#8e1b10;font-weight:700;font-size:16px;text-align:left;text-shadow:none}
 #pf #refused[hidden]{display:none}
+#saved .seasons{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;color:var(--navy);text-align:left}
+#saved .seasons .cardhead{display:flex;align-items:center;justify-content:space-between;margin:0}
+#saved .sclear{font:600 13px system-ui;background:#fff;border:1.5px solid #d9a21b;border-radius:999px;padding:6px 14px;margin:0;color:var(--navy);box-shadow:none;cursor:pointer}
+#saved .sclear:hover{background:#ffedb9}
+.snote{margin:0;font-size:13px;color:#4a5266}
+.slist{flex:1 1 0;min-height:420px;overflow:auto;border-top:1px solid #eadfce;scrollbar-width:thin;scrollbar-color:#d9c48a transparent}
+.sgroup{margin:12px 0 4px;padding:0 8px;font:700 15px Georgia,serif;color:#8a5a08}
+#saved .srow,.srow.shead{display:grid;grid-template-columns:minmax(104px,1.6fr) repeat(12,minmax(0,1fr));gap:0;align-items:center;width:100%;margin:0;padding:0 8px;box-sizing:border-box}
+#saved .srow{flex:none;background:none;border:0;border-radius:12px;box-shadow:none;color:var(--navy);font:13px system-ui;text-align:left;cursor:pointer}
+#saved .srow:hover{background:#fbf5e8}#saved .srow[aria-pressed=true]{background:#fff6da;box-shadow:inset 0 0 0 2px #d9a21b}
+.srow>b{font-weight:600;line-height:1.2;padding:3px 6px 3px 0}
+.srow i{position:relative;height:28px}.srow i::before{content:'';position:absolute;left:0;right:0;top:9px;height:10px;background:var(--bar,#f4efe5)}
+.srow i.good{--bar:#e8a200}.srow i.snow{--bar:#8fa8cc}.srow i.on{background:rgba(31,45,77,.09)}
+.srow b+i::before,.srow i:not(.good)+i.good::before,.srow i:not(.snow)+i.snow::before{border-top-left-radius:9px;border-bottom-left-radius:9px}
+.srow i:last-child::before,.srow i.good:has(+i:not(.good))::before,.srow i.snow:has(+i:not(.snow))::before{border-top-right-radius:9px;border-bottom-right-radius:9px}
+#saved .srow.off b{color:#8b8577;font-weight:500}#saved .srow.off i.good{--bar:#ecd9a6}
+.srow.shead{font:600 12px system-ui;color:#6b5b45;text-align:center}.shead span{display:block;width:100%;padding:4px 0;margin:0;text-align:center}.shead span.on{background:var(--navy);color:#fff;border-radius:8px}
+.skey{display:flex;gap:16px;flex-wrap:wrap}.skey span{display:flex;align-items:center;gap:6px}.skey span::before{content:'';width:18px;height:8px;border-radius:9px;background:#e8a200}.skey .ksnow::before{background:#8fa8cc}.skey .kmine::before{height:14px;width:14px;border-radius:4px;background:rgba(31,45,77,.2)}
+/* season overview: Do this now cards, then the timeline beside the map */
+.ovhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 16px}
+.ovhead h2{display:block;margin:0;padding:0;background:none;font:700 clamp(26px,4vw,36px)/1.15 var(--serif);color:var(--navy);text-shadow:none}
+.ovhead p,.ovsub p{margin:0;font-size:14px;color:#4a5266}
+.ovsub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}.ovsub h3{all:unset;display:block;font-weight:700;font-size:17px;color:var(--navy)}
+.now3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.todo,.ovcard{background:#fff;color:var(--navy);border:1px solid var(--edge);border-radius:18px;box-shadow:0 5px 14px #4736140c;overflow:hidden}
+.todo{display:flex;flex-direction:column}
+.todophoto{position:relative;height:150px;background:linear-gradient(135deg,#35606e,#d18a55) center/cover}
+.todophoto .credit{top:auto;bottom:8px;left:auto;right:10px}
+.todophoto .tag{position:absolute;left:12px;top:12px;right:auto;bottom:auto;margin:0;padding:5px 12px;border-radius:999px;background:#ffedb9;color:#5c3d00;font-size:12px;font-weight:700}
+.todophoto .tladd{position:absolute;right:12px;top:12px;background:#fff}
+.todobody{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.todobody b{font:700 20px/1.25 var(--serif)}.todobody span{font-size:14px;color:#4a5266}
+.todobody button{align-self:flex-start;margin:auto 0 0;padding:4px 0;background:none;border:0;box-shadow:none;color:#7a5200;font-size:14px;font-weight:700;text-align:left;cursor:pointer}.todobody button:hover{text-decoration:underline}
+.tladd{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:1px solid #d9a21b;border-radius:50%;background:#fff;color:var(--navy);box-shadow:none;font:700 18px/1 system-ui;cursor:pointer}.tladd:hover{background:#ffedb9}
+.ovlower{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+.ovlower>.sec{margin:18px 0 0;min-width:0;display:flex;flex-direction:column}.ovlower>.sec[hidden]{display:none}
+.ovlower>.ovtime{flex:2 1 540px}.ovlower>.ovmap{flex:1 1 320px}
+.ovtime{padding:20px 22px 10px;box-sizing:border-box}
+.ovlower .ovsub h3{font:700 24px/1.2 var(--serif)}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:#4a5266}.tkey span{display:flex;align-items:center;gap:7px}
+.tkey span::before{content:'';width:22px;height:9px;border-radius:9px;background:#5f7fb3}.tkey .kdot::before{width:11px;height:11px;border-radius:50%;background:#f2a900}
+.tl{container-type:inline-size;flex:1;display:flex;flex-direction:column}.tl>.tlrow{flex:1 0 auto}#pseason>.tlrow{flex:none}
+.tlrow,.months{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:12px;align-items:center;padding:0 8px}
+.tline,.months>div{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.35fr);gap:12px;align-items:stretch;width:100%;margin:0;padding:0}
+.months{font-size:12px;font-weight:700;color:#4a5266;padding-bottom:6px}.months b{grid-column:1/3}.months .axis{position:relative;height:16px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.tlrow{border-top:1px solid #eee6d8}.tlrow:has([aria-pressed=true]){background:#fff6da;border-radius:12px;border-color:transparent}.tlrow:has([aria-pressed=true])+.tlrow{border-color:transparent}
+.tline{background:none;border:0;border-radius:0;box-shadow:none;color:var(--navy);font-weight:400;text-align:left;cursor:pointer}
+.tnum{align-self:center;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1ebdf;color:var(--navy);font-size:13px;font-weight:700}
+.tline[aria-pressed=true] .tnum{background:var(--navy);color:#fff}
+.tname{padding:10px 0;font-size:14.5px;font-weight:700;line-height:1.3}.tname small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#4a5266}.tlrow:hover .tname{color:#7a5200}
+.track{position:relative;min-height:20px}.track::before{content:'';position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:#f1ebdf}
+.track i{position:absolute}.track .mline{top:0;bottom:0;width:1px;background:#e6dfd2}
+.track .bar{top:50%;height:12px;margin-top:-6px;min-width:8px;border-radius:12px;background:#8fa8cc}.tline[aria-pressed=true] .bar{background:#2f4f86}
+.track .dot{top:50%;width:14px;height:14px;box-sizing:border-box;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;background:#f2a900;box-shadow:0 0 0 1px #d9a21b}
+@container (max-width:560px){.tline{grid-template-columns:28px minmax(0,1fr);row-gap:0;padding-bottom:8px}.tname{padding-bottom:4px}.tline .track{grid-column:1/3}.months>div{grid-template-columns:minmax(0,1fr)}.months b{display:none}.tlrow,.months{gap:8px;padding:0 4px}}
+.ovmap .ovsub{margin:0;padding:20px 22px 14px}
+#map{flex:1;display:grid;place-items:center;min-height:300px;background:#f4eee2 radial-gradient(#d9cfb8 1px,transparent 1.2px) 0 0/16px 16px}
+#map svg{display:block;width:100%;height:auto;max-height:460px}
+#map polygon{fill:#dbe4f1;stroke:#8fa8cc;stroke-width:1.2;stroke-linejoin:round}
+#map .pin{cursor:pointer;outline:none}#map .pin line{stroke:#4a5b7d;stroke-width:1}#map .pin .at{fill:var(--navy)}
+#map .pin .disc{fill:var(--navy);stroke:#fff;stroke-width:2}#map .pin .n{fill:#fff;font:700 12px system-ui;text-anchor:middle}
+#map .pin .where{fill:var(--navy);font:600 12px system-ui;paint-order:stroke;stroke:#f4eee2;stroke-width:3px}
+#map .pin.on .disc{fill:#f2a900}#map .pin.on .n{fill:var(--navy)}#map .pin:focus-visible .disc,#map .pin:hover .disc{stroke:#d9a21b}
+#mappick{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:44px}
+#mappick b{display:block;font-size:15px}#mappick small{display:block;margin-top:2px;font-size:13px;color:#4a5266}
+#mappick button{flex:none;display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;border:0;border-radius:50%;background:#ffc84a;color:var(--navy);box-shadow:none;font-size:20px;cursor:pointer}#mappick button:hover{background:#f2a900}
+#pseason .tline{pointer-events:none}
+/* places that are part of the itinerary */
+.tkey .kplan::before{background:#2f8f5b}.tkey [hidden]{display:none}
+.tline.inplan .bar{background:#2f8f5b}.tline.inplan[aria-pressed=true] .bar{background:#1f6e44}
+.tline.inplan .tnum{background:#d9efe2;color:#17553a}.tline.inplan[aria-pressed=true] .tnum{background:#1f6e44;color:#fff}
+.tline.inplan .tname small::after{content:' · In your plan';color:#1f6e44;font-weight:700}
+.tladd.inplan,.todophoto .tladd.inplan{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+#map .pin.inplan:not(.on) .disc{fill:#2f8f5b}
 </style></head><body>
 <div class="topbar">
 <button type="button" class="brand" id="brand"><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 29 22 14l9 8 11-9 20 16M32 3v5M20 6l3 4M44 6l-3 4" fill="none" stroke="#a96f00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Golden Window</h1></button>
@@ -421,10 +484,10 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 </div>
 <form id="pf" class="planner">
 <h2 class="cardhead"><span class="ic compass" aria-hidden="true"></span> Plan a new trip</h2>
+<div class="pair"><label class="field">Start date (optional)<input id="start" type="date" aria-label="Start date"></label><div class="field">Duration<div class="daysbox"><button type="button" id="dminus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" max="60" step="1" value="3" required aria-label="Number of days"><span>days</span><button type="button" id="dplus" aria-label="One day more">+</button></div></div></div>
 <label class="field">Starting from<input id="from" required placeholder="Your city" aria-label="Starting city"></label>
-<div class="pair"><label class="field">Destination state<select id="state"><option>California</option></select></label><label class="field">City or area<select id="city" aria-label="City or area"><option value="">All areas</option></select></label></div>
-<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>Drive</label><label><input type="radio" name="mode" value="fly">Flight</label></div></div>
-<div class="field">Duration<div class="daysbox"><button type="button" id="dminus" aria-label="One day less">−</button><input id="days" type="number" inputmode="numeric" min="1" max="60" step="1" value="3" required aria-label="Number of days"><span>days</span><button type="button" id="dplus" aria-label="One day more">+</button></div></div></div>
+<div class="pair"><label class="field">Destination state<select id="state"><option value="">All states</option></select></label><label class="field">City or area<select id="city" aria-label="City or area"><option value="">All areas</option></select></label></div>
+<div class="pair"><div class="field">Travel by<div class="modes"><label><input type="radio" name="mode" value="drive" checked>Drive</label><label><input type="radio" name="mode" value="fly">Flight</label></div></div></div>
 <details class="likes"><summary>Browse interests <span id="likecount"></span></summary><div class="likechips" id="triplikes"></div><button type="button" id="mylikes">Edit my usual</button></details>
 <p id="refused" role="alert" hidden></p><button id="pgo">Plan my trip →</button>
 </form>
@@ -466,16 +529,17 @@ body .planner,body #onboard,.sidecard,#saved .savedcard{background:#fff;border:1
 </section>
 <aside id="planside" aria-label="Your plan" hidden>
 <nav class="ptabs"><button type="button" id="ptplan" aria-pressed="true">Your plan</button><button type="button" id="ptseason" aria-pressed="false">Best time to visit</button></nav>
-<div id="pplan"></div><div id="pseason" class="glass tl" hidden></div>
+<div id="pplan"></div><div id="pseason" class="tl" hidden></div>
 <button type="button" id="pback">↑ Back to full itinerary</button>
 </aside>
 </div>
 </div>
 <div class="legend" id="hsources"></div>
 <div id="trace"></div>
-<section class="sec"><h2>Do this now</h2><div class="now3" id="now3"></div></section>
-<section class="sec"><h2>Season timeline</h2><div class="glass tl" id="timeline"></div></section>
-<section class="sec"><h2>On the map</h2><div class="glass mapwrap"><div id="map"></div><div id="mappick"></div></div></section>
+<section class="sec ov"><div class="ovhead"><h2 id="ovtitle"></h2><p id="ovmeta"></p></div>
+<div class="ovsub"><h3>Do this now</h3><p>Book these first</p></div><div class="now3" id="now3"></div></section>
+<div class="ovlower"><section class="sec ovcard ovtime"><div class="ovsub"><h3>Season timeline</h3><div class="tkey"><span>Best time to visit</span><span class="kplan" hidden>In your plan</span><span class="kdot">When to book</span></div></div><div class="tl" id="timeline"></div></section>
+<section class="sec ovcard ovmap"><div class="ovsub"><h3>On the map</h3><p id="mapstate"></p></div><div id="map"></div><div id="mappick"></div></section></div>
 <div id="booking"></div>
 <p class="legend" id="headsup"></p>
 <p class="legend">Most booking dates are estimates. Confirm on the official page.</p>
@@ -500,9 +564,16 @@ async function wikiPics(titles,width){
     return out;
   }catch(e){return {}}   // offline: colour gradients are shown instead
 }
+// the article named for the event, else the place by name, else its town
+async function eventPhoto(ev,title,state){
+  const p=title&&(await wikiPics([title],1280))[title];
+  return isJpg(p)?p:await findPlace(ev.name,state)||await findPlace(ev.region,state);
+}
 async function paint(box,id){
-  const ev=feedData&&feedData.events.find(e=>e.id===id),title=(ev&&ev.wiki)||PHOTOS[id];if(!title)return;
-  const p=(await (picCache[title]||=wikiPics([title],1280)))[title];if(!p)return;
+  const ev=feedData&&feedData.events.find(e=>e.id===id),title=(ev&&ev.wiki)||PHOTOS[id];if(!ev)return;
+  box.dataset.pic=id;
+  const p=await (picCache[id+title]||=eventPhoto(ev,title,feedData.place.state));if(!p){delete picCache[id+title];return}
+  if(box.dataset.pic!==id)return;
   box.style.backgroundImage='url("'+p.src+'")';
   if(box.querySelector('.credit'))box.querySelector('.credit').remove();
   const a=el('a','Photo: Wikimedia','credit');a.target='_blank';a.rel='noopener';
@@ -564,45 +635,94 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-function spot(ev,today){
-  const r=el('article','','spot'),b=el('div','','info'),chips=el('div','','chips');
-  paint(r,ev.id);
-  b.append(el('strong',(ev.saved?'★ ':'')+ev.name),el('div',(ev.in_season?'In season now · ':'')+ev.region+' · '+nice(ev.start)+' to '+nicey(ev.end),'mute'),el('div',ev.best,'best'));
-  chips.append(...ev.plan.map(p=>chipFor(p,today)));
-  const ask=el('button','Open and ask','ask');ask.type='button';ask.onclick=()=>openPage(ev);
-  r.onclick=e=>{if(!e.target.closest('a,button,details'))openPage(ev)};
-  const d=el('details'),a=el('a',feedData.place.live?'Search for the official page':'Official page');a.href=ev.url;a.target='_blank';a.rel='noopener';
-  d.append(el('summary','Parking and notes'),el('div','Parking: '+ev.parking),el('div',ev.note,'mute'));
-  b.append(chips,el('div',nudge(ev,today),'nudge'),d,ask,a);r.append(b);return r;
+// the + that adds a place to the itinerary, on the cards and on the timeline
+function addButton(ev){
+  const plus=el('button','+','tladd');plus.type='button';plus.dataset.add=ev.id;
+  plus.title='Add to my itinerary';plus.setAttribute('aria-label','Add '+ev.name+' to my itinerary');return plus;
 }
 // the three most urgent bookings, one per place
 function drawNow(list,today){
+  const d=feedData,both=[d.current_season,d.next_season].filter((s,i)=>list.some(e=>i?e.seasons[0]===s:e.seasons.includes(s)));
+  const month=iso=>day(iso).toLocaleDateString('en-US',{month:'long',year:'numeric'}),ends=list.map(e=>e.end).sort(),first=[...list.map(e=>e.start),today].sort().find(x=>x>=today)||today;
+  $('ovtitle').textContent=(both.join(' and ').replace(/ and (\w)/,(m,c)=>' and '+c.toLowerCase())||'Coming up')+' in '+d.place.state;
+  $('ovmeta').textContent=month(list.some(e=>e.start<=today)?today:first)+' to '+month(ends[ends.length-1])+' · '+list.length+(list.length===1?' place':' places');
   $('now3').replaceChildren(...list.slice(0,3).map(ev=>{
-    const p=[...ev.plan].sort((x,y)=>x.act_on.localeCompare(y.act_on))[0],c=el('button','','todo');
-    c.type='button';c.onclick=()=>openPage(ev);
-    c.append(el('b',ev.name),el('div',ev.region),el('span',chipFor(p,today).textContent));return c}));
+    const p=[...ev.plan].sort((x,y)=>x.act_on.localeCompare(y.act_on))[0],c=el('article','','todo'),ph=el('div','','todophoto'),b=el('div','','todobody');
+    ph.append(el('span',ev.start<=today?'In season now':'From '+nice(ev.start),'tag'),addButton(ev));paint(ph,ev.id);
+    const go=el('button',chipFor(p,today).textContent+' →');go.type='button';go.onclick=()=>openPage(ev);
+    b.append(el('b',ev.name),el('span',ev.region+' · '+nice(ev.start)+' to '+nice(ev.end)),go);c.append(ph,b);return c}));
 }
-const COLORS={Winter:'#7cc4ff',Spring:'#8fe08a',Summer:'#ffd45c',Fall:'#ff9a62'};
-let current='';   // colour by this season if the place is good now, else by its own first season
-const seasonName=ev=>ev.seasons.includes(current)?current:ev.seasons[0];
-const seasonColor=ev=>COLORS[seasonName(ev)]||'#ddd';
 // bar = best window, dot = first date to book by
+// the + beside a place on the timeline: add it to the trip on screen, or say why it cannot be added
+async function cannotAdd(ev,plan){
+  if(!plan||!document.body.classList.contains('planned')||document.body.classList.contains('failed'))return 'Plan a trip or open a saved one first, then tap + to add '+ev.name+'.';
+  const parts=plan.t.dest.split(',').map(x=>x.trim()),state=parts[parts.length-1];
+  if(state!==feedData.place.state)return ev.name+' is in '+feedData.place.state+', but your trip is in '+state+'.';
+  if(day(ev.end)<day(feedData.today))return 'The season for '+ev.name+' has ended.';
+  const t=plan.draftT||plan.t;
+  if(t.start&&(day(ev.end)<tripDay(t.start)||day(ev.start)>tripDay(t.start,Number(t.days)-1)))
+    return ev.name+' is best from '+nice(ev.start)+' to '+nicey(ev.end)+', but your trip is '+tripDates(t)+'.';
+  if(inPlan(ev)||(plan.draft||plan.text).toLowerCase().includes(ev.name.toLowerCase()))return ev.name+' is already in your itinerary.';
+  const at=ev.lat!=null?[ev.lat,ev.lon]:SPOTS[ev.id];
+  if(parts.length<2||!at)return '';   // no town or position to measure from: the AI judges the fit
+  const here=await coordsOf(parts[0],state);
+  if(!here)return '';
+  const hours=Math.round(milesBetween(here,{lat:at[0],lon:at[1]})*1.2/50);
+  return hours>4?ev.name+' does not fit: it is about '+hours+' hours each way from '+parts[0]+'.':'';
+}
+document.addEventListener('click',async e=>{
+  const plus=e.target.closest('[data-add]');
+  if(!plus||busy)return;
+  const ev=feedData.events.find(x=>x.id===plus.dataset.add);if(!ev)return;
+  document.querySelectorAll('.tlmsg').forEach(x=>x.remove());
+  const why=await cannotAdd(ev,openPlan).catch(()=>'');
+  if(why){const p=document.createElement('p');p.className='tlmsg';p.setAttribute('role','alert');p.textContent='⚠️ '+why;plus.parentNode.after(p);return}
+  followUp('Add these to the itinerary, on the days where they fit best: '+ev.name+' ('+ev.region+'). Its best time is '+nice(ev.start)+' to '+nicey(ev.end)+'. If it cannot fit without too much driving or too little time, leave the itinerary unchanged and reply with only one short line starting "Not added:" saying why.',
+    'Add '+ev.name+' to my trip');
+});
+// is this place part of the itinerary on screen? The AI may shorten a name, so most of its telling words in one stop are enough
+const COMMON=/^(the|and|for|with|near|from|season|winter|spring|summer|fall|peak|visit|tour|drive|through|walk|sunset|sunrise|light|festival|watching)$/i;
+function inPlan(ev){
+  if(!lastPlan)return false;
+  const flat=x=>String(x||'').toLowerCase().replace(/[’‘]/g,"'"),short=flat(ev.name).split(/[,('"]/)[0].trim();
+  const telling=[...new Set(short.split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!COMMON.test(w)))],need=Math.max(2,Math.ceil(telling.length*2/3));
+  return lastPlan.stops.some(s=>{
+    const text=flat([s.from,s.to,s.what].join(' '));
+    if(text.includes(flat(ev.name))||short.length>5&&text.includes(short))return true;
+    const said=new Set(text.split(/[^\p{L}\p{N}]+/u));return telling.filter(w=>said.has(w)).length>=need;
+  });
+}
+// places in the itinerary are green with a tick, on the timeline, the map and the cards
+function markPlan(){
+  if(!feedData)return;
+  let any=false;
+  for(const ev of feedData.events){
+    const yes=inPlan(ev);
+    document.querySelectorAll('#timeline .tline,#map .pin').forEach(x=>{if(x.dataset.id===ev.id){x.classList.toggle('inplan',yes);any||=yes}});
+    document.querySelectorAll('#home [data-add]').forEach(b=>{if(b.dataset.add!==ev.id)return;
+      b.classList.toggle('inplan',yes);b.textContent=yes?'✓':'+';b.title=yes?'In your itinerary':'Add to my itinerary';b.setAttribute('aria-label',yes?ev.name+' is in your itinerary':'Add '+ev.name+' to my itinerary')});
+  }
+  document.querySelector('.tkey .kplan').hidden=!any;
+}
 function drawTimeline(list,today){
   const t=day(today),from=new Date(t.getFullYear(),t.getMonth(),1,12);
   const last=new Date(Math.max(...list.map(e=>day(e.end)))),to=new Date(last.getFullYear(),last.getMonth()+1,1,12);
   const pct=d=>Math.min(100,Math.max(0,(d-from)/(to-from)*100));
-  const head=el('div','','months'),axis=el('div','','axis');head.append(el('b',''),axis);
+  const head=el('div','','months'),row1=el('div'),axis=el('div','','axis'),starts=[];row1.append(el('b','Place'),axis);head.append(row1);
   for(let m=new Date(from);m<to;m.setMonth(m.getMonth()+1)){
-    const l=el('span',m.toLocaleDateString('en-US',{month:'short'}));l.style.left=pct(m)+'%';axis.append(l)}
-  const lines=[...list].sort((x,y)=>x.start.localeCompare(y.start)).map(ev=>{
-    const line=el('button','','tline'),track=el('span','','track'),bar=el('i'),dot=el('i','','dot');
-    line.type='button';line.onclick=()=>openPage(ev);
-    bar.style.left=pct(day(ev.start))+'%';bar.style.width=(pct(day(ev.end))-pct(day(ev.start)))+'%';bar.style.background=seasonColor(ev);
-    dot.style.left=Math.max(1,pct(day(soonest(ev)<today?today:soonest(ev))))+'%';
-    line.title=ev.name+': '+nice(ev.start)+' to '+nicey(ev.end)+'. Book by '+nice(soonest(ev));
-    track.append(bar,dot);line.append(el('span',ev.name),track);return line});
-  const key=el('div','Bar: best time to visit. Yellow dot: when to book.','key');
-  $('timeline').replaceChildren(head,...lines,key);
+    const next=new Date(m.getFullYear(),m.getMonth()+1,1,12),l=el('span',m.toLocaleDateString('en-US',{month:'short'}));
+    l.style.left=(pct(m)+pct(next))/2+'%';axis.append(l);if(m>from)starts.push(pct(m))}
+  $('timeline').replaceChildren(head,...list.map((ev,i)=>{
+    const line=el('button','','tline'),name=el('span',ev.name,'tname'),track=el('span','','track'),bar=el('i','','bar'),dot=el('i','','dot');
+    line.type='button';line.dataset.id=ev.id;line.onclick=()=>line.getAttribute('aria-pressed')==='true'?openPage(ev):pick(ev);
+    name.append(el('small',nice(ev.start)+' to '+nice(ev.end)));
+    bar.style.left=pct(day(ev.start))+'%';bar.style.width=(pct(day(ev.end))-pct(day(ev.start)))+'%';
+    dot.style.left=Math.max(2,pct(day(soonest(ev)<today?today:soonest(ev))))+'%';
+    line.title='Book by '+nice(soonest(ev));
+    track.append(...starts.map(x=>{const g=el('i','','mline');g.style.left=x+'%';return g}),bar,dot);
+    line.append(el('span',String(i+1),'tnum'),name,track);
+    const row=el('div','','tlrow');row.append(line,addButton(ev));return row}));
+  markPlan();
 }
 // approximate positions [latitude, longitude] and a simplified state outline
 const SPOTS={keyhole:[36.24,-121.82],monarchs:[35.13,-120.64],firefall:[37.73,-119.63],waterfalls:[37.73,-119.63],
@@ -612,33 +732,39 @@ const shapes=()=>stateShapes||=fetch('/api/states').then(r=>r.json());
 function projection(rings){
   const pts=rings.flat(),lons=pts.map(p=>p[0]),lats=pts.map(p=>p[1]);
   const w=Math.min(...lons),e=Math.max(...lons),s=Math.min(...lats),n=Math.max(...lats),k=Math.cos((s+n)/2*Math.PI/180);
-  const scale=Math.min(360/((e-w)*k),470/(n-s));
-  return (lat,lon)=>[10+(lon-w)*k*scale,10+(n-lat)*scale];
+  const scale=Math.min(230/((e-w)*k),300/(n-s)),x0=(432-(e-w)*k*scale)/2,y0=(350-(n-s)*scale)/2;   // room at the sides for names
+  return (lat,lon)=>[x0+(lon-w)*k*scale,y0+(n-lat)*scale];
 }
 function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e}
-function choose(list){
-  $('mappick').replaceChildren(...list.map(ev=>{const b=el('button',ev.name+' · '+nice(ev.start)+' to '+nice(ev.end));b.type='button';b.onclick=()=>openPage(ev);return b}));
+// the chosen place is highlighted on the timeline and the map, with a way into its page under the map
+function pick(ev){
+  document.querySelectorAll('#timeline .tline').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===ev.id));
+  document.querySelectorAll('#map .pin').forEach(x=>x.classList.toggle('on',x.dataset.id===ev.id));
+  const text=el('div'),go=el('button','↗');text.append(el('b',ev.name),el('small',ev.region+' · '+nice(ev.start)+' to '+nice(ev.end)));
+  go.type='button';go.setAttribute('aria-label','Open '+ev.name);go.onclick=()=>openPage(ev);$('mappick').replaceChildren(text,go);
 }
 async function drawMap(list){
-  const rings=(await shapes())[feedData.place.state],to=projection(rings);
-  const root=svg('svg',{viewBox:'0 0 420 490',role:'img','aria-label':'Map of '+feedData.place.state+' with the places to visit'});
-  for(const r of rings)root.append(svg('polygon',{points:r.map(([lo,la])=>to(la,lo).join(',')).join(' '),fill:'rgba(255,255,255,.14)',stroke:'#fff','stroke-width':1.5}));
-  const where=ev=>ev.lat!=null?[ev.lat,ev.lon]:SPOTS[ev.id];
-  const places={};for(const ev of list)if(where(ev))(places[where(ev)]||=[]).push(ev);
-  for(const evs of Object.values(places)){
-    const [x,y]=to(...where(evs[0])),g=svg('g',{class:'pin',tabindex:0});
-    const go=()=>{if(evs.length===1)return openPage(evs[0]);
-      choose(evs);const all=el('button','Show all places');all.type='button';all.onclick=()=>choose(list);$('mappick').append(all)};
-    g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter')go()};
-    g.append(svg('circle',{cx:x,cy:y,r:9,fill:seasonColor(evs[0]),stroke:'#fff','stroke-width':2}),
-      svg('text',{x:x+13,y:y+4},evs[0].region+(evs.length>1?' ('+evs.length+')':'')));
+  const state=feedData.place.state;$('mapstate').textContent=state+', US';pick(list[0]);
+  const rings=(await shapes())[state];if(!rings||feedData.place.state!==state)return;
+  const to=projection(rings),root=svg('svg',{viewBox:'0 0 432 350',role:'group','aria-label':'Map of '+state+' with the places to visit'});
+  for(const r of rings)root.append(svg('polygon',{points:r.map(([lo,la])=>to(la,lo).join(',')).join(' ')}));
+  const pins=list.map((ev,i)=>{const at=ev.lat!=null?[ev.lat,ev.lon]:SPOTS[ev.id];if(!at)return null;const [x,y]=to(...at);return {ev,n:i+1,x,y,side:x<216?-1:1}}).filter(Boolean);
+  // numbers stand beside their spot, pushed apart so that close places stay readable
+  for(const side of [-1,1]){
+    const col=pins.filter(p=>p.side===side).sort((a,b)=>a.y-b.y);let y=-99;
+    for(const p of col)y=p.py=Math.max(p.y,y+31,18);
+    for(let i=col.length-1,max=332;i>=0;i--){col[i].py=Math.min(col[i].py,max);max=col[i].py-31}
+  }
+  for(const {ev,n,x,y,py,side} of pins){
+    const px=Math.min(410,Math.max(22,x+side*26)),g=svg('g',{class:'pin',tabindex:0,role:'button','aria-label':n+', '+ev.name+', '+ev.region}),room=Math.floor((side<0?px-20:412-px)/6.6);
+    g.dataset.id=ev.id;g.onclick=()=>pick(ev);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(ev)}};
+    g.append(svg('title',{},ev.name),svg('line',{x1:x,y1:y,x2:px,y2:py}),svg('circle',{class:'at',cx:x,cy:y,r:3}),svg('circle',{class:'disc',cx:px,cy:py,r:13}),svg('text',{class:'n',x:px,y:py+4},String(n)),
+      svg('text',{class:'where',x:px+side*18,y:py+4,'text-anchor':side<0?'end':'start'},ev.region.length>room?ev.region.slice(0,Math.max(3,room-1)).trim()+'…':ev.region));
     root.append(g);
   }
   $('map').replaceChildren(root);
-  document.querySelectorAll('#map .key').forEach(x=>x.remove());
-  choose(list);
-  const key=el('div','Pin colour:','key');$('map').append(key);
-  for(const name of new Set(list.map(seasonName))){const i=el('i');i.style.background=COLORS[name];key.append(i,name)}
+  const on=document.querySelector('#timeline [aria-pressed=true]'),now=on&&list.find(e=>e.id===on.dataset.id);if(now)pick(now);
+  markPlan();
 }
 const soonest=ev=>ev.plan.map(p=>p.act_on).sort()[0];
 const bySoonest=(a,b)=>soonest(a).localeCompare(soonest(b));
@@ -649,16 +775,9 @@ async function loadFeed(){
   status(soonCount(d)?'':'No places for this season or next. Try another city.');
   showPlaceSources(d.place);
   const soon=d.events.filter(e=>e.booking_group==='now_and_next').sort(bySoonest);
-  const inNext=e=>e.seasons[0]===d.next_season;
   $('booking').replaceChildren();
-  current=d.current_season;
   document.querySelectorAll('.sec').forEach(x=>x.hidden=!soon.length);
   if(soon.length){drawNow(soon,d.today);drawTimeline(soon,d.today);drawMap(soon)}
-  for(const [title,cls,list] of [['This season: '+d.current_season,'',soon.filter(e=>!inNext(e))],['Next season: '+d.next_season,'soon',soon.filter(inNext)]]){
-    if(!list.length)continue;
-    const box=el('div');box.append(...list.map(e=>spot(e,d.today)));
-    $('booking').append(el('h3',title,cls),box);
-  }
   const camp=d.events.filter(e=>e.booking_group==='later_but_act_soon').flatMap(e=>e.plan.filter(p=>p.status.startsWith('opens')).map(p=>e.name+': booking opens '+nice(p.act_on)));
   $('headsup').textContent=camp.length?'Heads-up · '+camp.join(' · '):'';$('headsup').hidden=!camp.length;
   route();
@@ -767,7 +886,8 @@ $('state').onchange=async()=>{await fillCities($('state').value,'');showTrips()}
 $('city').addEventListener('change',()=>showTrips());
 fillCities($('state').value,'');
 shapes().then(async all=>{const now=$('state').value;
-  $('state').replaceChildren(...Object.keys(all).map(n=>el('option',n)));$('state').value=feedData?feedData.place.state:now;
+  const any=el('option','All states');any.value='';
+  $('state').replaceChildren(any,...Object.keys(all).map(n=>el('option',n)));$('state').value=now;
   if($('city').dataset.state!==$('state').value)await fillCities($('state').value,'');showTrips()});
 // trips that cannot happen are refused here, before the AI is asked to plan them
 function impossible(mode,from,state){
@@ -778,6 +898,31 @@ function impossible(mode,from,state){
   if(state!=='Hawaii'&&/\bhawaii\b|,\s*hi\b|^honolulu$/i.test(from))return 'You cannot drive from Hawaii to '+state+'. Choose Flight.';
   return '';
 }
+// a drive that cannot fit in the days is refused before the AI is asked
+async function tooFar(t){
+  if(t.mode!=='drive')return '';
+  const state=t.dest.split(',').pop().trim(),town=t.dest.split(',')[0].trim();
+  const a=await coordsOf(t.from.split(',')[0].trim(),''),b=await coordsOf(town,state);
+  if(!a||!b)return '';
+  const hours=Math.round(milesBetween(a,b)*1.2/60);
+  return hours*2>Number(t.days)*8?'Too far to drive: about '+hours+' hours each way. Choose Flight or add more days.':'';
+}
+// the AI's refusal, wherever it put it in the reply, kept short
+function refusal(text){
+  const m=text.match(/cannot plan:\s*([^\n]+)/i);
+  if(!m)return '';
+  let why=m[1].trim();
+  if(why.length>160)why=why.split(/;|(?<=[a-z0-9)]{3}[.!?])\s/)[0];
+  return 'Cannot plan: '+why.replace(/[;,\s]+$/,'');
+}
+// back to the Plan a trip form, with the reason highlighted by the button
+function refuse(why){
+  document.body.classList.remove('planned','editing','failed');
+  $('itin').hidden=true;$('pf').hidden=false;$('edit').hidden=true;$('today').classList.remove('waiting');
+  status('');
+  $('refused').textContent='⚠️ '+why;$('refused').hidden=false;
+  setTimeout(()=>$('refused').scrollIntoView({block:'center'}),50);
+}
 let hawaiiTowns=[];
 // the warning goes away as soon as the trip is edited
 for(const type of ['input','change'])$('pf').addEventListener(type,()=>{$('refused').hidden=true});
@@ -787,7 +932,7 @@ function tripLinks(mode,from,dest){
   const a=el('a',mode==='drive'?'Route in Google Maps':'Google Flights');a.target='_blank';a.rel='noopener';
   a.href=mode==='drive'?'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+e(from)+'&destination='+e(dest)
     :'https://www.google.com/travel/flights?q='+e('Flights from '+from+' to '+dest);
-  const pdf=el('button','Download PDF');pdf.type='button';pdf.onclick=()=>downloadPdf(mode,from,dest);
+  const pdf=el('button','Download PDF');pdf.type='button';pdf.onclick=()=>downloadPdf(mode,from,dest,pdf);
   $('itinLinks').replaceChildren(a,pdf);
 }
 // the PDF file, written with jsPDF. Its built-in fonts have no emoji, so text is cleaned first
@@ -796,74 +941,149 @@ function pdfText(x){
   return String(x||'').replace(/→/g,'>').replace(/[‘’ʻ]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...')
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e\xa0-\xff\n]/g,'').trim();
 }
-function makePdf(mode,from,dest){
-  const doc=new jspdf.jsPDF({unit:'pt',format:'letter'}),W=612,H=792,M=42,CW=W-M*2,q=encodeURIComponent;
-  let y=M;
-  const room=h=>{if(y+h>H-M){doc.addPage();y=M}};
-  const font=(size,style,color)=>{doc.setFont('helvetica',style||'normal');doc.setFontSize(size);doc.setTextColor(color||'#2a2118')};
-  const lines=(text,width)=>doc.splitTextToSize(pdfText(text),width);
-  const write=(text,{x=M,width=CW,size=10.5,style,color,gap=4}={})=>{
+// a web photo cropped to fit and turned into a JPEG for the PDF; null when it cannot be loaded in time
+function pdfPhoto(src,w,h,shade){
+  return new Promise(done=>{
+    const img=new Image(),stop=setTimeout(()=>done(null),8000);img.crossOrigin='anonymous';
+    img.onerror=()=>{clearTimeout(stop);done(null)};
+    img.onload=()=>{clearTimeout(stop);try{
+      const c=document.createElement('canvas'),g=c.getContext('2d'),k=Math.max(w/img.width,h/img.height);c.width=w;c.height=h;
+      g.drawImage(img,(w-img.width*k)/2,(h-img.height*k)/2,img.width*k,img.height*k);
+      if(shade){const f=g.createLinearGradient(0,0,0,h);f.addColorStop(0,'rgba(15,26,51,.5)');f.addColorStop(.4,'rgba(15,26,51,.2)');f.addColorStop(1,'rgba(15,26,51,.88)');g.fillStyle=f;g.fillRect(0,0,w,h)}
+      done(c.toDataURL('image/jpeg',.85));
+    }catch(e){done(null)}};
+    img.src=src;
+  });
+}
+// the cover photo and one per stop, all of the places themselves
+async function pdfPhotos(dest){
+  const out={credits:{},stops:new Map()},tripDest=openPlan?openPlan.t.dest:askDest||dest,note=(name,pic)=>{out.credits[pic.file]=name};
+  const cover=(async()=>{const pic=await (destPics[tripDest]||=findDest(tripDest)).catch(()=>null);if(!pic)return;
+    out.cover=await pdfPhoto(pic.src,1224,440,true);if(out.cover)note(tripDest.split(',')[0].trim(),pic)})();
+  await Promise.all([cover,...(lastPlan?lastPlan.stops:[]).filter(s=>s.to||s.from).map(async s=>{
+    const place=s.to||s.from;   // the same photo as on the page
+    const pic=await (placePics[place+'|'+tripDest]||=findPlace(place,tripDest.split(',').pop().trim())).catch(()=>null);if(!pic)return;
+    const data=await pdfPhoto(pic.src,300,240);if(data){out.stops.set(s,data);note(place,pic)}})]);
+  return out;
+}
+function makePdf(mode,from,dest,photos={credits:{},stops:new Map()}){
+  const doc=new jspdf.jsPDF({unit:'pt',format:'letter',compress:true}),W=612,H=792,M=40,CW=W-M*2,END=H-46,q=encodeURIComponent;
+  const NAVY='#0f1a33',SOFT='#4a5266',GOLD='#d9a21b',BROWN='#7a5200',EDGE='#e7dcc4';
+  const p=lastPlan,t=openPlan&&(openPlan.draftT||openPlan.t),trip=t&&t.dest===dest?t:null;
+  const paper=()=>{doc.setFillColor('#fcf7ee');doc.rect(0,0,W,H,'F')};
+  let y=0;
+  const newPage=()=>{doc.addPage();paper();y=M};
+  const room=h=>{if(y+h>END)newPage()};
+  const font=(size,style,color,face)=>{doc.setFont(face||'helvetica',style||'normal');doc.setFontSize(size);doc.setTextColor(color||NAVY)};
+  const lines=(text,width)=>{const s=pdfText(text);return s?doc.splitTextToSize(s,width):[]};
+  const put=(all,x,top,size,lead=1.38)=>{all.forEach((l,i)=>doc.text(l,x,top+size+i*size*lead));return top+all.length*size*lead};
+  const card=(x,top,w,h,fill='#ffffff',edge=EDGE,r=9)=>{doc.setFillColor(fill);doc.setDrawColor(edge);doc.setLineWidth(.8);doc.roundedRect(x,top,w,h,r,r,'FD')};
+  const write=(text,{x=M,width=CW,size=10.5,style,color,gap=5}={})=>{
     font(size,style,color);
-    for(const line of lines(text,width)){room(size*1.4);font(size,style,color);doc.text(line,x,y+size);y+=size*1.4}
+    for(const l of lines(text,width)){room(size*1.45);font(size,style,color);doc.text(l,x,y+size);y+=size*1.45}
     y+=gap;
   };
-  const box=(text,fill,color,size=10)=>{
-    font(size);const all=lines(text,CW-24),h=all.length*size*1.4+12;room(h);
-    doc.setFillColor(fill);doc.roundedRect(M,y,CW,h,6,6,'F');font(size,'normal',color);
-    all.forEach((l,i)=>doc.text(l,M+12,y+8+size+i*size*1.4-2));y+=h+8;
-  };
-  const link=(text,url,x=M,size=10.5)=>{
-    room(size*1.6);font(size,'bold','#855800');const t=pdfText(text);
-    doc.textWithLink(t,x,y+size,{url});doc.setDrawColor('#855800');doc.line(x,y+size+2,x+doc.getTextWidth(t),y+size+2);y+=size*1.8;
-  };
-  const heading=text=>{room(60);y+=6;doc.setFillColor('#f2a900');doc.rect(M,y,CW,2.5,'F');y+=8;write(text,{size:13,style:'bold',color:'#855800',gap:4})};
+  const heading=(text,keep=90)=>{room(keep);y+=10;font(17,'bold',NAVY,'times');doc.text(pdfText(text),M,y+15);y+=26};
+  const pill=(text,right,top,url)=>{font(9,'bold',NAVY);const w=doc.getTextWidth(text)+22;doc.setFillColor('#ffc84a');doc.roundedRect(right-w,top,w,18,9,9,'F');doc.text(text,right-w+11,top+12.2);doc.link(right-w,top,w,18,{url});return w};
   const hotels=town=>'https://www.google.com/travel/search?q='+q('hotels in '+town);
 
-  doc.setFillColor('#f7bd2a');doc.roundedRect(M,y,CW,66,10,10,'F');
-  doc.setFont('times','bolditalic');doc.setFontSize(27);doc.setTextColor('#1f1600');doc.text('Golden Window',M+16,y+32);
-  font(11.5,'bold','#1f1600');doc.text(pdfText(dest+'  |  '+(mode==='drive'?'Drive':'Flight')+' from '+from+(lastPlan?'  |  '+lastPlan.stops[lastPlan.stops.length-1].day+' days':'')),M+16,y+52);y+=76;
-  box('AI suggestion: check times, openings and prices before you book.','#fff7e0','#6b4a00');
-  box('Download offline maps before you leave: signal can be weak on the way. In the Google Maps app, tap your profile picture, then Offline maps, then Select your own map. Keep this PDF on your phone too.','#fbf3e2','#6b5b45');
+  // cover
+  paper();const parts=dest.split(',').map(x=>x.trim()),CH=220;
+  if(photos.cover)doc.addImage(photos.cover,'JPEG',0,0,W,CH);else{doc.setFillColor(NAVY);doc.rect(0,0,W,CH,'F')}
+  doc.setFillColor(GOLD);doc.rect(0,CH,W,3,'F');
+  font(15,'bold','#ffffff','times');doc.text('Golden Window',M,36);
+  if(parts.length>1){font(10,'bold','#ffd982');doc.text(pdfText(parts[parts.length-1]).toUpperCase(),M,CH-66,{charSpace:1.2})}
+  let big=36;font(big,'bold','#ffffff','times');while(big>18&&doc.getTextWidth(pdfText(parts[0]))>CW)font(--big,'bold','#ffffff','times');
+  doc.text(pdfText(parts[0]),M,CH-34);
+  y=CH+18;
 
-  const p=lastPlan;
+  // the trip in a few facts
+  const days=p?Number(p.stops[p.stops.length-1].day):0,towns=p?[...new Set(Object.values(p.stays))]:[];
+  const facts=[[mode==='drive'?'Drive from':'Fly from',from],...(days?[['Length',days+(days===1?' day':' days')]]:[]),...(trip&&trip.start?[['Dates',tripDates(trip)]]:[]),...(towns.length?[['Stay in',towns.join(', ')]]:[])];
+  const fw=(CW-(facts.length-1)*10)/facts.length;font(11.5,'bold');
+  const cells=facts.map(f=>lines(f[1],fw-22).slice(0,2)),fh=34+Math.max(...cells.map(c=>c.length))*15;
+  facts.forEach((f,i)=>{const x=M+i*(fw+10);card(x,y,fw,fh);font(8.5,'normal',SOFT);doc.text(f[0],x+11,y+17);font(11.5,'bold');put(cells[i],x+11,y+21,11.5,1.28)});
+  y+=fh+8;
+
   if(!p)write($('itinText').textContent);
   else{
     const route=[from];
     for(const st of p.stops)for(const town of [st.from,st.to])if(town&&town!==route[route.length-1])route.push(town);
     if(route.length>1){
-      heading('Your route');write(route.join('  >  '));
+      heading('Your route');let x=M;
       // Google Maps accepts up to 9 stops between the start and the end
-      if(mode==='drive')link('Open this route in Google Maps','https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+q(route[0])+'&destination='+q(route[route.length-1])+'&waypoints='+q(route.slice(1,-1).slice(0,9).join('|')));
+      if(mode==='drive')pill('Open in Google Maps',M+CW,y-23,'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+q(route[0])+'&destination='+q(route[route.length-1])+'&waypoints='+q(route.slice(1,-1).slice(0,9).join('|')));
+      for(const [i,town] of route.entries()){
+        font(9.5,'bold');const name=lines(town,CW-40)[0]||'',w=doc.getTextWidth(name)+18;
+        if(x+w>M+CW){x=M;y+=26;room(26);font(9.5,'bold')}
+        doc.setFillColor('#fdf0cc');doc.roundedRect(x,y,w,20,10,10,'F');doc.text(name,x+9,y+13.4);x+=w;
+        if(i<route.length-1&&x+17+doc.getTextWidth(pdfText(route[i+1]))+18<=M+CW){doc.setDrawColor(GOLD);doc.setLineWidth(1.2);doc.line(x+4,y+10,x+13,y+10);doc.line(x+10,y+7,x+13,y+10);doc.line(x+10,y+13,x+13,y+10);x+=17}else x=W
+      }
+      y+=30;
     }
     p.intro.forEach(x=>write(x));
     let day=null;
     p.stops.forEach((st,i)=>{
-      if(st.day!==day){day=st.day;heading('Day '+day+(st.title?': '+st.title:''))}
-      room(56);const top=y,page=doc.getNumberOfPages();
-      font(10.5,'bold');doc.text(pdfText(st.time),M,y+11);font(9,'normal','#6b5b45');doc.text(st.part[0].toUpperCase()+st.part.slice(1),M,y+24);
-      const x=M+82,width=CW-82;
-      if(st.from)write(st.from+'  >  '+st.to,{x,width,style:'bold',gap:1});
-      write(st.what,{x,width,gap:2});
-      if(st.parking)write('Parking: '+st.parking,{x,width,size:9.5,color:'#6b5b45',gap:2});
-      if(doc.getNumberOfPages()===page){y=Math.max(y,top+30);doc.setFillColor('#f2a900');doc.rect(M+68,top+2,2,y-top-4,'F')}
-      y+=4;
+      const pic=photos.stops.get(st),tx=M+(pic?122:16),tw=CW-(pic?122:16)-14;
+      font(12,'bold',NAVY,'times');const name=lines(st.from?st.from+'  >  '+st.to:'',tw);
+      font(10);let what=lines(st.what,tw);const rest=what.slice(34);what=what.slice(0,34);   // a very long text runs on under its card
+      font(9);const park=st.parking?lines('Parking: '+st.parking,tw):[];
+      const body=30+name.length*16+what.length*13.8+(park.length?park.length*12.4+4:0)+10,h=Math.max(pic?100:54,body);
+      if(st.day!==day){
+        day=st.day;room(h+44);y+=12;
+        doc.setFillColor(NAVY);doc.roundedRect(M,y,52,22,11,11,'F');font(10.5,'bold','#ffffff');doc.text('Day '+day,M+26,y+14.6,{align:'center'});
+        font(17,'bold',NAVY,'times');const title=lines(st.title,CW-64).slice(0,2);title.forEach((l,k)=>doc.text(l,M+62,y+16+k*19));y+=30+Math.max(0,title.length-1)*19;
+      }
+      room(h+8);card(M,y,CW,h);
+      if(pic){doc.addImage(pic,'JPEG',M+8,y+8,102,h>120?82:h-16);}
+      font(11,'bold',BROWN);const clock=pdfText(st.time);doc.text(clock,tx,y+20);const cw=doc.getTextWidth(clock);
+      font(9,'normal',SOFT);doc.text(st.part[0].toUpperCase()+st.part.slice(1),tx+cw+8,y+20);
+      let ty=y+27;font(12,'bold',NAVY,'times');ty=put(name,tx,ty,12,16/12);
+      font(10,'normal','#2c3650');ty=put(what,tx,ty+1,10);
+      if(park.length){font(9,'normal',SOFT);put(park,tx,ty+4,9)}
+      y+=h+8;if(rest.length)write(rest.join(' '),{size:10});
       if(p.stops[i+1]?.day!==day&&p.stays[day]){
-        room(30);doc.setFillColor('#fdecc8');doc.roundedRect(M,y,CW,26,6,6,'F');
-        font(10.5,'bold');doc.text(pdfText('Night '+day+': stay in '+p.stays[day]),M+12,y+17);
-        doc.setFillColor('#f2a900');doc.roundedRect(M+CW-88,y+4,78,18,9,9,'F');
-        font(10,'bold','#1f1600');doc.text('Book now',M+CW-72,y+16.5);doc.link(M+CW-88,y+4,78,18,{url:hotels(p.stays[day])});y+=34;
+        room(38);card(M,y,CW,30,'#fdf0cc','#ecd08a');
+        font(10.5,'bold');doc.text(lines('Night '+day+': stay in '+p.stays[day],CW-110)[0],M+14,y+19);
+        pill('Find a room',M+CW-8,y+6,hotels(p.stays[day]));y+=38;
       }
     });
-    if(p.book.length){heading('Local activities: book ahead');for(const name of p.book){link(name,'https://www.google.com/search?q='+q(name+' '+dest+' booking'))}}
-    if(p.notes.length){heading('Good to know');p.notes.forEach(x=>write('- '+x))}
+    if(p.book.length){
+      heading('Book ahead');
+      for(const name of p.book){
+        font(10.5);const all=lines(name,CW-150),h=Math.max(30,all.length*14.5+14);room(h+6);card(M,y,CW,h);
+        doc.setDrawColor(GOLD);doc.setLineWidth(1.2);doc.roundedRect(M+12,y+h/2-6,12,12,2,2,'S');
+        font(10.5);put(all,M+34,y+(h-all.length*14.5)/2,10.5);
+        pill('Find booking',M+CW-8,y+h/2-9,'https://www.google.com/search?q='+q(name+' '+dest+' booking'));y+=h+6;
+      }
+    }
   }
-  y+=8;write('Departure times are suggestions, not schedules.',{size:8.5,color:'#6b5b45'});
+  const tips=[...(p?p.notes:[]),'Download offline maps before you leave, because signal can be weak. In Google Maps, tap your profile picture, then Offline maps, then Select your own map.','Departure times are suggestions, not schedules.'];
+  heading('Good to know');
+  for(const tip of tips){font(10);const all=lines(tip,CW-18);if(!all.length)continue;room(Math.min(all.length,4)*14);
+    doc.setFillColor(GOLD);doc.circle(M+4,y+7,2.4,'F');write(tip,{x:M+16,width:CW-18,size:10,color:'#2c3650',gap:5})}
+  const credits=Object.entries(photos.credits);
+  if(credits.length){
+    room(30);y+=6;let x=M;const say=(text,url)=>{font(8,'normal',url?BROWN:SOFT);const w=doc.getTextWidth(text);if(x+w>M+CW){x=M;y+=11;room(11);font(8,'normal',url?BROWN:SOFT)}
+      if(url)doc.textWithLink(text,x,y+8,{url});else doc.text(text,x,y+8);x+=w};
+    say('Photos from Wikimedia Commons:  ');credits.forEach(([file,name],i)=>say(pdfText(name)+(i<credits.length-1?',  ':''),'https://commons.wikimedia.org/wiki/File:'+q(file)));
+  }
+  const pages=doc.getNumberOfPages();
+  for(let n=1;n<=pages;n++){
+    doc.setPage(n);doc.setDrawColor(EDGE);doc.setLineWidth(.8);doc.line(M,H-34,W-M,H-34);font(8,'normal',SOFT);
+    doc.text('AI suggestion: check times, openings and prices before you book.',M,H-21);doc.text('Page '+n+' of '+pages,W-M,H-21,{align:'right'});
+  }
   return doc;
 }
 const pdfName=dest=>pdfText('Golden Window - '+dest).replace(/[^A-Za-z0-9 .,_-]/g,'')+'.pdf';
-function downloadPdf(mode,from,dest){
-  try{makePdf(mode,from,dest).save(pdfName(dest));return true}
-  catch(e){console.error(e);status('The PDF could not be made. Refresh the page and try again.');return false}
+async function downloadPdf(mode,from,dest,button){
+  const label=button&&button.textContent;if(button){button.disabled=true;button.textContent='Preparing PDF…'}
+  try{
+    // without photos (offline, or slow) the PDF is still made
+    const photos=await Promise.race([pdfPhotos(dest).catch(()=>undefined),new Promise(r=>setTimeout(r,12000))]);
+    makePdf(mode,from,dest,photos||undefined).save(pdfName(dest));
+  }catch(e){console.error(e);status('The PDF could not be made. Refresh the page and try again.')}
+  finally{if(button){button.disabled=false;button.textContent=label}}
 }
 // what the traveller enjoys: the usual picks are kept in the browser, and each trip can differ
 const LIKES=['🥾 Trails','🌲 Forests and big trees','⛰️ Mountains','🏞️ Lakes','⚽ Sports activities','🏄 Water sports','🛳️ Cruises','⛸️ Snow and skating','🛋️ Sit back and relax','🎟️ Special events','🎭 Shows','📸 Touristy must-sees'];
@@ -898,13 +1118,14 @@ function tripQuestion(t,listed,rule=''){
   const data=listed
     ?'Call find_upcoming once (months_ahead 6) and build around the places it returns that are near '+t.dest+' and fit the season.'
     :'Live place search is unavailable, so do not call any tool. Suggest well known places near '+t.dest+' from general knowledge and say clearly that they are unverified.';
-  const check='First check that this trip is possible: the destination must really be in the named state, it must be reachable by this way of travelling, and travel there and back must fit in the days with time left to enjoy it. If any of these fails, do not call any tool and reply with one line only: "Cannot plan: the reason, and what to change." ';
-  return check+'Make a '+t.days+'-day itinerary for '+t.dest+'. '+way+rule+likesRule(t.likes)+' '+data+' Write plain text without markdown. For each day write "Day N: short title", then one line each for Morning, Afternoon and Evening, shaped exactly like this: "Morning: [8:00 AM | Start place > Next place] what we will do. Parking: where to park." The time is a suggested departure time. Write full sentences that start with a capital letter. After the Evening line of every day except the last, add a line "Stay: town name" saying which one town to sleep in. Only if something other than a room needs booking (a tour, permit, campsite or parking), end with one "Book ahead:" line naming just those things, separated by semicolons. Do not mention rooms or nights there. Put every caution on its own line starting "Note:".'+POPULAR;
+  const check='First check that this trip is possible: the destination must really be in the named state, it must be reachable by this way of travelling, and travel there and back must fit in the days with time left to enjoy it. If any of these fails, do not call any tool and reply with one line only, starting "Cannot plan:", then one sentence of under 20 words saying why and what to change. No verdict, no Note lines, nothing else. ';
+  return check+'Make a '+t.days+'-day itinerary for '+t.dest+'. '+way+datesRule(t)+(t.start&&listed?' Prefer places that are at their best on those dates, and leave out any that are not. Also call search_web once for events happening in or near '+t.dest+' between those dates, include the ones that fit, and name their dates in a "Note:" line that says to confirm them on the official page. Never invent an event or a date.':'')+rule+likesRule(t.likes)+' '+data+' Write plain text without markdown. For each day write "Day N: short title", then one line each for Morning, Afternoon and Evening, shaped exactly like this: "Morning: [8:00 AM | Start place > Next place] what we will do. Parking: where to park." The time is a suggested departure time. Write full sentences that start with a capital letter. After the Evening line of every day except the last, add a line "Stay: town name" saying which one town to sleep in. Only if something other than a room needs booking (a tour, permit, campsite or parking), end with one "Book ahead:" line naming just those things, separated by semicolons. Do not mention rooms or nights there. Put every caution on its own line starting "Note:".'+POPULAR;
 }
 $('pf').onsubmit=async e=>{e.preventDefault();
   if(busy)return;
   const state=$('state').value,city=$('city').value,from=$('from').value.trim();
   if(!from){status('Tell us where you are starting from.');return}
+  if(!state){$('refused').textContent='⚠️ Choose a state first, or tap one under Best time to visit.';$('refused').hidden=false;$('refused').scrollIntoView({block:'nearest'});return}
   if($('city').dataset.state!==state){await fillCities(state,'');status('Pick a city or area in '+state+', then plan again.');return}
   const mode=document.querySelector('[name=mode]:checked').value;
   hawaiiTowns=(await cityData).Hawaii||[];
@@ -912,8 +1133,10 @@ $('pf').onsubmit=async e=>{e.preventDefault();
   // shown inside the form, by the button that was pressed, not in the status line further down
   $('refused').textContent=refused?'⚠️ '+refused:'';$('refused').hidden=!refused;
   if(refused){status('');$('refused').scrollIntoView({block:'nearest'});return}
-  const t={from,days:$('days').value,mode,dest:city?city+', '+state:state,likes:picked($('triplikes'))};
+  const t={from,days:$('days').value,mode,dest:city?city+', '+state:state,likes:picked($('triplikes')),start:$('start').value};
   busy=true;$('pgo').disabled=$('go').disabled=true;
+  const far=await tooFar(t).catch(()=>'');
+  if(far){busy=false;$('pgo').disabled=$('go').disabled=false;refuse(far);return}
   document.body.classList.remove('planned');
   status('');planning(true,t);$('today').hidden=false;$('today').dataset.wait='Finding places in '+t.dest+'… this can take a minute.';$('today').classList.add('waiting');
   let listed=true,problem='';
@@ -961,32 +1184,41 @@ async function planSteps(t,listed,problem){
   }
   document.body.classList.toggle('failed',!ok);
   if(!ok){$('retry').hidden=false;$('retry').onclick=()=>writePlan(t,listed,problem);return}
-  let text=$('itinText').textContent;
-  if(!/^\W*cannot plan:/i.test(text.trim())){text=await addSunTimes(text,t.dest,trip.far);
+  let text=tidy($('itinText').textContent);$('itinText').textContent=text;
+  // a refusal goes back to the form: nothing is shown as a trip or offered for saving
+  if(refusal(text)){$('itinText').textContent='';$('go').disabled=false;refuse(refusal(text));return}
+  {text=await addSunTimes(text,t.dest,trip.far,t.start);
     if(trip.far&&earlySunrise(text))text='Note: ⚠️ The Day 1 sunrise cannot be reached after travelling from '+t.from+'. See it on a later morning.\n'+text;
     $('itinText').textContent=text}
-  // a refusal is shown as it is: no timeline, links or save offer
-  if(/^\W*cannot plan:/i.test(text.trim())){$('itinNote').textContent='';return}
   openTrip=tripId(t);
   setOpenPlan({id:openTrip,t,text});
   showPlan(t,problem);
   askToSave(t,text);
 }
-const tripId=t=>[t.dest,t.from,t.days,t.mode].join('|');
+const tripId=t=>[t.dest,t.from,t.days,t.mode,...(t.start?[t.start]:[])].join('|');
 // the plan on screen: what a follow-up is about, and the version to go back to if a change is not kept
 let openPlan=null;
 // banner and card photos: free Wikipedia pictures of the place, a colour wash when there is none
 const destPics={};
+const isJpg=x=>x&&/\.jpe?g$/i.test(x.file);
+// article titles to try for a place, always tied to its state: "Portland" in Maine must never show Oregon
+const placeTitles=(name,state)=>!state?[name]:[...(/national/i.test(name)?[]:[name+' National Park']),name+', '+state,name+' ('+state+')',...(name.includes(' ')?[name]:[])];
+// the destination itself, then a well known place in the same state
+async function findDest(dest){
+  const names=String(dest).split(',').map(x=>x.trim()).filter(Boolean),last=names[names.length-1],state=POPULAR_PLACES[last]?last:'';
+  const town=names[0]===state?'':names[0],own=town?placeTitles(town,state):[],known=(POPULAR_PLACES[state]||[]).flatMap(p=>placeTitles(p,state));
+  const got=await wikiPics([...own,...known],1600),first=list=>list.map(n=>got[n]).find(isJpg);
+  return first(own)||(town&&state&&await findPlace(town,state))||first(known)||null;
+}
 async function destPhoto(dest,box,credit){
-  const names=String(dest).split(',').map(x=>x.trim()).filter(Boolean);
   box.dataset.dest=dest;box.style.backgroundImage='';if(credit){credit.textContent='';credit.removeAttribute('href')}
-  const got=await (destPics[dest]||=wikiPics(names,1600));
-  if(!Object.keys(got).length)delete destPics[dest];
-  const pic=names.map(n=>got[n]).find(x=>x&&/\.jpe?g$/i.test(x.file));
+  const pic=await (destPics[dest]||=findDest(dest));
+  if(!pic)delete destPics[dest];
   if(box.dataset.dest!==dest)return;
   if(!pic){
-    // Wikipedia has no photo for "California" as a whole: use one of the app's own, never a bare colour
-    if(names[names.length-1]==='California')box.style.backgroundImage='url("idea-'+(/yosemite/i.test(dest)?2:/napa|sonoma/i.test(dest)?3:1)+'.jpg")';
+    // offline: the app has its own pictures of three California places, shown only for those or the whole state
+    const own=/yosemite/i.test(dest)?2:/napa/i.test(dest)?3:/monterey/i.test(dest)||dest==='California'?1:0;
+    if(own)box.style.backgroundImage='url("idea-'+own+'.jpg")';
     return;
   }
   box.style.backgroundImage='url("'+pic.src+'")';
@@ -997,8 +1229,7 @@ const placePics={},GENERIC=/^(state|national|park|beach|lake|road|point|city|cou
 async function findPlace(name,state){
   const clean=name.replace(/\(.*?\)/g,' ').replace(/\b(parking( lot| area)?|trailhead|visitor center)\b/gi,' ').replace(/\s+/g,' ').trim();
   if(!clean||/^(your |the )?(hotel|lodge|lodging|home|room)\b/i.test(clean))return null;
-  const jpg=x=>x&&/\.jpe?g$/i.test(x.file);
-  const exact=(await wikiPics([clean],640))[clean];if(jpg(exact))return exact;
+  const jpg=isJpg,titles=placeTitles(clean,state),got=await wikiPics(titles,640),exact=titles.map(n=>got[n]).find(jpg);if(exact)return exact;
   // otherwise search, and only trust a page that shares a telling word with the place
   const words=clean.toLowerCase().split(/\W+/).filter(w=>w.length>3&&!GENERIC.test(w));
   try{
@@ -1017,10 +1248,16 @@ async function placePhoto(name,dest,box){
   box.textContent='';box.style.backgroundImage='url("'+pic.src+'")';
   const a=make('a','pcredit','Wikimedia');a.target='_blank';a.rel='noopener';a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(pic.file);box.append(a);
 }
+// travel dates are optional: when given, they are shown, sent to the AI and checked against each season
+const tripDay=(start,plus=0)=>{const d=new Date(start+'T12:00');d.setDate(d.getDate()+plus);return d};
+const iso=d=>d.toLocaleDateString('en-CA');
+const shortDate=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const tripDates=t=>t.start?shortDate(tripDay(t.start))+' to '+shortDate(tripDay(t.start,Number(t.days)-1)):'';
+const datesRule=t=>t.start?' The trip runs from '+t.start+' to '+iso(tripDay(t.start,Number(t.days)-1))+'. Plan for those dates, pass '+t.start+' as trip_date when you calculate booking dates, and say in a "Note:" line if something is out of season then.':'';
 function tripHead(t){
   const town=t.dest.split(',')[0].trim(),state=t.dest.includes(',')?t.dest.split(',').pop().trim():'',n=Number(t.days)-1;
   $('beyebrow').textContent=state;$('btitle').textContent=town;
-  $('bsub').textContent=(t.mode==='drive'?'Drive':'Flight')+' from '+t.from+' · '+t.days+(t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'');
+  $('bsub').textContent=(t.mode==='drive'?'Drive':'Flight')+' from '+t.from+' · '+t.days+(t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'')+(t.start?' · '+tripDates(t):'');
   $('edit').textContent='✎ Edit trip';
   destPhoto(t.dest,$('bphoto'),$('bcredit'));
 }
@@ -1037,7 +1274,47 @@ function goHome(){
   return true;
 }
 $('brand').onclick=$('navplan').onclick=goHome;
-$('navsaved').onclick=()=>{if(goHome()){$('saved').scrollIntoView({behavior:'smooth',block:'nearest'});$('saved').firstChild.focus({preventScroll:true})}};
+$('navsaved').onclick=()=>{if(goHome()){showSaved=true;showTrips();$('saved').scrollIntoView({behavior:'smooth',block:'nearest'});$('saved').firstChild.focus({preventScroll:true})}};
+$('start').min=new Date().toLocaleDateString('en-CA');
+// once dates are chosen, the right side shows when each state is at its best, so the traveller can pick one.
+// A general guide from typical weather and seasons, not looked up live: it costs no AI calls
+const BEST_MONTHS="Alabama 3-5,10-11|Alaska 6-8|Arizona 1-4,10-12|Arkansas 4-5,9-10|California 3-5,9-11|Colorado 6-9|Connecticut 5-6,9-10|Delaware 5-6,9-10|Florida 1-4,11-12|Georgia 3-5,10-11|Hawaii 1-5,9-11|Idaho 6-9|Illinois 5-6,9-10|Indiana 5-6,9-10|Iowa 5-6,9-10|Kansas 4-6,9-10|Kentucky 4-5,9-10|Louisiana 2-5,10-11|Maine 6-10|Maryland 4-6,9-10|Massachusetts 5-6,9-10|Michigan 6-9|Minnesota 6-9|Mississippi 3-5,10-11|Missouri 4-5,9-10|Montana 6-9|Nebraska 5-6,9-10|Nevada 3-5,9-11|New Hampshire 6-10|New Jersey 5-6,9-10|New Mexico 4-5,9-10|New York 5-6,9-10|North Carolina 4-5,9-10|North Dakota 6-9|Ohio 5-6,9-10|Oklahoma 4-5,9-10|Oregon 6-9|Pennsylvania 5-6,9-10|Rhode Island 6-9|South Carolina 3-5,10-11|South Dakota 6-9|Tennessee 4-5,9-10|Texas 3-4,10-11|Utah 4-5,9-10|Vermont 6-10|Virginia 4-6,9-10|Washington 6-9|West Virginia 5-6,9-10|Wisconsin 6-9|Wyoming 6-9";
+const SNOW=['California','Colorado','Idaho','Maine','Michigan','Montana','Nevada','New Hampshire','New York','Utah','Vermont','Wyoming'];
+let showSaved=false;
+function showSeasons(box){
+  const start=$('start').value,n=Math.max(1,Number($('days').value)||1),mine=new Set();
+  if(start)for(let i=0;i<n;i++)mine.add(tripDay(start,i).getMonth()+1);else mine.add(new Date().getMonth()+1);
+  const states=BEST_MONTHS.split('|').map(x=>{
+    const cut=x.lastIndexOf(' '),name=x.slice(0,cut),good=new Set();
+    for(const r of x.slice(cut+1).split(',')){const [a,b]=r.split('-').map(Number);for(let m=a;m<=b;m++)good.add(m)}
+    const snow=new Set(SNOW.includes(name)?[12,1,2,3]:[]),has=s=>[...mine].some(m=>s.has(m));
+    return {name,good,snow,rank:has(good)?0:has(snow)?1:2}}).sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name));
+  const card=el('section','','sidecard seasons'),head=el('h2','Best time to visit','cardhead'),clear=el('button','Clear date','sclear');
+  card.tabIndex=-1;clear.type='button';clear.onclick=()=>{$('start').value='';showTrips()};if(start)head.append(clear);
+  const months=el('div','','srow shead');months.append(el('b',''),...[...'JFMAMJJASOND'].map((c,i)=>el('span',c,mine.has(i+1)?'on':'')));
+  const list=el('div','','slist'),picked=$('state').value,a=start?tripDay(start):new Date(),b=start?tripDay(start,n-1):a;
+  let group=-1;
+  for(const s of states){
+    if(s.rank!==group){group=s.rank;list.append(el('p',[start?'Great on your dates':'Great this month',start?'Snow sports on your dates':'Snow sports this month','Better at other times'][group],'sgroup'))}
+    const row=el('button','','srow'+(s.rank===2?' off':''));row.type='button';row.setAttribute('aria-pressed',s.name===picked);
+    const good=[...s.good].map(m=>new Date(2027,m-1,1).toLocaleDateString('en-US',{month:'short'})).join(', ');
+    row.setAttribute('aria-label',s.name+', best in '+good);
+    row.append(el('b',s.name),...Array.from({length:12},(_,i)=>el('i','',(s.good.has(i+1)?'good':s.snow.has(i+1)?'snow':'')+(mine.has(i+1)?' on':''))));
+    row.onclick=()=>{$('state').value=s.name;$('state').dispatchEvent(new Event('change',{bubbles:true}))};
+    list.append(row);
+    // the chosen state's loaded places that are in season on the trip dates
+    if(s.name===picked&&feedData&&feedData.place.state===picked){
+      const now=feedData.events.filter(ev=>day(ev.end)>=a&&day(ev.start)<=b).map(ev=>ev.name);
+      list.append(el('p',now.length?'In season on your dates: '+now.join(', ')+'.':'No listed place is in season on your dates.','snote'));
+    }
+  }
+  const key=el('div','','snote skey');key.append(el('span','Best months'),el('span','Snow sports','ksnow'),el('span',start?'Your dates':'This month','kmine'));
+  card.append(head,el('p','Tap a state to choose it.'+(start?' Your dates: '+tripDates({start,days:n})+'.':' Add a start date to compare your dates.'),'snote'),months,list,
+    key,el('p','A general guide, not checked live.','snote'));
+  box.append(card);
+}
+for(const id of ['start','days'])for(const type of ['input','change'])$(id).addEventListener(type,()=>{showSaved=false;showTrips()});
+for(const id of ['dminus','dplus'])$(id).addEventListener('click',()=>{showSaved=false;setTimeout(showTrips)});
 const stepDays=by=>{$('days').value=Math.max(1,Math.min(60,(Number($('days').value)||1)+by))};
 $('dminus').onclick=()=>stepDays(-1);$('dplus').onclick=()=>stepDays(1);
 $('triplikes').addEventListener('change',()=>{const n=$('triplikes').querySelectorAll('input:checked').length;$('likecount').textContent=n?'· '+n+' picked':''});
@@ -1056,7 +1333,7 @@ function renderPlan(t,text,note){
 }
 function followPrompt(q,rule=''){
   const t=openPlan.t;
-  return 'This is a follow-up about a trip already planned: '+t.days+' days in '+t.dest+', '+(t.mode==='drive'?'driving':'flying')+' from '+t.from+'.'+likesRule(t.likes)+' The current itinerary is between the lines.\n-----\n'+(openPlan.draft||openPlan.text)+'\n-----\nThe traveller says: "'+q+'"\n'
+  return 'This is a follow-up about a trip already planned: '+t.days+' days in '+t.dest+', '+(t.mode==='drive'?'driving':'flying')+' from '+t.from+'.'+datesRule(t)+likesRule(t.likes)+' The current itinerary is between the lines.\n-----\n'+(openPlan.draft||openPlan.text)+'\n-----\nThe traveller says: "'+q+'"\n'
     +'Every place you name must be in or near '+t.dest+'. Ignore search results about places elsewhere, even with the same name. If they name a place that is somewhere else, say so in one bullet and offer a popular one near '+t.dest+' instead.\n'
     +(rule?rule.trim()+' If they ask for a Day 1 sunrise, say why it cannot be done and use a later morning.\n':'')
     +'Decide which of these it is, and use tools only if you need new facts.\n'
@@ -1163,7 +1440,7 @@ async function followUp(q,label){
   const reply=$('answer').textContent.replace(/\*\*/g,'').trim();
   let updated=reply.replace(/^[\s\S]*?UPDATED ITINERARY\s*:?\s*/i,'');
   const isPlan=/^\s*day\s*\d+/im.test(updated)&&/^\s*morning\s*:/im.test(updated);
-  if(isPlan){updated=await addSunTimes(updated,plan.t.dest,trip.far);if(openPlan!==plan)return}
+  if(isPlan){updated=await addSunTimes(updated,plan.t.dest,trip.far,plan.t.start);if(openPlan!==plan)return}
   if(isPlan)applyChange(updated,label||(q.startsWith('Add these to the itinerary')?'':q),q,trip);else{
     const guide=await sunGuide(plan.t.dest,sunWords(q));
     if(openPlan===plan)showAnswer([reply.replace(/^\s*UPDATED ITINERARY\s*:?\s*/i,''),...guide.map(x=>'- '+x)].join('\n'));
@@ -1241,7 +1518,7 @@ function earlySunrise(text){
   return text.split('\n').some(line=>{const d=line.match(/^\W*day\s+(\d+)/i);if(d)day=Number(d[1]);
     return day===1&&/^\W*(morning|afternoon|evening)/i.test(line)&&/sunrise/i.test(line)});
 }
-async function addSunTimes(text,dest,far){
+async function addSunTimes(text,dest,far,startDate){
   const state=dest.split(',').pop().trim(),town=dest.split(',')[0].trim(),out=[];
   let day=0;
   for(const line of text.split('\n')){
@@ -1251,7 +1528,7 @@ async function addSunTimes(text,dest,far){
     if(!word||(word==='sunrise'&&far&&day===1)){out.push(line);continue}
     const [,head,time,route,from,to,rest]=m;
     const there=await coordsOf(to,state)||await coordsOf(town,state);
-    const sun=there&&sunMinutes(there.lat,there.lon,new Date(),word==='sunrise',zoneOf(state));
+    const sun=there&&sunMinutes(there.lat,there.lon,startDate?tripDay(startDate,Math.max(0,day-1)):new Date(),word==='sunrise',zoneOf(state));
     if(sun==null){out.push(line);continue}
     let drive=15;
     if(from.toLowerCase()!==to.toLowerCase()){
@@ -1407,7 +1684,7 @@ function showPlan(t,problem){
   formatPlan($('itinText'),t.mode);
   const towns=lastPlan?[...new Set(Object.values(lastPlan.stays))]:[];
   if(towns.length){
-    $('bsub').textContent=[t.from,...towns].join(' → ')+' · '+t.days+' days, '+(t.days-1)+(t.days-1===1?' night':' nights');
+    $('bsub').textContent=[t.from,...towns].join(' → ')+' · '+t.days+' days, '+(t.days-1)+(t.days-1===1?' night':' nights')+(t.start?' · '+tripDates(t):'');
     if(!t.dest.includes(','))destPhoto(towns[0]+', '+t.dest,$('bphoto'),$('bcredit'));
   }
   // the warning sits with the Book now buttons; without that box it goes right under the plan
@@ -1442,6 +1719,7 @@ const POPULAR_PLACES={"Alabama":["Gulf Shores","Birmingham","Huntsville"],"Alask
 const WINTER_IDEAS=['Coastal walks and wildlife','Snowy peaks and valley views','Vineyards and cozy tasting rooms'];
 function showTrips(){
   const list=readTrips(),box=$('saved');box.replaceChildren();box.hidden=false;$('savedn').textContent=list.length;
+  if(!showSaved&&($('start').value||!$('state').value&&!list.length))return showSeasons(box);
   const part=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e};
   const button=(text,cls,click)=>{const e=part('button',cls,text);e.type='button';e.onclick=click;return e};
   if(!list.length){const ideas=part('section','sidecard');ideas.tabIndex=-1;box.append(ideas);return showIdeas(ideas,part,button)}
@@ -1452,7 +1730,7 @@ function showTrips(){
   menu.append(sum,button('Delete trip','',()=>removeTrip(main)));
   const title=part('h2','cardhead');title.append(part('span','ic bookmark'),' Your saved trip');
   head.append(title,part('span','savedleft','Saved '+new Date(main.saved).toLocaleDateString(undefined,{month:'short',day:'numeric'})),menu);
-  const lines=main.text.replace(/\*\*|^#+\s*/gm,'').split('\n').map(x=>x.trim());
+  const lines=tidy(main.text).split('\n').map(x=>x.trim());
   const stays=[...new Set(lines.filter(x=>/^stay\s*:/i.test(x)).map(x=>x.replace(/^stay\s*:\s*/i,'').replace(/\s*\(.*|[.,;\s]+$/g,'')))];
   const titles=lines.map(x=>x.match(/^day\s*(\d+)\s*[:\-–—]?\s*(.*)$/i)).filter(Boolean);
   days.append(...titles.slice(0,4).map(m=>{const li=part('li');li.append(part('b','','Day '+m[1]),part('span','',m[2]));return li}));
@@ -1462,7 +1740,7 @@ function showTrips(){
   const photo=part('div','savedphoto'),n=Number(main.t.days)-1;
   destPhoto(place,photo);
   const trip=part('p','savedsub'),sleep=part('p','savedsub');
-  trip.append(part('span','ic '+(main.t.mode==='drive'?'car':'plane')),'From '+main.t.from+'  ·  '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):''));
+  trip.append(part('span','ic '+(main.t.mode==='drive'?'car':'plane')),'From '+main.t.from+'  ·  '+main.t.days+(main.t.days==='1'?' day':' days')+(n>0?', '+n+(n===1?' night':' nights'):'')+(main.t.start?' · '+tripDates(main.t):''));
   sleep.append(part('span','ic bed'),stays.join(' · '));
   card.append(head,photo,part('h3','savedname',place),trip,days);
   if(stays.length)card.append(sleep);
@@ -1475,7 +1753,23 @@ function showTrips(){
       pair.append(button(tripTitle(x.t),'',()=>openSaved(x)),drop);return pair}));box.append(row);
   }
 }
+// photos for the ideas of one state. The state is part of the title, so "Portland" in Maine never shows Oregon
+const ideaPics={};
+async function findIdeas(places,state){
+  const names=p=>placeTitles(p,state);
+  const got=await wikiPics(places.flatMap(names),640);
+  return Promise.all(places.map(async p=>names(p).map(n=>got[n]).find(isJpg)||findPlace(p,state)));
+}
+async function paintIdeas(places,state,boxes,credit){
+  const pics=await (ideaPics[state]||=findIdeas(places,state));
+  if(!pics.some(Boolean)){delete ideaPics[state];return}   // offline: try again next time
+  pics.forEach((x,i)=>{if(!x)return;
+    boxes[i].style.backgroundImage='url("'+x.src+'")';
+    const a=el('a',places[i]);a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(x.file);a.target='_blank';a.rel='noopener';
+    credit.append(credit.childNodes.length?' · ':'Photos from Wikimedia: ',a)});
+}
 function showIdeas(card,part,button){
+  const boxes=[],credit=part('p','ideacredit');
   const state=$('state').value,month=new Date().getMonth(),winter=month===11||month<2,ca=state==='California';
   const head=part('h2','cardhead');head.append(part('span','sun','☼'),' '+(winter&&ca?'Winter trip ideas':'Trip ideas'));
   card.append(head,part('p','ideahelp','Choose a place to fill in your destination.'));
@@ -1486,18 +1780,20 @@ function showIdeas(card,part,button){
     });
     b.setAttribute('aria-pressed',$('city').value===place);
     if(ca){const img=part('img');img.src='idea-'+(i+1)+'.jpg';img.alt='';b.append(img)}
+    else{const box=part('span','ideaphoto');boxes.push(box);b.append(box)}
     const text=part('span','ideatext');text.append(part('strong','',place),part('span','',ca?(!winter&&i===1?'Granite cliffs and valley views':WINTER_IDEAS[i]):state));
     b.append(text,part('span','go','›'));card.append(b);
   });
-  card.append(part('p','note','Your saved trips will appear here.'));
+  card.append(credit,part('p','note','Your saved trips will appear here.'));
+  if(boxes.length)paintIdeas(POPULAR_PLACES[state],state,boxes,credit);
 }
-// the season timeline belongs under a saved trip too, when the places loaded are for its state
+// the season cards, timeline and map belong under a saved trip too, when the places loaded are for its state
 async function savedTimeline(x){
   const state=x.t.dest.split(',').pop().trim(),loaded=()=>feedData&&feedData.place&&feedData.place.state===state;
   // California has a hand-checked list, so loading it costs no AI call
   if(!loaded()&&state==='California'){const r=await post('/api/place',{state,city:''});if(r.ok)await loadFeed()}
   if(openTrip!==x.id||!loaded())return;
-  $('timeline').closest('.sec').style.display='';$('itin').hidden=false;
+  document.querySelectorAll('#home .sec:not(#itin)').forEach(y=>y.style.display='');$('itin').hidden=false;
 }
 function openSaved(x){
   if(busy)return;
@@ -1526,11 +1822,19 @@ const cap=x=>x&&x.replace(/(^\s*|(?<!e\.g|i\.e)[.!?]\s+)([a-z])(?![a-z0-9-]*\.[a
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e};
 let activeTab='plan';
 let changedKeys=new Set();   // "day|part" of cards altered by a change that is not saved yet
+// the AI sometimes runs "Day 1:" or "Morning:" on after a sentence: give each its own line, so the cards can be built
+function tidy(text){
+  return text.replace(/\*\*|^#+\s*/gm,'').replace(/([.!?\]])[ \t]+(?=(?:Day\s+\d+\s*:|(?:Morning|Afternoon|Evening)\s*:\s*\[|Stay\s*:|Note\s*:|Book ahead\s*:))/g,'$1\n');
+}
 function formatPlan(box,mode){
-  const lines=box.textContent.replace(/\*\*|^#+\s*/gm,'').split('\n').map(x=>x.replace(/^\s*[-*•]\s+/,'').trim()).filter(Boolean);
+  const lines=tidy(box.textContent).split('\n').map(x=>x.replace(/^\s*[-*•]\s+/,'').trim()).filter(Boolean);
   const stops=[],intro=[],book=[],notes=[],stays={};let day=null,title='',booking=false;
   for(const line of lines){
     let m;
+    // the summary header the AI writes above the days; the trip header already shows it
+    if(/^\s*(verdict|destination|mode|origin|dates|trip length|recommended overnight bases)\s*:/i.test(line))continue;
+    // travel facts the AI repeats under every day: shown once, in Good to know
+    if(/^\s*(nearest sensible arrival( airport)?|arrival airport|rental car( needed)?)\s*:/i.test(line)){if(!notes.includes(line))notes.push(line);continue}
     if((m=line.match(/^day\s*(\d+)\s*[:\-–—]?\s*(.*)$/i))){day=m[1];title=m[2];booking=false;continue}
     if((m=line.match(/^book(?:ing)? ahead\s*:?\s*(.*)$/i))){booking=true;if(m[1])book.push(m[1]);continue}
     if((m=line.match(/^note\s*:\s*(.*)$/i))){notes.push(m[1]);continue}
@@ -1545,7 +1849,7 @@ function formatPlan(box,mode){
     if(!last||last.day!==day)continue;
     if((m=line.match(/^parking\s*:\s*(.*)$/i)))last.parking=m[1];else last.what+=' '+line;
   }
-  lastPlan=null;
+  lastPlan=null;markPlan();
   if(!stops.length)return;   // not an itinerary: leave the text as it is
   for(const p of stops){p.title=cap(p.title);p.what=cap(p.what);p.parking=cap(p.parking);p.from=cap(p.from);p.to=cap(p.to)}
   intro.forEach((x,i)=>intro[i]=cap(x));
@@ -1570,7 +1874,7 @@ function formatPlan(box,mode){
   }
   book.push(...items);
   book.forEach((x,i)=>book[i]=cap(x));notes.forEach((x,i)=>notes[i]=cap(x));
-  lastPlan={stops,stays,book,intro,notes};
+  lastPlan={stops,stays,book,intro,notes};markPlan();
   box.textContent='';
   // three tabs keep the page to one screen: the day plan, things to book, and cautions
   const tabs=make('nav','tabs'),panels={},buttons={};
