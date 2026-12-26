@@ -2,6 +2,8 @@
 
 A trip planner for any US state that helps you go while the season is still on.
 
+[![Watch the Golden Window demo on YouTube](docs/assets/readme-video.jpg)](https://youtu.be/v1F1qbzAj8E)
+
 ## The story
 
 Life gets busy. The seasons change, and one day you hear that the butterflies have left, the flowers are gone, or every room near the waterfall is taken. Golden Window is for that moment, before it happens.
