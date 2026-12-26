@@ -116,3 +116,8 @@ The extension does not read `.env`. The Python version and the extension are sep
 ## System prompt
 
 The advisor brief is in `system_prompt.md` (the extension has its own copy, `extension/system_prompt.md`). Edit both, then restart the server or reload the extension. A few app rules (tools, line format, saving) are added after it in `agent.py` and `extension/core.js`.
+
+## License
+
+The code is under the [MIT License](LICENSE). Some parts have their own terms: jsPDF (MIT), us-atlas state outlines (ISC),
+GeoNames city lists (CC BY 4.0), and photos from Wikimedia Commons, which keep the license on each photo's page.
