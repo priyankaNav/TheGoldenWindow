@@ -503,8 +503,9 @@ function makePdf(mode,from,dest,photos={credits:{},stops:new Map()}){
     });
     if(p.book.length){
       heading('Book ahead');
-      for(const name of p.book){
-        font(10.5);const all=lines(name,CW-150),h=Math.max(30,all.length*14.5+14);room(h+6);card(M,y,CW,h);
+      for(const r of p.reserve.filter(r=>!r.option)){
+        const name=r.name,more=[r.day?'Day '+r.day:'',r.need==='required'?'reservation required':r.need?'often sells out':'',r.early].filter(Boolean).join(', ');
+        font(10.5);const all=lines(name+(more?' ('+more+')':''),CW-150),h=Math.max(30,all.length*14.5+14);room(h+6);card(M,y,CW,h);
         doc.setDrawColor(GOLD);doc.setLineWidth(1.2);doc.roundedRect(M+12,y+h/2-6,12,12,2,2,'S');
         font(10.5);put(all,M+34,y+(h-all.length*14.5)/2,10.5);
         pill('Find booking',M+CW-8,y+h/2-9,'https://www.google.com/search?q='+q(name+' '+dest+' booking'));y+=h+6;
@@ -572,7 +573,7 @@ function tripQuestion(t,listed,rule=''){
     ?'Call find_upcoming once (months_ahead 6) and build around the places it returns that are near '+t.dest+' and fit the season.'
     :'Live place search is unavailable, so do not call any tool. Suggest well known places near '+t.dest+' from general knowledge and say clearly that they are unverified.';
   const check='First check that this trip is possible: the destination must really be in the named state, it must be reachable by this way of travelling, and travel there and back must fit in the days with time left to enjoy it. If any of these fails, do not call any tool and reply with one line only, starting "Cannot plan:", then one sentence of under 20 words saying why and what to change. No verdict, no Note lines, nothing else. ';
-  return check+'Make a '+t.days+'-day itinerary for '+t.dest+'. '+way+datesRule(t)+(t.start&&listed?' Prefer places that are at their best on those dates, and leave out any that are not. Also call search_web once for events happening in or near '+t.dest+' between those dates, include the ones that fit, and name their dates in a "Note:" line that says to confirm them on the official page. Never invent an event or a date.':'')+rule+likesRule(t.likes)+' '+data+' Write plain text without markdown. For each day write "Day N: short title", then one line each for Morning, Afternoon and Evening, shaped exactly like this: "Morning: [8:00 AM | Start place > Next place] what we will do. Parking: where to park." The time is a suggested departure time. Write full sentences that start with a capital letter. After the Evening line of every day except the last, add a line "Stay: town name" saying which one town to sleep in. Only if something other than a room needs booking (a tour, permit, campsite or parking), end with one "Book ahead:" line naming just those things, separated by semicolons. Do not mention rooms or nights there. Put every caution on its own line starting "Note:".'+POPULAR;
+  return check+'Make a '+t.days+'-day itinerary for '+t.dest+'. '+way+datesRule(t)+(t.start&&listed?' Prefer places that are at their best on those dates, and leave out any that are not. Also call search_web once for events happening in or near '+t.dest+' between those dates, include the ones that fit, and name their dates in a "Note:" line that says to confirm them on the official page. Never invent an event or a date.':'')+rule+likesRule(t.likes)+' '+data+' Write plain text without markdown. For each day write "Day N: short title", then one line each for Morning, Afternoon and Evening, shaped exactly like this: "Morning: [8:00 AM | Start place > Next place] what we will do. Parking: where to park." The time is a suggested departure time. Write full sentences that start with a capital letter. After the Evening line of every day except the last, add a line "Stay: town name" saying which one town to sleep in.'+reserveRule(t.dest,listed)+' Put every caution on its own line starting "Note:".'+POPULAR;
 }
 $('pf').onsubmit=async e=>{e.preventDefault();
   if(busy)return;
@@ -790,7 +791,7 @@ function followPrompt(q,rule=''){
     +'Every place you name must be in or near '+t.dest+'. Ignore search results about places elsewhere, even with the same name. If they name a place that is somewhere else, say so in one bullet and offer a popular one near '+t.dest+' instead.\n'
     +(rule?rule.trim()+' If they ask for a Day 1 sunrise, say why it cannot be done and use a later morning.\n':'')
     +'Decide which of these it is, and use tools only if you need new facts.\n'
-    +'A) They want the itinerary changed (add, include, remove, swap, extend or shorten). This includes any request to add an activity: if that part of a day is already full, replace the least important activity instead of refusing or asking permission. Make every change that can be made, even if another part of the same request cannot. An activity that depends on weather or season, but that some operator still offers near these dates, goes in, with "check it is running" in its line. Leave something out only if you found it cannot be done on these dates, and then add, after the itinerary, a line "Not added: what, and one short reason" for each. A sunrise visit goes in the Morning line of each day asked for, with the time in brackets moved early enough to arrive before sunrise at that place and season; a sunset visit likewise goes in the line whose time reaches it before sunset, which is early in winter. Put nothing else after the itinerary except "Note:" lines. Reply with the line "UPDATED ITINERARY" and then the whole new itinerary in exactly the same line format as the current one, keeping what they did not ask to change. Every day keeps its Morning, Afternoon and Evening lines, and every day except the last keeps its Stay line.\n'
+    +'A) They want the itinerary changed (add, include, remove, swap, extend or shorten). This includes any request to add an activity: if that part of a day is already full, replace the least important activity instead of refusing or asking permission. Make every change that can be made, even if another part of the same request cannot. An activity that depends on weather or season, but that some operator still offers near these dates, goes in, with "check it is running" in its line. Leave something out only if you found it cannot be done on these dates, and then add, after the itinerary, a line "Not added: what, and one short reason" for each. A sunrise visit goes in the Morning line of each day asked for, with the time in brackets moved early enough to arrive before sunrise at that place and season; a sunset visit likewise goes in the line whose time reaches it before sunset, which is early in winter. Put nothing else after the itinerary except "Reserve:" lines, brought up to date in the same shape as the current ones, and "Note:" lines. Reply with the line "UPDATED ITINERARY" and then the whole new itinerary in exactly the same line format as the current one, keeping what they did not ask to change. Every day keeps its Morning, Afternoon and Evening lines, and every day except the last keeps its Stay line.\n'
     +'B) They are asking a question. Do not rewrite the itinerary. Reply in short bullet points, each starting with "- ". If you suggest activities they could add to the trip, put each on its own line starting with "+ " and nothing else starting with "+ ". Every specific place or activity you suggest goes on such a line and not only in a bullet, one line for each, starting with its day when it has one, such as "+ Day 2: Sunset at Commons Beach". Never make such a line out of advice to check or look into something.\n'
     +'Only if no part of a change can be made, treat it as B, say why in one bullet, and offer alternatives as "+ " lines. Write plain text without markdown headings.'+POPULAR;
 }
@@ -1277,11 +1278,40 @@ let activeTab='plan';
 let changedKeys=new Set();   // "day|part" of cards altered by a change that is not saved yet
 // the AI sometimes runs "Day 1:" or "Morning:" on after a sentence: give each its own line, so the cards can be built
 function tidy(text){
-  return text.replace(/\*\*|^#+\s*/gm,'').replace(/([.!?\]])[ \t]+(?=(?:Day\s+\d+\s*:|(?:Morning|Afternoon|Evening)\s*:\s*\[|Stay\s*:|Note\s*:|Book ahead\s*:))/g,'$1\n');
+  return text.replace(/\*\*|^#+\s*/gm,'').replace(/([.!?\]])[ \t]+(?=(?:Day\s+\d+\s*:|(?:Morning|Afternoon|Evening)\s*:\s*\[|Stay\s*:|Note\s*:|Reserve\s*:|Book ahead\s*:))/g,'$1\n');
 }
+// ---- reservations: tours, permits, park entry, cruises, tables and tickets, apart from rooms ----
+const RESERVE_ICONS=[[/helicopter|flight|balloon|air tour|skydiv/i,'🚁','Air tour'],[/cruise|boat|ferry|kayak|raft|sail|whale/i,'🛳️','On the water'],[/restaurant|dinner|lunch|brunch|table|dining/i,'🍽️','Restaurant'],[/park entry|timed entry|entrance|national park/i,'🏞️','Park entry'],[/permit|lottery/i,'📜','Permit'],[/campsite|campground/i,'🏕️','Campsite'],[/parking|shuttle/i,'🅿️','Parking or shuttle'],[/show|concert|theat|festival/i,'🎭','Show or event'],[/train|railway/i,'🚂','Train'],[/ski|lift|tubing|rental|equipment|jeep|bike/i,'🎿','Tickets or rental'],[/tour|guide/i,'🧭','Tour']];
+const reserveKind=r=>RESERVE_ICONS.find(k=>k[0].test(r.type))||RESERVE_ICONS.find(k=>k[0].test(r.name))||[0,'🎟️','Ticket'];
+// "Reserve: Day 2 | permit | Angels Landing permit | required | apply the day before". Anything else in the line is not trusted
+function readReserve(text){
+  const [when='',type='',name='',need='',early='']=text.split('|').map(x=>x.trim().replace(/[\s.]+$/,''));
+  if(!name||name.length>110||/\b(hotel|motel|lodging|rooms?|airbnb)\b/i.test(type+' '+name))return null;
+  const day=(when.match(/\d+/)||[''])[0];
+  return {day,option:!day&&/option/i.test(when),type:type.slice(0,30),name,need:/requir/i.test(need)?'required':/fill|sell|sold/i.test(need)?'fills':'',early:early.slice(0,90)};
+}
+const wordsOf=x=>[...new Set(String(x).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3&&!/^(tour|tours|ticket|tickets|permit|park|national|state|with|from|winter|summer|entry|reservation|guided)$/.test(w)))];
+const sameThing=(a,b)=>{const x=wordsOf(a),y=wordsOf(b),n=x.filter(w=>y.includes(w)).length;return n>0&&n>=Math.min(x.length,y.length,2)};
+// tickets and permits already known for the seasonal places in this plan, unless the AI has listed them
+function knownReserves(list,dest){
+  if(!feedData||!feedData.place||String(dest).split(',').pop().trim()!==feedData.place.state)return [];
+  const out=[];
+  for(const ev of feedData.events)if(inPlan(ev))for(const b of ev.plan){
+    if(/hotel|lodging|room|motel|cabin/i.test(b.what))continue;
+    const name=/dinner|restaurant/i.test(b.what)?'Dinner in '+ev.region:b.what+': '+ev.name;
+    if([...list,...out].some(r=>sameThing(r.name,name)))continue;
+    out.push({day:'',option:false,type:b.what,name,need:'',early:(isNow(b)?'book now':b.status.startsWith('opens')?'booking opens '+nice(b.act_on):'book by '+nice(b.act_on))+' (estimate)'});
+  }
+  return out;
+}
+const reserveLink=(r,dest)=>'https://www.google.com/search?q='+encodeURIComponent(r.name+' '+dest+' official reservations');
+// asks for one line per reservation, in a shape that code can read
+const reserveRule=(dest,search)=>' After the last day, list what needs a reservation apart from rooms: park or timed entry, permits, tours, cruises, helicopter or balloon rides, popular restaurants, shows, trains, campsites, parking or shuttles. '
+  +(search?'In the same step as find_upcoming, also call search_web once with "'+dest+' reservations required timed entry permits tours sell out" and rely on it. ':'')
+  +'Write one line for each, shaped exactly like this: "Reserve: Day 2 | permit | Name of the thing to reserve | required | how early to book". The first part is the day it is used. The fourth part is "required" if visitors cannot go without a reservation, "fills up" if it is known to sell out early, else "optional". The last part is under 10 words. Then add up to 3 popular bookable activities really offered near '+dest+' in that season that are not in the itinerary, with "Option" instead of the day. Never invent a business, and never say how many places are left, because live availability is unknown. If nothing needs a reservation, write no such line.';
 function formatPlan(box,mode){
   const lines=tidy(box.textContent).split('\n').map(x=>x.replace(/^\s*[-*•]\s+/,'').trim()).filter(Boolean);
-  const stops=[],intro=[],book=[],notes=[],stays={};let day=null,title='',booking=false;
+  const stops=[],intro=[],book=[],reserve=[],notes=[],stays={},planDest=openPlan?openPlan.t.dest:askDest;let day=null,title='',booking=false;
   for(const line of lines){
     let m;
     // the summary header the AI writes above the days; the trip header already shows it
@@ -1289,6 +1319,7 @@ function formatPlan(box,mode){
     // travel facts the AI repeats under every day: shown once, in Good to know
     if(/^\s*(nearest sensible arrival( airport)?|arrival airport|rental car( needed)?)\s*:/i.test(line)){if(!notes.includes(line))notes.push(line);continue}
     if((m=line.match(/^day\s*(\d+)\s*[:\-–—]?\s*(.*)$/i))){day=m[1];title=m[2];booking=false;continue}
+    if((m=line.match(/^reserve\s*:\s*(.*)$/i))){const r=readReserve(m[1]);if(r&&!reserve.some(x=>sameThing(x.name,r.name)&&x.type===r.type))reserve.push(r);continue}
     if((m=line.match(/^book(?:ing)? ahead\s*:?\s*(.*)$/i))){booking=true;if(m[1])book.push(m[1]);continue}
     if((m=line.match(/^note\s*:\s*(.*)$/i))){notes.push(m[1]);continue}
     if(booking){book.push(line);continue}
@@ -1325,9 +1356,11 @@ function formatPlan(box,mode){
       if(name&&!(Object.keys(stays).length&&/\b(night \d|rooms?|hotels?|lodging|accommodations?|stay)\b/i.test(name)))items.push(name);
     }
   }
-  book.push(...items);
-  book.forEach((x,i)=>book[i]=cap(x));notes.forEach((x,i)=>notes[i]=cap(x));
-  lastPlan={stops,stays,book,intro,notes};markPlan();
+  for(const name of items)if(!reserve.some(r=>sameThing(r.name,name)))reserve.push({day:'',option:false,type:'',name:cap(name),need:'',early:''});
+  notes.forEach((x,i)=>notes[i]=cap(x));
+  lastPlan={stops,stays,book,intro,notes,reserve};
+  reserve.push(...knownReserves(reserve,planDest));
+  book.push(...reserve.filter(r=>!r.option).map(r=>r.name));markPlan();
   box.textContent='';
   // three tabs keep the page to one screen: the day plan, things to book, and cautions
   const tabs=make('nav','tabs'),panels={},buttons={};
@@ -1348,6 +1381,22 @@ function formatPlan(box,mode){
   if(urgent.length){
     const w=make('div','urgent','⚠️ '+urgent[0].replace(/^⚠️\s*/,''));linkify(w);
     planBox.append(w);
+  }
+  // what is known to need booking early, in sight above the day. No live availability is claimed
+  const early=reserve.filter(r=>r.need||r.option).sort((a,b)=>(a.need==='fills'?0:a.need?1:2)-(b.need==='fills'?0:b.need?1:2)||a.option-b.option).slice(0,4);
+  if(early.length){
+    const f=make('section','fast'),top=make('div','fasthead'),grid=make('div','fastgrid');
+    top.append(make('h3','','🔥 Book these early'),make('p','','Suggested by AI and web search. Live availability is not checked.'));
+    for(const r of early){
+      const k=reserveKind(r),c=make('article','fastcard'),acts=make('div','fastacts'),link=make('a','','Check dates');
+      link.href=reserveLink(r,planDest);link.target='_blank';link.rel='noopener';acts.append(link);
+      if(r.option&&openPlan){const add=make('button','linkish','+ Add to trip');add.type='button';add.onclick=()=>followUp('Add these to the itinerary, on the days where they fit best: '+r.name,'Add '+r.name+' to my trip');acts.append(add)}
+      const text=make('div','fasttext'),line=make('div','fastline');
+      line.append(make('span','ftag'+(r.need==='fills'?' hot':''),r.need==='fills'?'Often sells out':r.need?'Reservation required':'Popular extra'),make('small','',[r.option?'Not in your plan':r.day?'Day '+r.day:'',r.early].filter(Boolean).join(' · ')));
+      text.append(make('strong','',r.name),line);c.append(make('span','ficon',k[1]),text,acts);
+      grid.append(c);
+    }
+    f.append(top,grid);planBox.append(f);
   }
   intro.forEach(x=>planBox.append(make('p','',x)));
   const n=stops.length;
@@ -1392,13 +1441,16 @@ function formatPlan(box,mode){
     }
     h.append(grid);bookBox.append(h);
   }
-  if(book.length){
+  const planned=reserve.filter(r=>!r.option);
+  if(planned.length){
     const b=make('section','daycard');
-    b.append(make('h3','','🎟️ Local activities: book ahead'));
-    for(const name of book){
-      const row=make('div','booktodo'),link=make('a','','Find booking');
-      link.href='https://www.google.com/search?q='+encodeURIComponent(name+' '+(openPlan?openPlan.t.dest:askDest)+' booking');link.target='_blank';link.rel='noopener';
-      row.append(make('span','',name),link);linkify(row);b.append(row);
+    b.append(make('h3','','🎟️ Activities and visits to reserve'),make('p','fillnote','From web search and AI, not verified. Confirm on the official page.'));
+    for(const r of planned.sort((a,b)=>(Number(a.day)||99)-(Number(b.day)||99))){
+      const k=reserveKind(r),row=make('div','booktodo resrow'),link=make('a','','Find booking'),text=make('div','restext');
+      link.href=reserveLink(r,planDest);link.target='_blank';link.rel='noopener';
+      text.append(make('strong','',r.name),make('small','',[r.day?'Day '+r.day:'',k[2],r.early].filter(Boolean).join(' · ')));
+      if(r.need)text.append(make('span','ftag'+(r.need==='fills'?' hot':''),r.need==='fills'?'Often sells out':'Required'));
+      row.append(make('span','ficon',k[1]),text,link);b.append(row);
     }
     bookBox.append(b);
   }
